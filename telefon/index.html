@@ -773,6 +773,13 @@ function showResult(){
 (function boot(){
   const p = Object.fromEntries(new URLSearchParams(location.search));
   if(p.r && /^\d{4}$/.test(p.r)){ joinRoom(p); return; }
+  if(p.jarys && FIXED[p.jarys]){   // мұғалімнің тікелей сілтемесі: ?jarys=songy11
+    const saved = load("ba_room",{});
+    if(saved.set===p.jarys && saved.room && Date.now()-(saved.started||0) < 3*3600e3){   // ашық жарыс бар болса — бақылауды жалғастыру
+      room = saved.room; Object.assign(T, saved); openLive(); return;
+    }
+    setupTeacher(); $("#tSet").value = p.jarys; applySet(true); show("tSetup"); return;
+  }
   show("home");
 })();
 </script>
