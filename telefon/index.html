@@ -153,8 +153,12 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:28px}
       <input class="in" id="tClass" placeholder="Мысалы: 5 А" list="classList">
       <datalist id="classList"></datalist>
     </div>
+    <label class="f">Тест түрі</label>
+    <select class="in" id="tSet"></select>
+    <div id="tCountBox">
     <label class="f">Сұрақ саны</label>
     <div class="seg" id="tCount"></div>
+    </div>
     <label class="f">Уақыт (минут)</label>
     <div class="seg" id="tTime"></div>
     <label class="f">Мұғалім PIN-коды <span class="hint">(ата-ана нөмірлерін көру үшін)</span></label>
@@ -373,7 +377,28 @@ function numDistr(a, r){
   const c = shuffle(r,[a+step,a-step,a+2*step,a+10*step,a-10*step,a*2,a+5*step,-a]).map(v=>+v.toFixed(2));
   return c;
 }
-function buildQuestions(room, grade, n){
+/* ---- Мұғалімнің дайын жарыс тесттері (сұрақтары тұрақты, реті әр оқушыда әртүрлі) ---- */
+const FIXED = {
+  songy11: {title:"11-сынып: Санның соңғы цифры және дәреже", grade:11, m:20, qs:[
+    {t:"Соңғы цифр", q:"2²⁰²⁶ санының соңғы цифрын табыңыз.", a:"4", o:["2","8","6"]},
+    {t:"Соңғы цифр", q:"3²⁰²⁷ санының соңғы цифрын табыңыз.", a:"7", o:["3","9","1"]},
+    {t:"Соңғы цифр", q:"7¹⁰⁰ санының соңғы цифрын табыңыз.", a:"1", o:["7","9","3"]},
+    {t:"Соңғы цифр", q:"4²⁰²⁵ санының соңғы цифрын табыңыз.", a:"4", o:["6","2","8"]},
+    {t:"Соңғы цифр", q:"9²⁰²⁶ санының соңғы цифрын табыңыз.", a:"1", o:["9","3","7"]},
+    {t:"Соңғы цифр", q:"8⁴³ санының соңғы цифрын табыңыз.", a:"2", o:["8","4","6"]},
+    {t:"Соңғы цифр", q:"2026²⁰²⁶ санының соңғы цифрын табыңыз.", a:"6", o:["2","4","0"]},
+    {t:"Соңғы цифр", q:"13²⁰²⁶ + 17²⁰²⁶ қосындысының соңғы цифрын табыңыз.", a:"8", o:["0","6","2"]},
+    {t:"Соңғы цифр", q:"19¹⁹ + 21²¹ қосындысының соңғы цифрын табыңыз.", a:"0", o:["2","8","1"]},
+    {t:"Соңғы цифр", q:"1! + 2! + 3! + … + 100! қосындысының соңғы цифрын табыңыз.", a:"3", o:["0","5","9"]},
+    {t:"Дәреже", q:"Есептеңіз: 2⁵ · 2³ : 2⁶", a:"4", o:["2","8","16"]},
+    {t:"Дәреже", q:"Есептеңіз: (3⁴)² : 3⁷", a:"3", o:["1","9","27"]},
+    {t:"Дәреже", q:"Есептеңіз: 27² · 9³ : 3¹⁰", a:"9", o:["3","27","81"]},
+    {t:"Дәреже", q:"Теңдеуді шешіңіз: 4ˣ = 32", a:"2,5", o:["2","3","5"]},
+    {t:"Дәреже", q:"Есептеңіз: ∛(8²) + ∜(16³)", a:"12", o:["10","14","16"]}
+  ]}
+};
+function buildQuestions(room, grade, n, set){
+  if(FIXED[set]) return FIXED[set].qs.map(x=>({t:x.t, q:x.q, ans:x.a, opts:[x.a].concat(x.o)}));
   const r = mulberry(hash(room+"|"+grade));
   const gens = gensFor(grade);
   let order = [];
@@ -438,31 +463,38 @@ function consFor(name, cls){
   return CONS.find(x=>norm(x.child)===n && (!c || clsN(x.cls)===c)) || CONS.find(x=>norm(x.child)===n) || null;
 }
 /* ======================= МҰҒАЛІМ ======================= */
-let T = load("ba_teacher", {grade:5, cls:"", n:10, m:15, pin:""});
+let T = Object.assign({grade:5, cls:"", n:10, m:15, pin:"", set:""}, load("ba_teacher", {}));
 let room = null, pollId = null, lastRows = [], clockStart = 0;
 function segFill(el, vals, cur, on){ el.innerHTML=""; vals.forEach(v=>{const b=document.createElement("button");b.textContent=v;if(v==cur)b.className="on";b.onclick=()=>{[...el.children].forEach(x=>x.className="");b.className="on";on(v)};el.appendChild(b)}); }
 async function setupTeacher(){
   const g=$("#tGrade"); g.innerHTML=""; for(let i=4;i<=11;i++){const o=document.createElement("option");o.value=i;o.textContent=i+"-сынып"+(i===4||i===9?" (ББЖМ)":"");if(i==T.grade)o.selected=true;g.appendChild(o)}
   $("#tClass").value=T.cls; $("#tPin").value=T.pin;
+  const ts=$("#tSet"); ts.innerHTML='<option value="">Автоматты: сынып деңгейіне сай (ББЖМ форматы)</option>'+Object.entries(FIXED).map(([k,v])=>`<option value="${k}">📌 ${esc(v.title)} (${v.qs.length} сұрақ)</option>`).join("");
+  ts.value = FIXED[T.set] ? T.set : ""; ts.onchange = ()=>applySet(true); applySet(false);
   segFill($("#tCount"),[5,10,15,20],T.n,v=>T.n=v);
   segFill($("#tTime"),[5,10,15,20,30],T.m,v=>T.m=v);
   if(!DEMO && T.pin){ loadConsents().then(()=>{ const cl=[...new Set(CONS.map(c=>String(c.cls).trim()))].filter(Boolean).sort(); $("#classList").innerHTML=cl.map(c=>`<option value="${esc(c)}">`).join(""); }); }
 }
+function applySet(changed){
+  const f=FIXED[$("#tSet").value]; $("#tCountBox").hidden=!!f;
+  if(f && changed){ $("#tGrade").value=f.grade; T.grade=f.grade; T.m=f.m; segFill($("#tTime"),[5,10,15,20,30],T.m,v=>T.m=v); if(!$("#tClass").value.trim()) $("#tClass").value=f.grade+"-сынып"; }
+}
 $("#tGrade").onchange = e => { T.grade=+e.target.value; if(!$("#tClass").value) $("#tClass").value = T.grade+" "; };
 $("#tStart").onclick = ()=>{
   T.grade=+$("#tGrade").value; T.cls=$("#tClass").value.trim()||(T.grade+"-сынып"); T.pin=$("#tPin").value.trim();
+  T.set=$("#tSet").value; if(FIXED[T.set]) T.n=FIXED[T.set].qs.length;
   store("ba_teacher", T);
   room = String(ri(Math.random,1000,9999));
   store("ba_room", {room, ...T, started:Date.now()});
   if(!DEMO){ apiPost({a:"room", r:room, c:T.cls, pin:T.pin}); loadConsents(); }
   openLive();
 };
-function roomUrl(){ const u=new URL(location.href.split("#")[0]); u.search=""; u.searchParams.set("r",room); u.searchParams.set("g",T.grade); u.searchParams.set("c",T.cls); u.searchParams.set("n",T.n); u.searchParams.set("m",T.m); return u.toString(); }
+function roomUrl(){ const u=new URL(location.href.split("#")[0]); u.search=""; u.searchParams.set("r",room); u.searchParams.set("g",T.grade); u.searchParams.set("c",T.cls); u.searchParams.set("n",T.n); u.searchParams.set("m",T.m); if(FIXED[T.set]) u.searchParams.set("s",T.set); return u.toString(); }
 function openLive(){
   const url = roomUrl();
   $("#roomCode").textContent = room;
   $("#roomLink").textContent = url;
-  $("#roomInfo").textContent = `${T.cls} · ${T.n} сұрақ · ${T.m} минут`;
+  $("#roomInfo").textContent = (FIXED[T.set]?FIXED[T.set].title+" · ":"")+`${T.cls} · ${T.n} сұрақ · ${T.m} минут`;
   $("#qr").hidden = false; $("#qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data="+encodeURIComponent(url);
   $("#tBots").hidden = !DEMO;
   $("#podiumBox").hidden = true;
@@ -602,7 +634,8 @@ $("#waNext").onclick = ()=>{
 /* ======================= ОҚУШЫ ======================= */
 let S = null; // {room, grade, cls, n, m, name, qs, ans[], cur, t0, leaves}
 async function joinRoom(params){
-  S = {room:params.r, grade:+params.g||5, cls:params.c||"", n:+params.n||10, m:+params.m||15};
+  S = {room:params.r, grade:+params.g||5, cls:params.c||"", n:+params.n||10, m:+params.m||15, set:FIXED[params.s]?params.s:""};
+  if(S.set) S.n = FIXED[S.set].qs.length;
   $("#codeStep").hidden=true; $("#nameStep").hidden=false;
   $("#sRoomInfo").textContent = `Жарыс ${S.room} · ${S.cls||S.grade+"-сынып"} · ${S.n} сұрақ · ${S.m} минут`;
   const list=$("#nameList"); list.innerHTML=""; $("#sName").value=load("ba_myname","");
@@ -618,12 +651,13 @@ $("#sCodeGo").onclick = ()=>{
   const code=$("#sCode").value; if(code.length!==4){ modal("<h3>Кодты тексер</h3><p>Теледидардағы 4 санды жаз.</p>",[["Жарайды","big"]]); return; }
   // Код арқылы кірсе — сынып деңгейін мұғалім сілтемесінен білмейміз, сондықтан ең жақсысы QR немесе сілтеме.
   const saved = load("ba_room",{});
-  if(saved.room===code) joinRoom({r:code,g:saved.grade,c:saved.cls,n:saved.n,m:saved.m});
+  if(saved.room===code) joinRoom({r:code,g:saved.grade,c:saved.cls,n:saved.n,m:saved.m,s:saved.set});
   else pickGrade(code);
 };
 function pickGrade(code){
-  modal(`<h3>Нешінші сыныпсың?</h3><div class="seg" style="justify-content:center" id="gPick">${[4,5,6,7,8,9,10,11].map(g=>`<button data-g="${g}">${g}</button>`).join("")}</div><p class="hint">Келесі жолы QR-кодты сканерлесең, бұл сұрақ болмайды.</p>`,[["Болдырмау","tbtn"]]);
+  modal(`<h3>Нешінші сыныпсың?</h3><div class="seg" style="justify-content:center" id="gPick">${[4,5,6,7,8,9,10,11].map(g=>`<button data-g="${g}">${g}</button>`).join("")}</div>${Object.entries(FIXED).map(([k,v])=>`<p style="margin:12px 0 0"><button class="tbtn" data-s="${k}">📌 ${esc(v.title)}</button></p>`).join("")}<p class="hint">Келесі жолы QR-кодты сканерлесең, бұл сұрақ болмайды.</p>`,[["Болдырмау","tbtn"]]);
   $("#gPick").querySelectorAll("button").forEach(b=>b.onclick=()=>{ $("#modal").hidden=true; joinRoom({r:code,g:b.dataset.g,c:"",n:10,m:15}); });
+  $("#modal").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ $("#modal").hidden=true; const f=FIXED[b.dataset.s]; joinRoom({r:code,g:f.grade,c:"",n:f.qs.length,m:f.m,s:b.dataset.s}); });
 }
 $("#sName").oninput = e => { $("#sNameGo").disabled = !e.target.value.trim(); $("#nameList").querySelectorAll("button").forEach(x=>x.className=""); };
 $("#sNameGo").onclick = ()=>{
@@ -666,8 +700,9 @@ let tick=null, upTimer=null;
 function sKey(){ return "ba_s_"+S.room+"_"+norm(S.name); }
 function startTest(resume){
   if(!resume){
-    const qs = buildQuestions(S.room, S.grade, S.n);
     const r = mulberry(hash(S.room+"|"+norm(S.name)));
+    let qs = buildQuestions(S.room, S.grade, S.n, S.set);
+    if(S.set) qs = shuffle(r, qs);   // дайын тестте сұрақ реті де әр оқушыда әртүрлі
     S.qs = qs.map(q=>({t:q.t, q:q.q, ans:q.ans, opts:shuffle(r,q.opts)}));
     S.ans = Array(S.n).fill(null); S.cur=0; S.t0=Date.now(); S.leaves=0; S.done=false;
   }
@@ -704,13 +739,14 @@ function send(status){
   const st=stats();
   apiPost({a:"live", r:S.room, c:S.cls||(S.grade+"-сынып"), name:S.name, correct:st.correct, answered:st.answered, total:S.n, status, secs:Math.round((Date.now()-S.t0)/1000), weak:st.weak, leaves:S.leaves||0});
 }
-function queueSend(){ clearTimeout(upTimer); upTimer=setTimeout(()=>send("test"), 1500); }
+function queueSend(){ clearTimeout(upTimer); upTimer=setTimeout(()=>send("test"), 4000); }   // 100 оқушы болғанда сервер шамадан тыс жүктелмеуі үшін
 function finish(why){
   if(S.done) return;
   clearInterval(tick); clearTimeout(upTimer);
   S.done=true; S.why=why; S.secs=Math.round((Date.now()-S.t0)/1000);
   store(sKey(),S);
-  send(why==="out"?"out":"done");
+  const fin = why==="out"?"out":"done";
+  send(fin); setTimeout(()=>send(fin), 5000); setTimeout(()=>send(fin), 15000);   // соңғы нәтиже міндетті жетуі үшін қайталап жібереміз (сервер қосарламайды)
   $("#modal").hidden=true;
   showResult();
 }
