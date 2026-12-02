@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Білім Арена — Санның соңғы цифры және дәреже (11-сынып)</title>
+<style>
+  :root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--acc:#2563eb;--ok:#16a34a;--bad:#dc2626;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a8a);min-height:100vh;color:var(--ink);padding:16px}
+  .wrap{max-width:720px;margin:0 auto}
+  header{color:#fff;text-align:center;margin:8px 0 18px}
+  header h1{font-size:22px;margin:0 0 4px}
+  header p{margin:0;opacity:.8;font-size:14px}
+  .card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:16px}
+  label{display:block;font-weight:600;margin:12px 0 6px}
+  input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+  button{border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:600;cursor:pointer;background:var(--acc);color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .rules{background:#f1f5f9;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.55}
+  .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600;margin-bottom:10px}
+  .timer{background:rgba(255,255,255,.15);padding:6px 12px;border-radius:999px}
+  .progress{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:#facc15;width:0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#dbeafe;color:#1e40af;margin-bottom:10px}
+  .q{font-size:20px;line-height:1.5;margin:4px 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:18px;background:#fff;color:var(--ink);text-align:left;font-weight:500}
+  .opt b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#f1f5f9;align-items:center;justify-content:center;flex:none}
+  .opt.sel{border-color:var(--acc);background:#eff6ff}
+  .opt.sel b{background:var(--acc);color:#fff}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .dot{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;padding:0;font-weight:600}
+  .dot.done{background:#dbeafe;border-color:#93c5fd}
+  .dot.cur{outline:2px solid var(--acc)}
+  .big{font-size:52px;font-weight:800;text-align:center;margin:6px 0}
+  .center{text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  .cancel{border:2px solid var(--bad)}
+  .muted{color:var(--muted);font-size:13px}
+  .hidden{display:none}
+  sup{font-size:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏆 Білім Арена · Жарыс</h1>
+    <p>11-сынып · Санның соңғы цифры және дәреже · 15 сұрақ</p>
+  </header>
+
+  <!-- КІРУ -->
+  <section id="start" class="card">
+    <label for="name">Аты-жөніңіз (толық)</label>
+    <input id="name" placeholder="Мысалы: Әлиев Нұрсұлтан" autocomplete="off">
+    <label for="cls">Сынып</label>
+    <select id="cls">
+      <option value="">— таңдаңыз —</option>
+      <option>11 «А»</option><option>11 «Ә»</option>
+    </select>
+    <div class="rules" style="margin-top:16px">
+      <b>Ережелер:</b><br>
+      • 15 сұрақ: 10 есеп санның соңғы цифрына, 5 есеп дәрежеге.<br>
+      • Уақыт: <b>20 минут</b>. Уақыт біткенде тест өзі аяқталады.<br>
+      • Әр дұрыс жауап = 1 ұпай. Ұпай тең болса, тезірек тапсырған оқушы жоғары тұрады.<br>
+      • ⚠️ Сайттан шықсаңыз немесе басқа бетке ауыссаңыз, <b>тест жойылады</b>.
+    </div>
+    <div style="margin-top:16px"><button id="go" disabled>Жарысты бастау ▶</button></div>
+  </section>
+
+  <!-- ТЕСТ -->
+  <section id="quiz" class="hidden">
+    <div class="bar"><span id="who"></span><span class="timer">⏱ <span id="time">20:00</span></span></div>
+    <div class="progress"><div id="prog"></div></div>
+    <div class="card">
+      <span class="tag" id="qtag"></span>
+      <div class="q" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="row" style="margin-top:18px">
+        <button id="prev" style="background:#64748b">◀ Алдыңғы</button>
+        <button id="next">Келесі ▶</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div style="margin-top:16px;text-align:right"><button id="finish" style="background:var(--ok)">✅ Аяқтау</button></div>
+    </div>
+  </section>
+
+  <!-- НӘТИЖЕ -->
+  <section id="result" class="hidden">
+    <div class="card" id="rescard">
+      <div class="center" id="resname"></div>
+      <div class="big" id="score"></div>
+      <div class="center" id="resinfo"></div>
+      <p class="muted center" id="sendinfo"></p>
+    </div>
+    <div class="card" id="reviewcard">
+      <h3 style="margin-top:0">Жауаптарды тексеру</h3>
+      <table><thead><tr><th>№</th><th>Сіздің жауабыңыз</th><th>Дұрыс жауап</th></tr></thead><tbody id="review"></tbody></table>
+    </div>
+  </section>
+
+  <!-- МҰҒАЛІМ ПАНЕЛІ (?teacher) -->
+  <section id="teacher" class="card hidden">
+    <h3 style="margin-top:0">📊 Мұғалім панелі: осы құрылғыдағы нәтижелер</h3>
+    <table><thead><tr><th>Орын</th><th>Аты-жөні</th><th>Сынып</th><th>Ұпай</th><th>Уақыт</th></tr></thead><tbody id="board"></tbody></table>
+    <div class="row" style="margin-top:14px">
+      <button id="csv">CSV жүктеу</button>
+      <button id="clear" style="background:var(--bad)">Тазалау</button>
+    </div>
+  </section>
+</div>
+
+<script src="../baqylau/config.js"></script>
+<script>
+/* ===== БАПТАУ =====
+   Нәтижелерді Google Sheets-ке жіберу үшін Apps Script веб-қолданбасының
+   сілтемесін осында қойыңыз (Math Literacy сайтындағыдай). Бос болса, жіберілмейді. */
+const SHEET_URL = (window.BQ_URL || "").trim();   // baqylau/config.js — Бақылау тестімен бір Google кесте
+const TIME_LIMIT = 20 * 60; // секунд
+const TEST_NAME = "11-сынып: Соңғы цифр және дәреже (жарыс)";
+
+/* ===== СҰРАҚТАР ===== */
+const Q = [
+  // — Санның соңғы цифры (10) —
+  {t:"Соңғы цифр", q:"2<sup>2026</sup> санының соңғы цифрын табыңыз.", o:["2","4","8","6"], a:"4"},
+  {t:"Соңғы цифр", q:"3<sup>2027</sup> санының соңғы цифрын табыңыз.", o:["3","9","7","1"], a:"7"},
+  {t:"Соңғы цифр", q:"7<sup>100</sup> санының соңғы цифрын табыңыз.", o:["7","9","3","1"], a:"1"},
+  {t:"Соңғы цифр", q:"4<sup>2025</sup> санының соңғы цифрын табыңыз.", o:["4","6","2","8"], a:"4"},
+  {t:"Соңғы цифр", q:"9<sup>2026</sup> санының соңғы цифрын табыңыз.", o:["9","1","3","7"], a:"1"},
+  {t:"Соңғы цифр", q:"8<sup>43</sup> санының соңғы цифрын табыңыз.", o:["8","4","2","6"], a:"2"},
+  {t:"Соңғы цифр", q:"2026<sup>2026</sup> санының соңғы цифрын табыңыз.", o:["2","4","6","0"], a:"6"},
+  {t:"Соңғы цифр", q:"13<sup>2026</sup> + 17<sup>2026</sup> қосындысының соңғы цифрын табыңыз.", o:["0","8","6","2"], a:"8"},
+  {t:"Соңғы цифр", q:"19<sup>19</sup> + 21<sup>21</sup> қосындысының соңғы цифрын табыңыз.", o:["0","2","8","1"], a:"0"},
+  {t:"Соңғы цифр", q:"1! + 2! + 3! + … + 100! қосындысының соңғы цифрын табыңыз.", o:["0","3","5","9"], a:"3"},
+  // — Дәреже (5) —
+  {t:"Дәреже", q:"Есептеңіз: 2<sup>5</sup> · 2<sup>3</sup> : 2<sup>6</sup>", o:["2","4","8","16"], a:"4"},
+  {t:"Дәреже", q:"Есептеңіз: (3<sup>4</sup>)<sup>2</sup> : 3<sup>7</sup>", o:["1","3","9","27"], a:"3"},
+  {t:"Дәреже", q:"Есептеңіз: 27<sup>2</sup> · 9<sup>3</sup> : 3<sup>10</sup>", o:["3","9","27","81"], a:"9"},
+  {t:"Дәреже", q:"Теңдеуді шешіңіз: 4<sup>x</sup> = 32", o:["2","2,5","3","5"], a:"2,5"},
+  {t:"Дәреже", q:"Есептеңіз: 8<sup>2/3</sup> + 16<sup>3/4</sup>", o:["10","12","14","16"], a:"12"}
+];
+
+/* ===== КӨМЕКШІ ===== */
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function load(){try{return JSON.parse(localStorage.getItem("ba_last_digit_results")||"[]");}catch(e){return [];}}
+function save(list){try{localStorage.setItem("ba_last_digit_results",JSON.stringify(list));}catch(e){}}
+
+let order=[], answers=[], cur=0, left=TIME_LIMIT, timer=null, started=0, active=false, student={};
+
+/* ===== КІРУ ===== */
+function check(){ $("go").disabled = !($("name").value.trim().split(/\s+/).length>=2 && $("cls").value); }
+$("name").oninput = check; $("cls").onchange = check;
+
+$("go").onclick = () => {
+  student = {name:$("name").value.trim(), cls:$("cls").value};
+  // Әр оқушыға сұрақ пен жауап реті араласады
+  order = shuffle(Q.map((_,i)=>i)).map(i => ({...Q[i], id:i+1, o:shuffle(Q[i].o)}));
+  answers = Array(order.length).fill(null);
+  $("start").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  $("who").textContent = student.name + " · " + student.cls;
+  student.id = Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  started = Date.now(); active = true; render();
+  post({...base(), status:"Басталды", total:order.length});
+  timer = setInterval(()=>{ left--; $("time").textContent=fmt(left); if(left<=0) finish("time"); },1000);
+};
+
+/* ===== СҰРАҚ КӨРСЕТУ ===== */
+function render(){
+  const q = order[cur];
+  $("qtag").textContent = (cur+1)+" / "+order.length+" · "+q.t;
+  $("qtext").innerHTML = q.q;
+  $("opts").innerHTML = "";
+  q.o.forEach((v,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[cur]===v?" sel":"");
+    b.innerHTML="<b>"+LETTERS[k]+"</b><span>"+v+"</span>";
+    b.onclick=()=>{answers[cur]=v; render();};
+    $("opts").appendChild(b);
+  });
+  $("prev").disabled = cur===0;
+  $("next").disabled = cur===order.length-1;
+  $("prog").style.width = (answers.filter(x=>x!==null).length/order.length*100)+"%";
+  $("dots").innerHTML="";
+  order.forEach((_,i)=>{
+    const d=document.createElement("button");
+    d.className="dot"+(answers[i]!==null?" done":"")+(i===cur?" cur":"");
+    d.textContent=i+1; d.onclick=()=>{cur=i;render();};
+    $("dots").appendChild(d);
+  });
+}
+$("prev").onclick=()=>{if(cur>0){cur--;render();}};
+$("next").onclick=()=>{if(cur<order.length-1){cur++;render();}};
+$("finish").onclick=()=>{
+  const empty = answers.filter(x=>x===null).length;
+  if(empty>0){
+    const btn=$("finish");
+    if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="⚠️ "+empty+" сұрақ бос. Иә, аяқтаймын";return;}
+  }
+  finish("done");
+};
+
+/* ===== САЙТТАН ШЫҒУ = ТЕСТ ЖОЙЫЛАДЫ ===== */
+document.addEventListener("visibilitychange",()=>{ if(active && document.hidden) finish("left"); });
+window.addEventListener("blur",()=>{ if(active) setTimeout(()=>{ if(active && !document.hasFocus()) finish("left"); },1500); });
+
+/* ===== АЯҚТАУ ===== */
+function finish(reason){
+  if(!active) return; active=false; clearInterval(timer);
+  const sec = Math.round((Date.now()-started)/1000);
+  let score = 0;
+  order.forEach((q,i)=>{ if(answers[i]===q.a) score++; });
+  if(reason==="left") score = 0;
+  const status = reason==="left" ? "ЖОЙЫЛДЫ (сайттан шықты)" : (reason==="time" ? "Уақыт бітті" : "Аяқталды");
+  const rec = {name:student.name, cls:student.cls, score, total:order.length, sec, status, date:new Date().toLocaleString("kk-KZ")};
+
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("resname").innerHTML = "<b>"+student.name+"</b> · "+student.cls;
+  if(reason==="left"){
+    $("rescard").classList.add("cancel");
+    $("score").innerHTML = "❌";
+    $("resinfo").innerHTML = "<span class='bad'>Сіз сайттан шықтыңыз, сондықтан тест жойылды.</span><br>Мұғаліміңізге хабарлаңыз.";
+    $("reviewcard").classList.add("hidden");
+  } else {
+    $("score").textContent = score+" / "+order.length;
+    $("resinfo").innerHTML = status+" · уақыты: "+fmt(sec);
+    $("review").innerHTML = order.map((q,i)=>{
+      const ok = answers[i]===q.a;
+      return "<tr><td>"+(i+1)+"</td><td class='"+(ok?"ok":"bad")+"'>"+(answers[i]??"—")+(ok?" ✓":" ✗")+"</td><td>"+q.a+"</td></tr>";
+    }).join("");
+  }
+  const list = load(); list.push(rec); save(list);
+  sendToSheet(rec, reason);
+}
+
+function base(){ return {id:student.id, name:student.name, cls:student.cls, lv:"11-сынып · Жарыс", subj:"Математика: Соңғы цифр және дәреже"}; }
+function post(d){
+  if(!SHEET_URL) return Promise.resolve(false);
+  const body = JSON.stringify(d);
+  return fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+    .then(()=>true).catch(()=>{ try{ return navigator.sendBeacon(SHEET_URL,new Blob([body],{type:"text/plain;charset=utf-8"})); }catch(e){ return false; } });
+}
+function sendToSheet(rec, reason){
+  if(!SHEET_URL){ $("sendinfo").textContent=""; return; }
+  const detail = order.map((q,i)=>(q.id)+":"+(answers[i]===q.a?"+":"-")).join(" ");
+  const d = reason==="left"
+    ? {...base(), status:"Өшірілді", reason:"Сайттан шықты", score:0, total:rec.total, sec:rec.sec, detail}
+    : {...base(), status:"Аяқталды", reason:reason==="time"?"Уақыт бітті":"", score:rec.score, total:rec.total, grade:"", sec:rec.sec, detail};
+  if(reason==="left"){ try{ navigator.sendBeacon(SHEET_URL,new Blob([JSON.stringify(d)],{type:"text/plain;charset=utf-8"})); }catch(e){} }
+  post(d).then(ok=>{ $("sendinfo").textContent = ok ? "✅ Нәтиже мұғалімге жіберілді" : "⚠️ Нәтиже жіберілмеді, экранды мұғалімге көрсетіңіз"; });
+}
+
+/* ===== МҰҒАЛІМ ПАНЕЛІ: сілтеме соңына ?teacher қосыңыз ===== */
+if(location.search.includes("teacher")){
+  $("start").classList.add("hidden"); $("teacher").classList.remove("hidden");
+  const list = load().filter(r=>!r.status.startsWith("ЖОЙЫЛДЫ"))
+    .sort((a,b)=> b.score-a.score || a.sec-b.sec);
+  const medal = i => ["🥇","🥈","🥉"][i] || (i+1);
+  $("board").innerHTML = list.map((r,i)=>"<tr><td>"+medal(i)+"</td><td>"+r.name+"</td><td>"+r.cls+"</td><td><b>"+r.score+"</b>/"+r.total+"</td><td>"+fmt(r.sec)+"</td></tr>").join("")
+    || "<tr><td colspan=5 class='muted'>Әзірге нәтиже жоқ</td></tr>";
+  const cancelled = load().filter(r=>r.status.startsWith("ЖОЙЫЛДЫ"));
+  if(cancelled.length) $("board").innerHTML += "<tr><td colspan=5 class='bad'>Тесті жойылғандар: "+cancelled.map(r=>r.name).join(", ")+"</td></tr>";
+  $("csv").onclick=()=>{
+    const rows=[["Аты-жөні","Сынып","Ұпай","Барлығы","Уақыт (сек)","Күйі","Күні"]].concat(load().map(r=>[r.name,r.cls,r.score,r.total,r.sec,r.status,r.date]));
+    const csv="﻿"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="natije-songy-cifr.csv"; a.click();
+  };
+  $("clear").onclick=()=>{ if($("clear").dataset.sure!=="1"){$("clear").dataset.sure="1";$("clear").textContent="Растаңыз: бәрін өшіру";return;} save([]); location.reload(); };
+}
+</script>
+</body>
+</html>
