@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ауыл баласына мүмкіндіктер — олимпиадалар, гранттар, ҰБТ, тегін ресурстар · Шың 140</title>
+<link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/mumkindikter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Шың 140">
+<meta property="og:title" content="Ауыл баласына мүмкіндіктер — Шың 140">
+<meta property="og:description" content="Ауыл мектебі оқушысына арналған мүмкіндіктер картасы: «Мың бала», ауыл олимпиадасы, НЗМ, ҰБТ, ауылдық квота, «Серпін», тегін оқу ресурстары. Сынып бойынша сүзгі және жыл күнтізбесі.">
+<meta property="og:url" content="https://mahsat836-svg.github.io/shyn140/mumkindikter/">
+<meta name="author" content="Юлдашев Кадыржан">
+<meta name="description" content="Ауыл мектебі оқушысына арналған мүмкіндіктер картасы: «Мың бала», ауыл олимпиадасы, НЗМ, ҰБТ, ауылдық квота, «Серпін», тегін оқу ресурстары.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1a14;--mut:#6b6457;--line:#e7e1d4;--blue:#2f6fdb;--gold:#e0a21b;--grn:#21a067;--sky:#0e7490}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(150deg,#7a4a00 0%,#c98a12 45%,#f0c05a 100%);color:#fff;padding:26px 20px 70px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:90px;background:var(--bg);border-radius:50% 50% 0 0}
+header .in{max-width:1050px;margin:0 auto;position:relative;z-index:1}
+header a{color:#fff;opacity:.9;font-size:14px;text-decoration:none}
+header small{display:block;margin-top:12px;opacity:.9;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:800}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.15;max-width:760px}
+header p{margin:0;opacity:.96;max-width:720px;font-size:16px}
+main{max-width:1050px;margin:-30px auto 40px;padding:0 16px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 22px rgba(60,40,0,.06);margin-bottom:14px}
+h2{margin:0 0 10px;font-size:21px}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.grades button{font:inherit;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;color:var(--ink);min-width:54px}
+.grades button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cats button{font:inherit;font-size:14px;font-weight:700;border:0;background:#f1ece1;border-radius:20px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.cats button.on{background:var(--gold);color:#1d1a14}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.op{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.op .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+.op h3{margin:0;font-size:18px;line-height:1.25}
+.op p{margin:0;font-size:14.5px}
+.op .when{font-size:13.5px;background:#fbf7ee;border-radius:10px;padding:7px 10px}
+.op .gr{font-size:12.5px;color:var(--mut)}
+.op .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.op .links a{font-size:13.5px;font-weight:700;text-decoration:none;border-radius:9px;padding:7px 11px;background:#eaf0fb;color:var(--blue)}
+.op .links a.src{background:#f1ece1;color:var(--mut);font-weight:600}
+.op .star{position:absolute;top:12px;right:12px;font:inherit;border:0;background:none;font-size:22px;cursor:pointer;filter:grayscale(1);opacity:.5}
+.op .star.on{filter:none;opacity:1}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mo{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fffdf8;min-height:92px}
+.mo b{display:block;font-size:14px;margin-bottom:4px}
+.mo span{display:block;font-size:12.5px;margin:3px 0;padding-left:8px;border-left:3px solid var(--gold)}
+.mo.now{border:2px solid var(--gold);background:#fff6df}
+.note{font-size:13px;color:var(--mut)}
+.warn{background:#fff8e6;border:1px solid #f0d58f;border-radius:12px;padding:10px 14px;font-size:14px}
+.empty{color:var(--mut);padding:10px 0}
+.mine{display:none}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+@media(max-width:560px){header h1{font-size:27px}}
+@media print{header,.noprint,footer{display:none}main{margin:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="../">← «Шың 140»</a> · <a href="../testter/">Тақырыптық тесттер</a> · <a href="../oiyndar/">🎮 Білім Арена</a> · <a href="../menin-zholym/">🌱 Менің жолым</a>
+  <small>Шың 140 · Ауыл баласына мүмкіндіктер</small>
+  <h1>🚪 Ауылда оқысаң да, есік ашық</h1>
+  <p>Ауыл оқушысына арналған олимпиадалар, мектептер, гранттар мен тегін ресурстар бір жерде. Сыныбыңды таңда, саған қазір не ашық екенін көр. Ұнағанын ⭐ белгісімен сақтап ал.</p>
+</div></header>
+<main>
+  <section class="card noprint">
+    <h2>Сен нешінші сыныпта оқисың?</h2>
+    <div class="grades" id="grades"></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="card mine" id="mineCard">
+    <h2>⭐ Менің жоспарым</h2>
+    <div class="grid" id="mine"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="listTitle">Мүмкіндіктер</h2>
+    <div class="grid" id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>🗓 Жыл бойы күнтізбе</h2>
+    <p class="note" style="margin-top:-4px">Айлар өткен жылдардың кестесі бойынша, шамамен берілген. Нақты күнді әр жылы ресми сайттан тексер. Ағымдағы ай сарымен белгіленген.</p>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <div class="warn">ℹ️ Мәліметтер 2026 жылғы 9 желтоқсанда ресми және ақпараттық сайттардан тексерілді. Мерзімдер мен ережелер жыл сайын өзгеруі мүмкін, сондықтан құжат тапсырар алдында әр карточкадағы «Дереккөз» сілтемесін ашып, мұғаліміңмен ақылдас.</div>
+</main>
+<footer>Құрастырған: Юлдашев Кадыржан, математика пәні мұғалімі · Ө.Жәнібеков атындағы ЖББМ, Сауран ауданы · ЖИ көмегімен жасалған</footer>
+
+<script>
+(function(){
+// g: сыныптар; c: санат; when: мерзім; go: негізгі сілтеме; src: дереккөз
+var OPS=[
+ {id:"mynbala",c:"olimp",g:[5,6],k:"Олимпиада · ауыл мектептеріне",t:"«Мың бала» ұлттық олимпиадасы",
+  d:"«Ел үміті» қорының бастамасы. Ауыл мектептерінің 6-сынып оқушыларына арналған. Бірінші кезеңде логикалық және кеңістіктік ойлау тексеріледі, қорытынды кезеңде математикалық сауаттылық, оқыту тілі, ағылшын тілі және жаратылыстану тапсырылады. 2026 жылы бірінші кезеңге 42 мыңнан астам ауыл оқушысы қатысты. Жеңімпаздарына Абай ұлттық мектебіне түсуге арнайы квота бар.",
+  when:"Екінші кезең 2026 жылы 28 сәуірде өтті. 5-сыныпта дайындықты бастаған дұрыс.",
+  src:"https://www.gov.kz/memleket/entities/pavlodar-edu/press/news/details/1218781?lang=kk"},
+ {id:"nis",c:"school",g:[5,6],k:"Мектеп · 7-сыныпқа",t:"Назарбаев Зияткерлік мектептері: «Өркен» гранты",
+  d:"6-сыныпта оқитын оқушы НЗМ-нің 7-сыныбына «Өркен» білім беру грантына конкурс арқылы түсе алады. Құжаттар онлайн, eGov арқылы да тапсырылады.",
+  when:"2026–2027 оқу жылына құжаттар 2026 жылғы 5 қаңтар мен 9 ақпан аралығында қабылданды. Келесі жылы да осы шамада болуы ықтимал.",
+  go:"https://schools.nis.edu.kz/en/school/nzm-atyrau/announcement/56",goT:"НЗМ хабарландыруы",
+  src:"https://egov.kz/cms/kk/news/online_nis"},
+ {id:"abai",c:"school",g:[6],k:"Мектеп · 7-сыныпқа",t:"Абай ұлттық мектебі (Алматы)",
+  d:"7-сыныпқа онлайн қабылдау qabyldau.daryn.kz сайты арқылы жүреді. «Мың бала» олимпиадасының жеңімпаздарына қабылданатын орындардың 10%-ы, әлеуметтік осал топтағы оқушыларға 15%-ы бөлінеді.",
+  when:"Қабылдау жыл сайын жарияланады. Сайтты көктемде тексеріп тұр.",
+  go:"https://qabyldau.daryn.kz/kz/",goT:"qabyldau.daryn.kz",
+  src:"https://www.gov.kz/memleket/entities/vko-bilim/press/news/details/1180370?lang=kk"},
+ {id:"auylolimp",c:"olimp",g:[9,10,11],k:"Олимпиада · ауыл мектептеріне",t:"Ауыл мектептері оқушыларына арналған республикалық олимпиада",
+  d:"«Дарын» орталығы өткізеді. Жаратылыстану-математикалық және қоғамдық-гуманитарлық бағыттағы 13 пән бар. Мектеп кезеңіне тіркелу онлайн жүреді. Бұрын жеңімпаздарға Алматыдағы Республикалық физика-математика мектебінде оқуға грант берілген.",
+  when:"Кезеңдер: қыркүйек (мектеп, онлайн) → қазан (аудан) → қараша (облыс) → желтоқсан (республика).",
+  go:"https://smart.daryn.kz",goT:"smart.daryn.kz",
+  src:"https://www.gov.kz/memleket/entities/edu/press/news/details/1115623?lang=kk"},
+ {id:"respolimp",c:"olimp",g:[9,10,11],k:"Олимпиада",t:"Жалпы білім беретін пәндер бойынша республикалық олимпиада",
+  d:"9–11-сынып оқушыларына арналған. Мектеп, аудан, облыс кезеңдерінен өткендер қорытынды кезеңге шығады. 2026 жылы қорытынды кезең 6 қалада, 15 пән бойынша өтті.",
+  when:"Облыстық кезең әдетте қаңтарда, қорытынды кезең наурыз–сәуірде өтеді.",
+  go:"https://egov.kz/cms/kk/articles/2Frepublic_olimp",goT:"eGov: олимпиадалар",
+  src:"https://www.gov.kz/memleket/entities/kdso/press/news/details/1186493?lang=kk"},
+ {id:"bbzhm",c:"ubt",g:[8,9],k:"Емтихан · 9-сынып",t:"ББЖМ-ге дайындық: SAURAN BOOK LIFE",
+  d:"Сауран ауданының 9-сынып оқушыларына арналған тегін YouTube арна. «Шың 140»-тағы ББЖМ тақырыптық тесттерімен бірге қолдан.",
+  when:"Жыл бойы. Дайындықты қыркүйекте бастаған дұрыс.",
+  go:"https://www.youtube.com/@LIFEMATH-d3v",goT:"YouTube арна",go2:"../testter/#bbzhm",go2T:"ББЖМ тесттері"},
+ {id:"ubt",c:"ubt",g:[10,11],k:"Емтихан",t:"ҰБТ: жылына бес мүмкіндік",
+  d:"ҰБТ жылына бес рет өтеді. Қаңтар, наурыз және тамыз айларындағы тестілеу ақылы бөлімге түсуге арналған. Мамыр–шілдедегі негізгі ҰБТ-ны екі рет тапсырып, грант конкурсына екі сертификаттың біреуін таңдауға болады. Құрылымы: үш міндетті және екі бейіндік пән.",
+  when:"Қаңтардағы ҰБТ-ға тіркелу әдетте желтоқсанның соңында ашылады (2025 жылы 22–30 желтоқсан). Тіркелу app.testcenter.kz сайтында немесе UTO қосымшасында.",
+  go:"https://app.testcenter.kz",goT:"app.testcenter.kz",go2:"../",go2T:"«Шың 140» сынағы",
+  src:"https://www.gov.kz/memleket/entities/astana/press/news/details/1170266?lang=kk"},
+ {id:"kvota",c:"grant",g:[10,11],k:"Грант",t:"Ауылдық квота: гранттардың 35%-ы",
+  d:"Ауыл үшін маңызды жекелеген мамандықтар бойынша мемлекеттік білім гранттарының 35%-ы ауыл мектептерінің түлектеріне бөлінеді. Квота ҰБТ балын көбейтпейді, бірақ гранттарды бөлгенде басымдық береді. Ол үшін растайтын құжат керек.",
+  when:"2026 жылы грантқа өтініш eGov арқылы 13–20 шілдеде қабылданды.",
+  go:"https://egov.kz",goT:"eGov.kz",
+  src:"https://24.kz/kz/zha-aly-tar/kogam/777194-arnajy-kvota-kimderge-karastyrylgan"},
+ {id:"serpin",c:"grant",g:[11],k:"Грант · оңтүстік өңірлерге",t:"«Серпін» бағдарламасы",
+  d:"Оңтүстік өңірлердің жастарына Солтүстік, Шығыс және Орталық Қазақстан университеттерінде тегін оқуға мүмкіндік береді. Жатақхана беріледі. Негізгі бағыттар: педагогика, инженерия, IT, ауыл шаруашылығы. 2024 жылы 19 ЖОО-да 3903 грант бөлінді.",
+  when:"Құжат қабылдау әдетте шілдеде жүреді (2024 жылы 24 шілдеге дейін).",
+  src:"https://24.kz/kz/zha-aly-tar/bilim-zh-ne-ylym/661205-serpin-ba-darlamasy-bojynsha-o-t-stik-zhastaryna-4-my-a-zhuy-grant-b-lindi"},
+ {id:"vuz",c:"grant",g:[11],k:"Грант · университеттерден",t:"ЖОО-ның өз гранттары",
+  d:"2026 жылы ректорлық, университеттік және ішкі гранттардың саны 2 мыңнан асты. Басымдық «Алтын белгі» иегерлеріне, олимпиада жеңімпаздарына және әлеуметтік осал отбасылардың балаларына беріледі. Мысалы, Д. Серікбаев атындағы ШҚТУ EKTU QUIZ конкурсы бойынша Түркістан облысының түлектеріне де грант береді. Түркістандағы Яссауи университетінде Түркия бөлген 500 квота бар.",
+  when:"Әр университет өз мерзімін жариялайды. 2026 жылы Яссауи университетінде құжат 10–15 тамызда қабылданды.",
+  src:"https://kapital.kz/gosudarstvo/151412/vuzy-kazahstana-v-etom-godu-vydelili-dve-tysyachi-dopolnitelnyh-grantov.html"},
+ {id:"shyn",c:"free",g:[5,6,7,8,9,10,11],k:"Тегін ресурс · біздің мектептен",t:"Шың 140 және Білім Арена",
+  d:"ҰБТ форматындағы сынақ, 31 тақырыптық тест, бейнесабақтар, 1–11-сыныпқа арналған ойындар және интернетсіз ойнайтын офлайн ойындар. Барлығы тегін әрі қазақ тілінде.",
+  when:"Кез келген уақытта.",
+  go:"../testter/",goT:"Тесттер",go2:"../oiyndar/",go2T:"Ойындар"},
+ {id:"khan",c:"free",g:[5,6,7,8,9,10,11],k:"Тегін ресурс",t:"Khan Academy",
+  d:"Математика мен жаратылыстану бойынша әлемдегі ең үлкен тегін оқу платформаларының бірі. Назарбаев Университетінің студенттері 2019 жылдан бері оның мазмұнын қазақ тіліне аударып келеді. Интернет нашар болса, Kolibri платформасы арқылы сабақтарды офлайн қолдануға болады.",
+  when:"Кез келген уақытта.",
+  go:"https://www.khanacademy.org",goT:"khanacademy.org",
+  src:"https://fund.nu.edu.kz/?p=5595"}
+];
+var CATS=[["all","Барлығы"],["olimp","🏅 Олимпиадалар"],["school","🏫 Мектептер"],["ubt","📝 ҰБТ / ББЖМ"],["grant","🎓 Гранттар"],["free","💻 Тегін ресурстар"]];
+var CAL=[
+ ["Қыркүйек",["Ауыл олимпиадасы: мектеп кезеңі","ББЖМ мен ҰБТ дайындығын бастау"]],
+ ["Қазан",["Ауыл олимпиадасы: аудан кезеңі"]],
+ ["Қараша",["Ауыл олимпиадасы: облыс кезеңі"]],
+ ["Желтоқсан",["Ауыл олимпиадасы: республика кезеңі","Қаңтардағы ҰБТ-ға тіркелу"]],
+ ["Қаңтар",["Қаңтардағы ҰБТ","НЗМ-ге құжат тапсыру","Пән олимпиадасы: облыс кезеңі"]],
+ ["Ақпан",["НЗМ-ге құжат тапсыру (айдың басына дейін)"]],
+ ["Наурыз",["Наурыздағы ҰБТ","Пән олимпиадасы: қорытынды кезең"]],
+ ["Сәуір",["«Мың бала»: қорытынды кезең","Пән олимпиадасы: қорытынды кезең"]],
+ ["Мамыр",["Негізгі ҰБТ басталады","ББЖМ"]],
+ ["Маусым",["Негізгі ҰБТ"]],
+ ["Шілде",["Грант конкурсына өтініш (eGov)","«Серпін» бағдарламасына құжат"]],
+ ["Тамыз",["Тамыздағы ҰБТ","Университет гранттары, Яссауи квотасы"]]
+];
+var grade=null,cat="all";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function getStars(){try{return JSON.parse(localStorage.getItem("shyn140_mumkin"))||{};}catch(e){return {};}}
+function setStars(s){try{localStorage.setItem("shyn140_mumkin",JSON.stringify(s));}catch(e){}}
+try{var g0=+localStorage.getItem("shyn140_grade");if(g0>=5&&g0<=11)grade=g0;}catch(e){}
+function card(o,st){
+  return '<div class="op"><button class="star'+(st[o.id]?" on":"")+'" data-id="'+o.id+'" title="Жоспарыма қосу">⭐</button>'+
+   '<div class="k">'+esc(o.k)+'</div><h3>'+esc(o.t)+'</h3><p>'+esc(o.d)+'</p>'+
+   '<div class="when">🗓 '+esc(o.when)+'</div><div class="gr">Кімге: '+o.g[0]+(o.g.length>1?"–"+o.g[o.g.length-1]:"")+'-сынып</div>'+
+   '<div class="links">'+(o.go?'<a href="'+o.go+'" target="_blank" rel="noopener">'+esc(o.goT)+' ↗</a>':'')+(o.go2?'<a href="'+o.go2+'">'+esc(o.go2T)+'</a>':'')+(o.src?'<a class="src" href="'+o.src+'" target="_blank" rel="noopener">Дереккөз</a>':'')+'</div></div>';
+}
+function render(){
+  $("grades").innerHTML='<button data-g="0" class="'+(grade?"":"on")+'">Барлығы</button>'+[5,6,7,8,9,10,11].map(function(g){return '<button data-g="'+g+'" class="'+(grade===g?"on":"")+'">'+g+'</button>';}).join("");
+  $("cats").innerHTML=CATS.map(function(c){return '<button data-c="'+c[0]+'" class="'+(cat===c[0]?"on":"")+'">'+c[1]+'</button>';}).join("");
+  var st=getStars();
+  var L=OPS.filter(function(o){return (!grade||o.g.indexOf(grade)>=0)&&(cat==="all"||o.c===cat);});
+  $("listTitle").textContent=grade?grade+"-сынып оқушысына: "+L.length+" мүмкіндік":"Барлық мүмкіндіктер ("+L.length+")";
+  $("list").innerHTML=L.length?L.map(function(o){return card(o,st);}).join(""):'<p class="empty">Бұл сүзгі бойынша әзірге ештеңе жоқ. «Барлығы» батырмасын бас.</p>';
+  var M=OPS.filter(function(o){return st[o.id];});
+  $("mineCard").style.display=M.length?"block":"none";
+  $("mine").innerHTML=M.map(function(o){return card(o,st);}).join("");
+  var now=new Date().getMonth(),idx=(now+12-8)%12;
+  $("cal").innerHTML=CAL.map(function(m,i){return '<div class="mo'+(i===idx?" now":"")+'"><b>'+m[0]+'</b>'+m[1].map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>';}).join("");
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g!=null){grade=+b.dataset.g||null;try{localStorage.setItem("shyn140_grade",grade||"");}catch(x){}render();}
+  else if(b.dataset.c){cat=b.dataset.c;render();}
+  else if(b.dataset.id){var s=getStars();s[b.dataset.id]=!s[b.dataset.id];setStars(s);render();}
+});
+render();
+})();
+</script>
+</body>
+</html>

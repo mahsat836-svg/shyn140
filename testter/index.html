@@ -68,7 +68,7 @@ footer a{color:var(--blue)}
 </head>
 <body>
 <header><div class="in">
-  <a href="../">← «Шың 140» сынағы</a> · <a href="../sabaqtar/">Бейнесабақтар</a> · <a href="../traektoriya/">Траектория құрастырушы</a> · <a href="../oiyndar/">🎮 Ойындар →</a>
+  <a href="../">← «Шың 140» сынағы</a> · <a href="../sabaqtar/">Бейнесабақтар</a> · <a href="../traektoriya/">Траектория құрастырушы</a> · <a href="../oiyndar/">🎮 Ойындар</a> · <a href="../menin-zholym/">🌱 Менің жолым →</a>
   <small>Шың 140 · Ауыл мектебі + ЖИ</small>
   <h1>Тақырыптық тесттер және талдау сабақтары</h1>
   <p>Әр тақырып: ереже мен шешілген мысалдар → бейнесабақ → 10 сұрақтық тест. Сұрақтар әр жолы жаңадан құрастырылады, сондықтан жаттап алу мүмкін емес — тек түсіну керек.</p>
@@ -84,6 +84,7 @@ footer a{color:var(--blue)}
     <div class="grid" id="list"></div>
     <div class="btns">
       <button class="gold" id="copyAll">📋 Барлық нәтижені көшіру</button>
+      <a href="../menin-zholym/"><button class="pri">🌱 Менің жолым: өсімімді көру</button></a>
       <a href="../traektoriya/"><button>🧭 Траектория құру</button></a>
     </div>
     <p class="note"><span class="dot r"></span>50%-дан төмен · <span class="dot y"></span>50–79% · <span class="dot g"></span>80% және жоғары · <span class="dot"></span>әлі тапсырылмаған. Нәтижелер осы құрылғыда сақталады.</p>
@@ -190,6 +191,7 @@ $("submit").onclick=function(){
   var ok=0;cur.forEach(function(it,i){if(ans[i]===it.a)ok++;});
   var pct=Math.round(ok/cur.length*100),z=zone(pct);
   var p=load();p[mode]=p[mode]||{};p[mode][topic[0]]=pct;save(p);
+  try{var H=JSON.parse(localStorage.getItem("shyn140_history"))||{};H[mode]=H[mode]||{};var L=H[mode][topic[0]]=H[mode][topic[0]]||[];L.push([Date.now(),pct]);if(L.length>30)L.splice(1,L.length-30);localStorage.setItem("shyn140_history",JSON.stringify(H));}catch(e){}
   last={ok:ok,n:cur.length,pct:pct};
   $("rTitle").textContent=topic[0];
   $("rScore").innerHTML='<span class="dot '+z+'" style="width:22px;height:22px"></span> '+ok+' / '+cur.length+' ('+pct+'%)';
@@ -226,8 +228,10 @@ $("copyAll").onclick=function(){
   DATA[mode].topics.forEach(function(t){lines.push(t[0]+"\t"+(p[t[0]]==null?"—":p[t[0]]+"%"));});
   copy(lines.join("\n"),this);
 };
-var h=location.hash.replace("#","");if(h==="bbzhm")mode="bbzhm";
+var h=decodeURIComponent(location.hash.replace("#",""));
+var hm=h.split("/")[0];if(hm==="bbzhm"||hm==="ubt")mode=hm;
 home();
+if(h.indexOf("/")>0){var want=h.slice(h.indexOf("/")+1);DATA[mode].topics.forEach(function(t){if(t[0]===want)openLesson(t);});}
 })();
 </script>
 </body>
