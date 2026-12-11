@@ -81,7 +81,8 @@ footer a{color:var(--mute)}
     <div><label class="f" for="cl">Литер</label>
       <select id="cl" class="t"><option>А</option><option>Ә</option><option>Б</option><option>В</option><option>Г</option><option value="">жоқ</option></select></div>
   </div>
-  <label class="f">Пән</label>
+  <div id="fxHead" hidden></div>
+  <label class="f" id="subsLbl">Пән</label>
   <div class="subs" id="subs"></div>
   <div class="rules"><b>⚠ Ережелер</b>
     <ul>
@@ -194,7 +195,14 @@ function check() {
   $('#go').disabled = !(name.split(' ').length >= 2 && name.length >= 5 && n && subj);
 }
 $('#nm').oninput = check; $('#cn').onchange = check;
-{ const t = new URLSearchParams(location.search).get('test'); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`); if (b) b.click(); }
+{ const t = new URLSearchParams(location.search).get('test'); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`);
+  if (b) { b.click(); const f = FX[t];
+    // Тек осы тест: пән таңдау жасырылады
+    subsEl.hidden = true; $('#subsLbl').hidden = true;
+    $('#fxHead').hidden = false;
+    $('#fxHead').innerHTML = `<div class="sub fx sel" style="margin-top:16px;pointer-events:none"><b>${f.ic || '📌'}</b>Бақылау тесті: ${f.title}<small>${f.qs.length} сұрақ · ${f.m} минут</small></div>`;
+    document.querySelector('footer').innerHTML = '© Юлдашев Кадыржан Фазылович';
+  } }
 check();
 
 /* ---- тест ---- */
