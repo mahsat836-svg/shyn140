@@ -141,7 +141,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=5"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=3"></script>
+<script src="fixed.js?v=4"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -224,7 +224,7 @@ check();
 /* ---- тест ---- */
 let T = null;
 function makeQs(s, lv) {
-  if (isFx(s)) return shuffle(fxOf(s).qs).map(q => ({ q: q.q, a: q.a, opts: shuffle([q.a, ...q.o]), t: q.t }));
+  if (isFx(s)) { const all = fxOf(s).qs; return [...shuffle(all.filter(q => !q.h)), ...shuffle(all.filter(q => q.h))].map(q => ({ q: q.q, a: q.a, opts: shuffle([q.a, ...q.o]), t: (q.h ? '⭐ ' : '') + q.t })); }
   const gens = GEN[s].filter(g => g[0] === lv), out = [], seen = new Set();
   for (let tries = 0; out.length < N && tries < 400; tries++) {
     const q = pick(gens)[1]();
