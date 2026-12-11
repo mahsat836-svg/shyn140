@@ -139,9 +139,9 @@ footer a{color:var(--mute)}
 <footer>© Юлдашев Кадыржан Фазылович · <a href="../oiyndar/">Білім Арена</a> · <a href="mugalim.html">Мұғалім</a></footer>
 </div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=2"></script>
+<script src="fixed.js?v=3"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -209,7 +209,7 @@ function check() {
   $('#go').disabled = !(name.split(' ').length >= 2 && name.length >= 5 && (n || f) && subj);
 }
 $('#nm').oninput = check; $('#cn').onchange = check;
-{ const t = new URLSearchParams(location.search).get('test'); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`);
+{ const sp = new URLSearchParams(location.search); const t = sp.get('test') || (sp.has('all') ? '' : (window.BQ_ACTIVE || '')); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`);
   if (b) { b.click(); const f = FX[t];
     // Тек осы тест: пән таңдау жасырылады
     subsEl.hidden = true; $('#subsLbl').hidden = true; $('#clsRow').hidden = true;
