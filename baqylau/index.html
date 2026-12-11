@@ -56,6 +56,11 @@ input.t:focus,select.t:focus{outline:none;border-color:var(--acc)}
 .lockic{font-size:70px}
 .pin{display:flex;gap:10px;max-width:360px;margin:16px auto 0}
 .pin button{border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;padding:0 18px}
+sup{font-size:.62em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.85em;line-height:1.15}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.sub.fx{grid-column:1/-1;border-color:#c9a23a;background:#2a2410}
+.sub.fx small{display:block;color:var(--mute);font-size:13px}
 footer{margin-top:22px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute)}
 </style>
@@ -121,6 +126,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=4"></script>
 <script src="gen.js?v=4"></script>
+<script src="fixed.js?v=1"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -163,6 +169,16 @@ flush(); addEventListener('online', flush);
 for (let i = 1; i <= 11; i++) $('#cn').insertAdjacentHTML('beforeend', `<option value="${i}">${i}-сынып</option>`);
 let subj = null;
 const subsEl = $('#subs');
+const FX = window.BQ_FIXED || {};
+const isFx = k => String(k).startsWith('fx:');
+const fxOf = k => FX[String(k).slice(3)];
+const subjName = k => isFx(k) ? fxOf(k).subj : SUBJ[k].name;
+for (const [id, f] of Object.entries(FX)) {
+  const b = document.createElement('button'); b.className = 'sub fx'; b.dataset.k = 'fx:' + id;
+  b.innerHTML = `<b>${f.ic || '📌'}</b>Бақылау тесті: ${f.title}<small>${f.qs.length} сұрақ · ${f.m} минут · мұғалім тапсырмасы</small>`;
+  b.onclick = () => { subj = b.dataset.k; subsEl.querySelectorAll('.sub').forEach(x => x.classList.toggle('sel', x === b)); check(); };
+  subsEl.append(b);
+}
 for (const k of Object.keys(GEN)) {
   const b = document.createElement('button'); b.className = 'sub'; b.dataset.k = k;
   b.innerHTML = `<b>${SUBJ[k].ic}</b>${SUBJ[k].name}`;
@@ -171,16 +187,20 @@ for (const k of Object.keys(GEN)) {
 }
 function check() {
   const n = +$('#cn').value;
-  subsEl.querySelectorAll('.sub').forEach(b => { const ok = !n || GEN[b.dataset.k].some(g => g[0] === LV(n)); b.classList.toggle('off', !ok); if (!ok && subj === b.dataset.k) { subj = null; b.classList.remove('sel'); } });
+  subsEl.querySelectorAll('.sub').forEach(b => { const ok = !n || isFx(b.dataset.k) || GEN[b.dataset.k].some(g => g[0] === LV(n)); b.classList.toggle('off', !ok); if (!ok && subj === b.dataset.k) { subj = null; b.classList.remove('sel'); } });
+  const f = isFx(subj) ? fxOf(subj) : null;
+  $('#rCount').textContent = f ? f.qs.length : N; $('#rMin').textContent = f ? f.m : MIN;
   const name = $('#nm').value.trim().replace(/\s+/g, ' ');
   $('#go').disabled = !(name.split(' ').length >= 2 && name.length >= 5 && n && subj);
 }
 $('#nm').oninput = check; $('#cn').onchange = check;
+{ const t = new URLSearchParams(location.search).get('test'); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`); if (b) b.click(); }
 check();
 
 /* ---- тест ---- */
 let T = null;
 function makeQs(s, lv) {
+  if (isFx(s)) return shuffle(fxOf(s).qs).map(q => ({ q: q.q, a: q.a, opts: shuffle([q.a, ...q.o]), t: q.t }));
   const gens = GEN[s].filter(g => g[0] === lv), out = [], seen = new Set();
   for (let tries = 0; out.length < N && tries < 400; tries++) {
     const q = pick(gens)[1]();
@@ -193,17 +213,17 @@ $('#go').onclick = () => {
   const n = +$('#cn').value, lv = LV(n);
   const name = $('#nm').value.trim().replace(/\s+/g, ' ');
   const cls = n + ($('#cl').value ? ' ' + $('#cl').value : '');
-  T = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cls, lv, subj, qs: makeQs(subj, lv), i: 0, score: 0, marks: [], t0: Date.now(), over: false };
+  T = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cls, lv, subj, qs: makeQs(subj, lv), fx: isFx(subj), min: isFx(subj) ? fxOf(subj).m : MIN, i: 0, score: 0, marks: [], t0: Date.now(), over: false };
   const total = T.qs.length;
   send({ ...base(), status: 'Басталды', total });
   try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
-  show('quiz'); $('#qWho').textContent = `${name} · ${cls} · ${SUBJ[subj].name}`;
+  show('quiz'); $('#qWho').textContent = `${name} · ${cls} · ${subjName(subj)}`;
   T.timer = setInterval(tick, 500); tick(); render();
   setTimeout(() => { T && (T.armed = true); }, 800); // толық экранға өту кезіндегі жалған сигналды елемеу
 };
-const base = () => ({ id: T.id, name: T.name, cls: T.cls, lv: LVNAME[T.lv], subj: SUBJ[T.subj].name });
+const base = () => ({ id: T.id, name: T.name, cls: T.cls, lv: LVNAME[T.lv], subj: subjName(T.subj) });
 function tick() {
-  const left = MIN * 60 - Math.floor((Date.now() - T.t0) / 1000);
+  const left = T.min * 60 - Math.floor((Date.now() - T.t0) / 1000);
   $('#qTime').textContent = '⏱ ' + Math.floor(Math.max(left, 0) / 60) + ':' + String(Math.max(left, 0) % 60).padStart(2, '0');
   $('#qTime').classList.toggle('low', left <= 60);
   if (left <= 0) finish();
@@ -212,11 +232,11 @@ function render() {
   const q = T.qs[T.i];
   $('#qNum').textContent = `${T.i + 1} / ${T.qs.length}`;
   $('#qBar').style.width = (T.i / T.qs.length * 100) + '%';
-  $('#qText').textContent = q.q;
+  if (T.fx) $('#qText').innerHTML = q.q; else $('#qText').textContent = q.q;
   const box = $('#qOpts'); box.innerHTML = '';
   q.opts.forEach((o, k) => {
     const b = document.createElement('button'); b.className = 'opt';
-    b.innerHTML = `<span>${'ABCD'[k]}</span><div></div>`; b.lastChild.textContent = o;
+    b.innerHTML = `<span>${'ABCD'[k]}</span><div></div>`; if (T.fx) b.lastChild.innerHTML = o; else b.lastChild.textContent = o;
     b.onclick = () => answer(o);
     box.append(b);
   });
@@ -224,14 +244,14 @@ function render() {
 function answer(o) {
   if (!T || T.over) return;
   const ok = o === T.qs[T.i].a; if (ok) T.score++;
-  T.marks.push((T.i + 1) + (ok ? '+' : '−'));
+  T.marks.push((T.i + 1) + (ok ? '+' : '−') + (T.fx && !ok ? '(' + T.qs[T.i].t + ')' : ''));
   T.i++;
   if (T.i >= T.qs.length) finish(); else render();
 }
 function stop() { if (!T) return; T.over = true; clearInterval(T.timer); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} }
 function finish() {
   if (!T || T.over) return; stop();
-  const total = T.qs.length, g = grade(T.score, total, T.lv), sec = Math.round((Date.now() - T.t0) / 1000);
+  const total = T.qs.length, g = grade(T.score, total, T.fx ? 'p56' : T.lv), sec = Math.round((Date.now() - T.t0) / 1000);
   const d = { ...base(), status: 'Аяқталды', score: T.score, total, grade: g, sec, detail: T.marks.join(' ') };
   setLock({ kind: 'done', name: T.name, score: T.score, total, g });
   show('done'); showDone(T.name, T.score, total, g);

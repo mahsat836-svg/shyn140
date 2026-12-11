@@ -111,6 +111,9 @@ ol.steps li{margin:6px 0}
   <tbody id="tb"><tr><td colspan="9" class="muted">Баптау жасалғаннан кейін нәтижелер осында шығады.</td></tr></tbody>
 </table></div>
 
+<h2>📌 Бақылау тестінің апта үздіктері</h2>
+<div class="box" id="fxBox"><span class="muted">Осы аптада бақылау тестін аяқтаған оқушы әзірге жоқ.</span></div>
+
 <h2>Апта үздіктері және сынып үздіктері — Instagram үшін</h2>
 <div class="two">
   <div class="box">
@@ -244,7 +247,27 @@ function topList() {
   if (byCls) return L.sort((a, b) => parseInt(a.cls) - parseInt(b.cls) || String(a.cls).localeCompare(b.cls)).slice(0, 15);
   return L.sort((a, b) => b.pct - a.pct || Number(a.sec) - Number(b.sec)).slice(0, n);
 }
+function renderFx() {
+  const best = new Map();
+  for (const a of atts) {
+    if (a.status !== 'Аяқталды' || !String(a.subj).startsWith('Бақылау') || !inPer(a.t0, 'week')) continue;
+    const pct = Number(a.score) / (Number(a.total) || 10), k = a.subj + '|' + String(a.name).toLowerCase() + '|' + a.cls, b = best.get(k);
+    if (!b || pct > b.pct || (pct === b.pct && Number(a.sec) < Number(b.sec))) best.set(k, { ...a, pct });
+  }
+  const bySubj = {};
+  for (const a of best.values()) (bySubj[a.subj] = bySubj[a.subj] || []).push(a);
+  const md = ['🥇', '🥈', '🥉'];
+  const html = Object.entries(bySubj).map(([sb, L]) => {
+    L.sort((a, b) => b.pct - a.pct || Number(a.sec) - Number(b.sec));
+    const w = L[0];
+    return `<div style="margin-bottom:14px"><b>${esc(sb)}</b> <span class="muted">· осы апта · ${L.length} оқушы</span>
+      <div style="font-size:26px;font-weight:900;color:var(--gold);margin:6px 0">🏆 Апта үздігі: ${esc(w.name)} <span style="font-size:18px">(${esc(w.cls)}) — ${esc(w.score)}/${esc(w.total)}${w.grade ? ', баға ' + esc(w.grade) : ''}</span></div>
+      <ol class="top" style="margin:0">${L.slice(0, 10).map((a, i) => `<li>${md[i] || ''} <b>${esc(a.name)}</b> — ${esc(a.cls)}: ${esc(a.score)}/${esc(a.total)}${a.grade ? ' · баға ' + esc(a.grade) : ''} <span class="muted">(${dur(Number(a.sec))})</span></li>`).join('')}</ol></div>`;
+  }).join('');
+  $('#fxBox').innerHTML = html || '<span class="muted">Осы аптада бақылау тестін аяқтаған оқушы әзірге жоқ.</span>';
+}
 function renderTop() {
+  renderFx();
   const L = topList();
   $('#wList').innerHTML = L.length ? L.map(a => `<li>${$('#wMode').value === 'cls' ? '<b style="color:var(--gold)">' + esc(a.cls) + ' сынып үздігі:</b> ' : ''}<b>${esc(shortName(a.name))}</b> — ${esc(a.cls)}, ${esc(a.subj)}: ${esc(a.score)}/${esc(a.total)}${a.grade ? ' · баға ' + esc(a.grade) : ''} <span class="muted">(${dur(Number(a.sec))})</span></li>`).join('') : '<span class="muted">Бұл аптада аяқталған тест жоқ.</span>';
   draw(L);
