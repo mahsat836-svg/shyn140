@@ -61,6 +61,19 @@ sup{font-size:.62em}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
 .sub.fx{grid-column:1/-1;border-color:#c9a23a;background:#2a2410}
 .sub.fx small{display:block;color:var(--mute);font-size:13px}
+body.fxm .wrap{max-width:820px}
+.fxhero{text-align:center;padding:26px 18px 22px;margin:-22px -22px 18px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#3b2a8a 0%,#7c3aed 45%,#db2777 100%);position:relative;overflow:hidden}
+.fxhero:before{content:"∑  π  √  x²  ÷  ∞  7ⁿ  ≡";position:absolute;inset:10px 0 auto;font-size:20px;letter-spacing:.6em;opacity:.14;white-space:nowrap}
+.fxhero .ic{font-size:52px;line-height:1}
+.fxhero h1{margin:6px 0 2px;font-size:clamp(26px,4.5vw,36px);font-weight:900}
+.fxhero p{margin:0;opacity:.9;font-size:16px}
+.fxmeta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fxmeta span{background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tchips span{background:#0f1730;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:#cfd6ff}
+.qtag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#7c3aed33;color:#d9c4ff;border:1px solid #7c3aed66}
+body.fxm .q{margin-top:12px}
+body.fxm .opt{font-size:22px;min-height:68px}
 footer{margin-top:22px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute)}
 </style>
@@ -75,7 +88,7 @@ footer a{color:var(--mute)}
 <section id="login" class="box">
   <label class="f" for="nm">Аты-жөнің (тегі мен аты)</label>
   <input id="nm" class="t" maxlength="60" autocomplete="off" placeholder="Мысалы: Әлиев Нұрсұлтан">
-  <div class="row">
+  <div class="row" id="clsRow">
     <div><label class="f" for="cn">Сыныбың</label>
       <select id="cn" class="t"><option value="">—</option></select></div>
     <div><label class="f" for="cl">Литер</label>
@@ -99,6 +112,7 @@ footer a{color:var(--mute)}
 <section id="quiz" class="box" hidden>
   <div class="top"><div class="who" id="qWho"></div><div class="chip" id="qNum"></div><div class="chip" id="qTime"></div></div>
   <div class="bar"><i id="qBar"></i></div>
+  <span class="qtag" id="qTag" hidden></span>
   <div class="q" id="qText"></div>
   <div class="opts" id="qOpts"></div>
 </section>
@@ -127,7 +141,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=4"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=1"></script>
+<script src="fixed.js?v=2"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -136,7 +150,7 @@ const URLX = (() => {
 })();
 const N = window.BQ_COUNT || 10, MIN = window.BQ_MINUTES || 15;
 const LV = n => n <= 4 ? 'p14' : n <= 6 ? 'p56' : n <= 9 ? 'bbzhm' : 'ubt';
-const LVNAME = { p14: '1–4 сынып', p56: '5–6 сынып', bbzhm: '7–9 · ББЖМ', ubt: '10–11 · ҰБТ' };
+const LVNAME = { fx: 'Математика', p14: '1–4 сынып', p56: '5–6 сынып', bbzhm: '7–9 · ББЖМ', ubt: '10–11 · ҰБТ' };
 // Баға шкаласы (1–4 және 5–6 сыныптар): 0–2 → 2, 3–5 → 3, 6–7 → 4, 8–10 → 5 (10 сұраққа)
 function grade(score, total, lv) {
   if (lv !== 'p14' && lv !== 'p56') return '';
@@ -192,15 +206,17 @@ function check() {
   const f = isFx(subj) ? fxOf(subj) : null;
   $('#rCount').textContent = f ? f.qs.length : N; $('#rMin').textContent = f ? f.m : MIN;
   const name = $('#nm').value.trim().replace(/\s+/g, ' ');
-  $('#go').disabled = !(name.split(' ').length >= 2 && name.length >= 5 && n && subj);
+  $('#go').disabled = !(name.split(' ').length >= 2 && name.length >= 5 && (n || f) && subj);
 }
 $('#nm').oninput = check; $('#cn').onchange = check;
 { const t = new URLSearchParams(location.search).get('test'); const b = t && subsEl.querySelector(`[data-k="fx:${t}"]`);
   if (b) { b.click(); const f = FX[t];
     // Тек осы тест: пән таңдау жасырылады
-    subsEl.hidden = true; $('#subsLbl').hidden = true;
-    $('#fxHead').hidden = false;
-    $('#fxHead').innerHTML = `<div class="sub fx sel" style="margin-top:16px;pointer-events:none"><b>${f.ic || '📌'}</b>Бақылау тесті: ${f.title}<small>${f.qs.length} сұрақ · ${f.m} минут</small></div>`;
+    subsEl.hidden = true; $('#subsLbl').hidden = true; $('#clsRow').hidden = true;
+    document.body.classList.add('fxm'); document.querySelector('header').hidden = true;
+    $('#login').insertAdjacentHTML('afterbegin', `<div class="fxhero"><div class="ic">${f.ic || '📐'}</div><h1>${f.title}</h1><p>${f.period || ''}</p><div class="fxmeta"><span>📝 ${f.qs.length} сұрақ</span><span>⏱ ${f.m} минут</span><span>🏆 Апта үздігі анықталады</span></div></div>`);
+    if (f.topics) { $('#fxHead').hidden = false; $('#fxHead').innerHTML = `<label class="f">Тақырыптар</label><div class="tchips">${f.topics.map(x => `<span>${x}</span>`).join('')}</div>`; }
+    $('#nm').placeholder = 'Тегі мен атың, мысалы: Әлиев Нұрсұлтан';
     document.querySelector('footer').innerHTML = '© Юлдашев Кадыржан Фазылович';
   } }
 check();
@@ -218,14 +234,15 @@ function makeQs(s, lv) {
   return out;
 }
 $('#go').onclick = () => {
-  const n = +$('#cn').value, lv = LV(n);
+  const n = +$('#cn').value; let lv = LV(n);
   const name = $('#nm').value.trim().replace(/\s+/g, ' ');
-  const cls = n + ($('#cl').value ? ' ' + $('#cl').value : '');
+  const cls = isFx(subj) ? '' : n + ($('#cl').value ? ' ' + $('#cl').value : '');
+  if (isFx(subj)) lv = 'fx';
   T = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cls, lv, subj, qs: makeQs(subj, lv), fx: isFx(subj), min: isFx(subj) ? fxOf(subj).m : MIN, i: 0, score: 0, marks: [], t0: Date.now(), over: false };
   const total = T.qs.length;
   send({ ...base(), status: 'Басталды', total });
   try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
-  show('quiz'); $('#qWho').textContent = `${name} · ${cls} · ${subjName(subj)}`;
+  show('quiz'); $('#qWho').textContent = cls ? `${name} · ${cls} · ${subjName(subj)}` : `👤 ${name}`;
   T.timer = setInterval(tick, 500); tick(); render();
   setTimeout(() => { T && (T.armed = true); }, 800); // толық экранға өту кезіндегі жалған сигналды елемеу
 };
@@ -240,6 +257,7 @@ function render() {
   const q = T.qs[T.i];
   $('#qNum').textContent = `${T.i + 1} / ${T.qs.length}`;
   $('#qBar').style.width = (T.i / T.qs.length * 100) + '%';
+  $('#qTag').hidden = !T.fx; if (T.fx) $('#qTag').textContent = q.t;
   if (T.fx) $('#qText').innerHTML = q.q; else $('#qText').textContent = q.q;
   const box = $('#qOpts'); box.innerHTML = '';
   q.opts.forEach((o, k) => {
