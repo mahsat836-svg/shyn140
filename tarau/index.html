@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<title>Тарау тесттері — 20 сұрақ, 45 минут — Шың 140</title>
+<link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/tarau/">
+<meta name="description" content="Тарау аяқталғанда тапсырылатын тесттер: 5-сынып математика (жай бөлшектер), 10-сынып алгебра (тригонометриялық теңдеулер мен теңсіздіктер), 11-сынып математикалық сауаттылық. 20 сұрақ, 45 минут, нәтиже мұғалімнің Google кестесіне.">
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#0f1b3d;--mut:#60708f;--line:#e3e8f2;--blue:#2f6fdb;--navy:#0b1530;--gold:#f5b841;--red:#e5484d;--grn:#1fa463}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 2px}
+.fr sup{border-bottom:1.5px solid currentColor;padding:0 3px;font-size:1em;vertical-align:baseline}
+.fr sub{padding:0 3px;font-size:1em;vertical-align:baseline}
+header{background:radial-gradient(circle at 85% 10%,#f5b84155,transparent 45%),linear-gradient(135deg,#0b1530,#2f6fdb);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 40px}
+header a{color:#fff;opacity:.85;text-decoration:none;font-size:14px}
+header h1{margin:8px 0 4px;font-size:26px}
+header p{margin:0;opacity:.9}
+main{max-width:760px;margin:-24px auto 60px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(15,27,61,.05);margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:#eaf0fb;color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff}.btn.gold{background:var(--gold);color:#14213d}.btn.red{background:var(--red);color:#fff}
+.btn.sm{padding:8px 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.seg button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.test{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.test b{display:block;font-size:17px}
+.test small{color:var(--mut);display:block;margin-top:3px}
+.test .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{background:#eef3ff;color:var(--blue);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.tag.g{background:#e6f7ef;color:var(--grn)}.tag.r{background:#fdecec;color:var(--red)}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);font-weight:700;margin:10px 0 4px}
+/* test screen */
+#run{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;overflow:auto;user-select:none;-webkit-user-select:none}
+#run.on{display:block}
+.tbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;z-index:2}
+.tbar .tt{flex:1;font-weight:800;font-size:14px;line-height:1.2}
+.tbar .tm{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;background:#eef3ff;color:var(--blue);border-radius:10px;padding:6px 10px}
+.tbar .tm.low{background:#fdecec;color:var(--red)}
+.prog{height:6px;background:#e3e8f2}.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.qwrap{max-width:680px;margin:0 auto;padding:18px 14px 130px}
+.qn{color:var(--mut);font-weight:800;font-size:13px}
+.qq{font-size:21px;font-weight:800;margin:6px 0 16px;line-height:1.45}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;font-size:18px;font-weight:700}
+.op .k{flex:none;width:30px;height:30px;border-radius:50%;background:#eef2fa;display:grid;place-items:center;font-size:14px}
+.op.sel{border-color:var(--blue);background:#eef4ff}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.dots span{width:28px;height:28px;border-radius:8px;background:#e9eef7;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer}
+.dots span.a{background:#cfe0ff;color:var(--blue)}.dots span.c{outline:2px solid var(--blue)}
+.qnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.warn{background:#fff6dc;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#8a6400;margin-bottom:10px}
+.res{text-align:center}
+.big{font-size:56px;font-weight:900;margin:4px 0}
+.msg{border-radius:14px;padding:12px 14px;margin:12px 0;text-align:left;font-weight:600}
+.msg.r{background:#fdecec}.msg.y{background:#fff6dc}.msg.g{background:#e6f7ef}
+.rv{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px;margin:8px 0;text-align:left}
+.rv .s{color:var(--mut);font-size:14px;margin-top:6px}
+.oq{background:#fff8e6;border:1px solid #f5d27a;border-radius:14px;padding:12px;margin:8px 0;text-align:left}
+.oq a{display:inline-block;margin-top:6px;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;font-size:14px}
+/* lock */
+.lock{position:fixed;inset:0;z-index:60;background:#7f1d1d;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.lock .box{max-width:400px}
+.lock h2{font-size:28px;margin:8px 0}
+.lock input{margin-top:14px;text-align:center;font-size:22px;letter-spacing:6px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,16,32,.6);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:#fff;width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:720px){.modal{align-items:center}.panel{border-radius:22px}}
+.rules li{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;opacity:0;transition:.25s;z-index:70;pointer-events:none}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <a href="../app/">← Шың 140</a>
+  <h1>📝 Тарау тесттері</h1>
+  <p>Тарау аяқталғанда тапсырылады · 20 сұрақ · 45 минут · сайттан шықсаң тест өшеді</p>
+</header>
+<main>
+  <div class="card" id="who"></div>
+  <div class="seg" id="seg"></div>
+  <div id="list"></div>
+  <div class="card">
+    <b>👩‍🏫 Мұғалімге</b>
+    <p style="color:var(--mut);font-size:14px;margin:6px 0 10px">Әр оқушыға сұрақтар жаңадан құрастырылады, сондықтан көршісінен көшіре алмайды. Нәтиже Google кестеңізге түседі («Деңгей» = «Тарау тесті»). Өз сұрақтарыңызды да енгізе аласыз: «?» сұрақ, «+» дұрыс жауап, «-» қате жауаптар.</p>
+    <div class="row"><button class="btn" id="addT">➕ Өз тестіңізді қосу</button><a class="btn" href="../baqylau/mugalim.html" style="text-decoration:none">📊 Мұғалім панелі</a></div>
+  </div>
+</main>
+<div id="run"></div>
+<div id="toast"></div>
+
+<script src="../baqylau/config.js"></script>
+<script src="../testter/gen.js"></script>
+<script src="../assets/paragraphs.js"></script>
+<script src="bank.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var TA=window.TARAU, AK="shyn140_app", SK="shyn140_tarau";
+var app=loadApp(), st=loadSt(), gSel=null;
+function loadApp(){try{return JSON.parse(localStorage.getItem(AK))||{};}catch(e){return {};}}
+function saveApp(){try{localStorage.setItem(AK,JSON.stringify(app));}catch(e){}}
+function loadSt(){try{return JSON.parse(localStorage.getItem(SK))||{best:{},custom:[],active:null,lock:null};}catch(e){return {best:{},custom:[],active:null,lock:null};}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(st));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2400);}
+function mark(ok,n){var x=ok*10/n;return x<=2.5?2:x<=5.5?3:x<=7.5?4:5;} // 20 сұрақ: 0–5 → 2, 6–11 → 3, 12–15 → 4, 16–20 → 5
+function allTests(){return TA.TESTS.concat(st.custom||[]);}
+function byId(id){return allTests().find(function(t){return t.id===id;});}
+
+/* ---------- Google кестесі ---------- */
+function send(d){var u=(window.BQ_URL||"").trim();if(!u)return;try{fetch(u,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(function(){});}catch(e){try{navigator.sendBeacon(u,new Blob([JSON.stringify(d)],{type:"text/plain;charset=utf-8"}));}catch(_){}}}
+function rec(t,ok,n,status,detail,sec){return {id:"tarau-"+Date.now().toString(36),name:app.name||"—",cls:(app.cls||"")+(app.lit||""),lv:"Тарау тесті",subj:t.title,score:ok,total:n,grade:status==="аяқталды"?String(mark(ok,n)):"",status:status,reason:status==="аяқталды"?"":"сайттан шықты",sec:sec||"",detail:(detail||"").slice(0,190)};}
+
+/* ---------- басты бет ---------- */
+function who(){ $("who").innerHTML=app.name?'<div class="row" style="justify-content:space-between"><div><b>'+esc(app.name)+'</b><div style="color:var(--mut);font-size:14px">'+esc((app.cls||"?")+(app.lit?" «"+app.lit+"»":""))+'-сынып</div></div><button class="btn sm" id="chg">✏️ Өзгерту</button></div>':
+  '<b>Тест тапсыру үшін аты-жөніңді жаз</b><label>Аты-жөнің</label><input id="wN" placeholder="Мысалы: Айбек Сейітов"><div class="row" style="margin-top:8px"><select id="wC" style="flex:1"><option value="">Сынып</option>'+[5,6,7,8,9,10,11].map(function(g){return "<option>"+g+"</option>";}).join("")+'</select><input id="wL" placeholder="Литер (А, Ә…)" style="flex:1"></div><button class="btn pri" id="wGo" style="margin-top:10px;width:100%">Сақтау</button>';
+  var c=$("chg");if(c)c.onclick=function(){app.name="";who();};
+  var g=$("wGo");if(g)g.onclick=function(){var n=$("wN").value.trim(),cl=$("wC").value;if(!n||!cl){toast("Аты-жөнің мен сыныбыңды жаз");return;}app.name=n;app.cls=cl;app.lit=$("wL").value.trim().toUpperCase().slice(0,2);saveApp();gSel=+cl;who();list();};}
+function list(){var gs=[];allTests().forEach(function(t){if(gs.indexOf(t.g)<0)gs.push(t.g);});gs.sort(function(a,b){return a-b;});
+  if(gSel==null)gSel=gs.indexOf(+app.cls)>=0?+app.cls:gs[0];
+  $("seg").innerHTML=gs.map(function(g){return '<button class="'+(g===gSel?"on":"")+'" data-g="'+g+'">'+g+'-сынып</button>';}).join("");
+  $("seg").querySelectorAll("button").forEach(function(b){b.onclick=function(){gSel=+b.dataset.g;list();};});
+  $("list").innerHTML=allTests().filter(function(t){return t.g===gSel;}).map(function(t){var b=st.best[t.id];
+    return '<button class="test" data-id="'+esc(t.id)+'"><b>'+esc(t.title)+'</b><small>'+esc(t.subj)+' · '+esc(t.ktj||"")+'</small><div class="meta"><span class="tag">20 сұрақ</span><span class="tag">45 минут</span>'+(t.custom?'<span class="tag">мұғалім тесті</span>':'')+(b!=null?'<span class="tag '+(b>=12?"g":"r")+'">ең жақсы: '+b+'/20</span>':'')+'</div></button>';}).join("")||'<p style="color:var(--mut)">Бұл сыныпқа тест әлі жоқ.</p>';
+  $("list").querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){rules(byId(b.dataset.id));};});}
+
+/* ---------- ережелер ---------- */
+function rules(t){if(!app.name){toast("Алдымен аты-жөніңді жаз");window.scrollTo(0,0);return;}
+  var m=document.createElement("div");m.className="modal";m.innerHTML='<div class="panel"><h2 style="margin:0 0 6px">'+esc(t.title)+'</h2><div style="color:var(--mut)">'+esc(t.ktj||"")+'</div><ul class="rules"><li>📋 <b>20 сұрақ</b>, әрқайсысында 4 жауап, біреуі дұрыс.</li><li>⏱ <b>45 минут</b>. Уақыт біткенде тест өзі аяқталады.</li><li>🚫 <b>Сайттан шықсаң, басқа қосымшаны ашсаң немесе экранды ауыстырсаң — тест өшеді</b>, нәтиже мұғалімге «сайттан шықты» деп жіберіледі.</li><li>🔁 Сұрақтар әр оқушыда әртүрлі.</li><li>☁️ Нәтиже мұғалімнің Google кестесіне автоматты түседі.</li></ul><div class="row"><button class="btn pri" id="rGo" style="flex:1">Бастау 🚀</button><button class="btn" id="rNo">Бас тарту</button></div></div>';
+  document.body.appendChild(m);$("rNo").onclick=function(){m.remove();};$("rGo").onclick=function(){m.remove();start(t);};}
+
+/* ---------- тест ---------- */
+var T=null,timer=null,guardOn=false;
+function start(t){var qs;try{qs=t.custom?TA.shuffle(t.q).slice(0,20).map(function(x){return{q:esc(x[0]),a:esc(x[1]),o:TA.shuffle(x.slice(1)).map(esc),s:""};}):t.make();}catch(e){qs=[];}
+  if(!qs.length){toast("Сұрақтар құрастырылмады");return;}
+  T={t:t,qs:qs,ans:[],i:0,t0:Date.now(),end:Date.now()+45*60000,done:false};
+  st.active={id:t.id,t0:T.t0};save();
+  try{var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(function(){});}catch(e){}
+  $("run").classList.add("on");document.body.style.overflow="hidden";draw();clearInterval(timer);timer=setInterval(tick,1000);
+  setTimeout(function(){guardOn=true;},1500);}
+function tick(){if(!T||T.done)return;var s=Math.max(0,Math.round((T.end-Date.now())/1000));var el=document.querySelector("#run .tm");if(el){el.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);el.classList.toggle("low",s<300);}if(s<=0)finish(true);}
+function draw(){var Q=T.qs[T.i],K=["A","B","C","D"],answered=T.ans.filter(function(a){return a!=null;}).length;
+  $("run").innerHTML='<div class="tbar"><div class="tt">'+esc(T.t.title)+'<br><small style="color:var(--mut);font-weight:600">'+esc(app.name)+'</small></div><div class="tm"></div></div><div class="prog"><i style="width:'+(answered/T.qs.length*100)+'%"></i></div>'+
+   '<div class="qwrap"><div class="warn">🚫 Сайттан шықпа — тест өшеді</div><div class="qn">Сұрақ '+(T.i+1)+' / '+T.qs.length+'</div><div class="qq">'+Q.q+'</div>'+Q.o.map(function(o,k){return '<button class="op'+(T.ans[T.i]===o?" sel":"")+'" data-k="'+k+'"><span class="k">'+K[k]+'</span><span>'+o+'</span></button>';}).join("")+
+   '<div class="dots">'+T.qs.map(function(_,k){return '<span class="'+(T.ans[k]!=null?"a ":"")+(k===T.i?"c":"")+'" data-j="'+k+'">'+(k+1)+'</span>';}).join("")+'</div></div>'+
+   '<div class="qnav"><button class="btn" id="tP" '+(T.i?"":"disabled")+'>←</button><button class="btn pri" id="tN">'+(T.i<T.qs.length-1?"Келесі →":"Аяқтау ✓")+'</button><button class="btn gold" id="tF">Аяқтау</button></div>';
+  tick();
+  $("run").querySelectorAll(".op").forEach(function(b){b.onclick=function(){T.ans[T.i]=Q.o[+b.dataset.k];if(T.i<T.qs.length-1)T.i++;draw();};});
+  $("run").querySelectorAll(".dots span").forEach(function(s){s.onclick=function(){T.i=+s.dataset.j;draw();};});
+  $("tP").onclick=function(){T.i--;draw();};
+  $("tN").onclick=function(){if(T.i<T.qs.length-1){T.i++;draw();}else ask();};
+  $("tF").onclick=ask;}
+function ask(){var e=T.qs.length-T.ans.filter(function(a){return a!=null;}).length;var f=$("tF");if(e&&!f.dataset.s){f.dataset.s=1;f.textContent="Бос сұрақ: "+e+". Аяқтау?";return;}finish(false);}
+
+/* ---------- сайттан шығуды бақылау ---------- */
+var blurT=null;
+function leave(why){if(!guardOn||!T||T.done)return;T.done=true;clearInterval(timer);guardOn=false;
+  var ok=0;T.qs.forEach(function(Q,k){if(T.ans[k]===Q.a)ok++;});
+  send(rec(T.t,ok,T.qs.length,"өшірілді",why+"; жауап берілгені: "+T.ans.filter(function(a){return a!=null;}).length,Math.round((Date.now()-T.t0)/1000)));
+  st.active=null;st.lock={id:T.t.id,title:T.t.title,time:Date.now()};save();
+  pushHist(T.t,ok,T.qs.length,"өшірілді");showLock();}
+document.addEventListener("visibilitychange",function(){if(document.hidden)leave("басқа бетке/қосымшаға өтті");});
+window.addEventListener("pagehide",function(){leave("бетті жапты");});
+window.addEventListener("blur",function(){if(!guardOn)return;clearTimeout(blurT);blurT=setTimeout(function(){if(!document.hasFocus())leave("терезеден шықты");},1200);});
+window.addEventListener("focus",function(){clearTimeout(blurT);});
+document.addEventListener("fullscreenchange",function(){if(T&&!T.done&&!document.fullscreenElement&&guardOn)toast("Толық экраннан шықтың — сайттан кетпе!");});
+document.addEventListener("contextmenu",function(e){if(T&&!T.done)e.preventDefault();});
+document.addEventListener("copy",function(e){if(T&&!T.done)e.preventDefault();});
+function showLock(){var L=st.lock;if(!L)return;$("run").classList.remove("on");$("run").innerHTML="";document.body.style.overflow="hidden";
+  var d=document.createElement("div");d.className="lock";d.id="lockEl";d.innerHTML='<div class="box"><div style="font-size:64px">🚫</div><h2>Тест өшірілді</h2><p>«'+esc(L.title)+'» тесті кезінде сайттан шықтың. Нәтиже мұғалімге «сайттан шықты» деп жіберілді.</p><p style="opacity:.85">Қайта тапсыру үшін мұғалім кодын енгізсін.</p><input id="pin" type="password" inputmode="numeric" placeholder="Мұғалім коды" autocomplete="off"><button class="btn gold" id="unl" style="margin-top:12px;width:100%">Ашу</button></div>';
+  document.body.appendChild(d);$("unl").onclick=function(){if($("pin").value===String(window.BQ_PIN||"2026")){st.lock=null;save();d.remove();document.body.style.overflow="";list();toast("Ашылды");}else toast("Код қате");};}
+
+/* ---------- нәтиже ---------- */
+function pushHist(t,ok,n,status){app=loadApp();app.hist=app.hist||[];app.hist.unshift({t:Date.now(),kind:"tarau",title:"📝 "+t.title+(status==="өшірілді"?" (өшірілді)":""),ok:ok,n:n,pct:Math.round(ok/n*100),sec:0,wrong:[]});app.hist=app.hist.slice(0,200);saveApp();}
+var LOP={"5.1.2.16":[125,105,"Жай бөлшектерді ортақ бөлімге келтіру, салыстыру"],"5.1.2.17":[125,112,"Жай бөлшектерді қосу және азайту"],"5.1.2.18":[125,112,"Жай бөлшектерді қосу және азайту"],"5.1.2.19":[125,116,"Аралас сандарды қосу және азайту"],"5.1.2.20":[125,116,"Аралас сандарды қосу және азайту"],"5.1.2.21":[125,130,"Жай бөлшектер мен аралас сандарды көбейту"],"5.1.1.12":[125,130,"Өзара кері сандар"],"5.1.2.22":[125,130,"Өзара кері сандар"],"5.1.2.23":[125,134,"Жай бөлшектер мен аралас сандарды бөлу"]};
+function finish(timeout){if(!T||T.done&&!timeout)return;T.done=true;guardOn=false;clearInterval(timer);
+  var ok=0,wrong=[],los={};T.qs.forEach(function(Q,k){if(T.ans[k]===Q.a)ok++;else{wrong.push(k);if(Q.lo)los[Q.lo]=(los[Q.lo]||0)+1;}});
+  var n=T.qs.length,pct=Math.round(ok/n*100),pass=ok*2>=n,mk=mark(ok,n),sec=Math.round((Date.now()-T.t0)/1000);
+  st.best[T.t.id]=Math.max(st.best[T.t.id]||0,ok);st.active=null;save();
+  send(rec(T.t,ok,n,"аяқталды",Object.keys(los).map(function(l){return l+" ("+los[l]+" қате)";}).join("; "),sec));
+  pushHist(T.t,ok,n,"аяқталды");
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+  var h='<div class="tbar"><div class="tt">'+esc(T.t.title)+'</div></div><div class="qwrap res"><div class="big">'+ok+'/'+n+'</div><b>'+pct+'% · баға: '+mk+'</b>'+(timeout?'<div class="msg y">⏰ Уақыт бітті.</div>':'')+'<div style="color:var(--mut);font-size:13px;margin-top:6px">☁️ Нәтиже мұғалімнің Google кестесіне жіберілді</div>';
+  h+=pass?'<div class="msg '+(pct>=80?"g":"y")+'">'+(pct>=80?"Керемет! Тарау меңгерілді.":"Жақсы! Енді қатемен жұмыс жаса.")+'</div>':'<div class="msg r">Жартысына жетпеді. Жауаптар әзірге жабық: оқулықты қайталап, мұғалімнен кеңес ал.</div>';
+  var lk=Object.keys(los).filter(function(l){return LOP[l];});
+  if(lk.length){var seen={};h+='<h3 style="text-align:left">📖 Оқулықтан қайтала</h3>'+lk.map(function(l){var x=LOP[l];if(seen[x[1]])return"";seen[x[1]]=1;return '<div class="oq"><b>'+esc(x[2])+'</b> <span style="color:var(--mut)">('+l+', '+los[l]+' қате)</span><br><a href="'+PARAGRAPHS.viewer(x[0],x[1],x[2])+'" target="_blank" rel="noopener">📖 5-сынып оқулығы, '+x[1]+'-бет</a></div>';}).join("");}
+  if(pass&&wrong.length)h+='<h3 style="text-align:left">🔍 Қатемен жұмыс ('+wrong.length+')</h3>'+wrong.map(function(k){var Q=T.qs[k];return '<div class="rv"><div style="font-weight:700">'+(k+1)+'. '+Q.q+'</div>Сенің жауабың: <b>'+(T.ans[k]==null?"—":T.ans[k])+'</b> · Дұрыс: <b style="color:var(--grn)">'+Q.a+'</b>'+(Q.s?'<div class="s">'+Q.s+'</div>':'')+'</div>';}).join("");
+  h+='<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="bk">Тесттер тізімі</button><a class="btn" href="../app/" style="text-decoration:none">🏠 Шың 140</a></div></div>';
+  $("run").innerHTML=h;$("run").scrollTop=0;$("bk").onclick=function(){$("run").classList.remove("on");$("run").innerHTML="";document.body.style.overflow="";T=null;list();};}
+
+/* ---------- мұғалім тесті ---------- */
+function parseQ(txt){var out=[],cur=null;txt.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var c=l[0],t=l.slice(1).trim();if(c==="?"){if(cur)out.push(cur);cur={q:t,a:null,w:[]};}else if(cur&&c==="+")cur.a=t;else if(cur&&c==="-")cur.w.push(t);else if(cur&&!cur.a&&!cur.w.length)cur.q+=" "+l;});if(cur)out.push(cur);
+  return out.filter(function(x){return x.q&&x.a&&x.w.length>=1;}).map(function(x){return [x.q,x.a].concat(x.w.slice(0,3));});}
+$("addT").onclick=function(){var m=document.createElement("div");m.className="modal";m.innerHTML='<div class="panel"><h2 style="margin:0">➕ Өз тестіңіз</h2><label>Тест атауы</label><input id="eT" placeholder="Мысалы: Бөлшектер — тарау тесті"><div class="row"><div style="flex:1"><label>Сынып</label><select id="eG">'+[5,6,7,8,9,10,11].map(function(g){return "<option>"+g+"</option>";}).join("")+'</select></div><div style="flex:2"><label>Пән</label><input id="eS" value="Математика"></div></div><label>Сұрақтар (20 сұраққа дейін алынады)</label><textarea id="eQ" rows="10" placeholder="? 2/3 + 1/6 = ?\n+ 5/6\n- 3/9\n- 1/2\n- 3/6"></textarea><div id="eI" style="color:var(--mut);font-size:13px"></div><div class="row" style="margin-top:10px"><button class="btn pri" id="eSave">Сақтау және сілтеме жасау</button><button class="btn" id="eNo">Жабу</button></div></div>';
+  document.body.appendChild(m);$("eNo").onclick=function(){m.remove();};$("eQ").oninput=function(){$("eI").textContent="Танылған сұрақ: "+parseQ(this.value).length;};
+  $("eSave").onclick=function(){var q=parseQ($("eQ").value),t=$("eT").value.trim();if(!t||q.length<5){toast("Атауы мен кемінде 5 сұрақ керек");return;}
+    var T0={id:"c"+Date.now().toString(36),custom:true,g:+$("eG").value,subj:$("eS").value.trim()||"Математика",title:t,ktj:"Мұғалім енгізген тест",q:q};st.custom.push(T0);save();m.remove();gSel=T0.g;list();share(T0);};};
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));}
+function share(t){var url=location.origin+location.pathname+"#t="+b64e(JSON.stringify({t:t.title,g:t.g,s:t.subj,q:t.q}));try{navigator.clipboard.writeText(url);}catch(e){}window.open("https://wa.me/?text="+encodeURIComponent("📝 «"+t.title+"» тесті (20 сұрақ, 45 мин): "+url),"_blank");toast("🔗 Сілтеме көшірілді");}
+function importHash(){var m=location.hash.match(/#t=([A-Za-z0-9_-]+)/);if(!m)return;try{var d=JSON.parse(b64d(m[1]));if(!d.t||!Array.isArray(d.q))return;var ex=st.custom.find(function(x){return x.title===d.t;});if(!ex){ex={id:"c"+Date.now().toString(36),custom:true,g:+d.g||5,subj:String(d.s||"Математика"),title:String(d.t),ktj:"Мұғалім енгізген тест",q:d.q.filter(Array.isArray).map(function(x){return x.slice(0,5).map(String);})};st.custom.push(ex);save();}gSel=ex.g;history.replaceState(null,"",location.pathname);toast("📝 Мұғалімнің тесті қосылды");}catch(e){}}
+
+/* ---------- іске қосу ---------- */
+importHash();
+if(st.active){var a=byId(st.active.id)||{title:"Тарау тесті",id:st.active.id};send(rec(a,0,20,"өшірілді","тест кезінде бет қайта жүктелді",Math.round((Date.now()-st.active.t0)/1000)));st.lock={id:a.id,title:a.title,time:Date.now()};st.active=null;save();}
+who();list();if(st.lock)showLock();
+})();
+</script>
+</body>
+</html>
