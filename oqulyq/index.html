@@ -58,15 +58,16 @@ let doc, cur = P0, scale = 1, rendering = false;
 try {
   // Тек керек бөліктерін жүктейміз (Range): бүкіл кітап жүктелмейді — ауыл интернетіне жеңіл
   const URL_ = `https://books.okulyk.com/${B}/${B}.pdf`;
+  setTimeout(() => { if (!doc) { const a = document.createElement("div"); a.style.cssText = "margin-top:14px"; a.innerHTML = 'Интернет баяу болса, <a style="color:#f5b841" href="' + $("full").href + '" target="_blank" rel="noopener">кітапты okulyk.kz сайтынан ашыңыз</a>, ' + cur + '-бетке өтіңіз.'; $("lt").after(a); } }, 25000);
   const rng = (a, b) => fetch(URL_, { headers: { Range: `bytes=${a}-${b - 1}` }, cache: "no-store" }).then(r => { if (r.status !== 206) throw new Error("range " + r.status); return r; });
-  const head = await rng(0, 65536);
+  const head = await rng(0, 1048576);
   const total = +((head.headers.get("content-range") || "").split("/")[1]);
   const first = new Uint8Array(await head.arrayBuffer());
   let opts;
   if (total > 0) {
     const tr = new lib.PDFDataRangeTransport(total, first);
-    tr.requestDataRange = (a, b) => { rng(a, b).then(r => r.arrayBuffer()).then(buf => tr.onDataRange(a, new Uint8Array(buf))).catch(() => {}); };
-    opts = { range: tr, length: total, rangeChunkSize: 131072, disableAutoFetch: true, disableStream: true };
+    let got = 1; tr.requestDataRange = (a, b) => { rng(a, b).then(r => r.arrayBuffer()).then(buf => { got++; $("lt").textContent = "Оқулық беті ашылуда… (" + got + " МБ)"; tr.onDataRange(a, new Uint8Array(buf)); }).catch(() => {}); };
+    opts = { range: tr, length: total, rangeChunkSize: 1048576, disableAutoFetch: true, disableStream: true };
   } else opts = { url: URL_, disableAutoFetch: true, disableStream: true };
   doc = await lib.getDocument(opts).promise;
 } catch (e) {
