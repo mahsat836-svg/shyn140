@@ -103,6 +103,8 @@ input.nm{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px
 .onb .grades button.on{background:var(--gold);color:#14213d;border-color:var(--gold)}
 @media (min-width:900px){.slide{padding-right:120px}.rail{right:calc(50% - 360px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.embed #top{padding-left:132px}
+.embed #nav a[href="../kitap/"]{display:none}
 </style>
 </head>
 <body>
@@ -134,6 +136,7 @@ input.nm{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:1px
 <script>
 (function(){
 "use strict";
+if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");
 var S=window.SHYN_GEN, $=function(i){return document.getElementById(i);};
 var UBT=["Сандар жиыны","Арифметикалық амалдар","Бөлшектер мен рационал сандар","Түбір және дәреже","Санның бөлгіштері (жай, натурал)","Пайыз және пропорция","Сызықтық және квадрат теңдеулер","Теңсіздіктер","Функция және график","Прогрессиялар","Логарифм және көрсеткіштік функция","Тригонометрия","Туынды және интеграл","Планиметрия","Стереометрия","Мәтінді есептер (мат. сауаттылық)"];
 var BBZ=S.BBZHM_KEYS.slice();

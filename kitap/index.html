@@ -82,6 +82,8 @@ label{font-size:13px;color:var(--mut);font-weight:700;display:block;margin:10px 
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14213d;color:#fff;font-weight:700;border-radius:999px;padding:10px 16px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
 #toast.show{opacity:1}
 .ln{display:inline-flex;gap:6px;align-items:center;margin-top:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;color:#fff;font-weight:800;text-decoration:none;opacity:1!important}
+.embed header>.in>a,.embed .ln{display:none}
+.embed header{padding-top:14px}
 </style>
 </head>
 <body>
@@ -117,10 +119,12 @@ label{font-size:13px;color:var(--mut);font-weight:700;display:block;margin:10px 
 <div class="modal" id="m"><div class="panel" id="mp"></div></div>
 <div id="toast"></div>
 
+<script src="../baqylau/config.js"></script>
 <script src="books.js"></script>
 <script>
 (function(){
 "use strict";
+if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");
 var $=function(i){return document.getElementById(i);};
 var K="shyn140_kitap", LK="shyn140_lenta";
 var st=load(), custom=st.custom||[], filter="all";
@@ -184,7 +188,7 @@ function startTest(b){var qs=shuffle(b.q).slice(0,10).map(function(q){return{q:q
     $("qNext").onclick=function(){if(i<qs.length-1){i++;show();}else finish();};}
   function finish(){var ok=0;qs.forEach(function(Q,k){if(ans[k]===Q.a)ok++;});var pct=Math.round(ok/qs.length*100),pass=ok*2>=qs.length,prev=st.scores[b.id];
     var first=pass&&prev==null||(pass&&prev!=null&&prev*qs.length/100*2<qs.length);
-    if(pass){st.scores[b.id]=Math.max(prev||0,pct);st.done[b.id]=st.done[b.id]||Date.now();if(first){addXP(50);}}save();
+    sendSheet(b,ok,qs.length,pct);if(pass){st.scores[b.id]=Math.max(prev||0,pct);st.done[b.id]=st.done[b.id]||Date.now();if(first){addXP(50);}}save();
     var name=localStorage.getItem("shyn140_name")||"";
     var h='<div class="res"><div class="qn">'+esc(b.title)+'</div><div class="big">'+ok+'/'+qs.length+'</div><b>'+pct+'%</b>';
     if(pass){h+='<div class="cert"><div style="font-size:40px">🏅</div><b>«Оқырман» белгісі</b><div>«'+esc(b.title)+'» кітабы бойынша тест тапсырылды</div><div class="tip">'+(name?esc(name)+' · ':'')+new Date().toLocaleDateString("ru-RU")+(first?' · +50 ⚡':'')+'</div></div>';}
@@ -197,6 +201,12 @@ function startTest(b){var qs=shuffle(b.q).slice(0,10).map(function(q){return{q:q
     $("rSend").onclick=function(){var n=$("rName").value.trim();var t="Шың 140 · Кітап оқитын ұлт\nОқушы: "+(n||"—")+"\nКітап: «"+b.title+"» ("+b.author+")\nТест: "+ok+"/"+qs.length+" ("+pct+"%)"+(pass?" — Оқырман белгісі 🏅":"")+"\n"+new Date().toLocaleDateString("ru-RU");window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");};
     $("rAgain").onclick=function(){startTest(b);};$("rShelf").onclick=close;}
   show();}
+
+/* ---------- Google кестесіне жіберу ---------- */
+function sendSheet(b,ok,n,pct){var u=(window.BQ_URL||"").trim();if(!u)return;var app={};try{app=JSON.parse(localStorage.getItem("shyn140_app"))||{};}catch(e){}
+  var d={id:"kitap-"+Date.now().toString(36),name:app.name||localStorage.getItem("shyn140_name")||"—",cls:app.cls||"",lv:"Шың140 · Кітап оқитын ұлт",subj:"Кітап: «"+b.title+"» ("+b.author+")",score:ok,total:n,grade:String(pct<=20?2:pct<=50?3:pct<=70?4:5),status:ok*2>=n?"оқырман":"қайта оқу",reason:"",sec:"",detail:""};
+  try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});}catch(e){}
+  try{app.hist=app.hist||[];app.hist.unshift({t:Date.now(),kind:"kitap",title:"📚 "+b.title,ok:ok,n:n,pct:pct,sec:0,wrong:[]});localStorage.setItem("shyn140_app",JSON.stringify(app));}catch(e){}}
 
 /* ---------- мұғалім: кітап қосу ---------- */
 var SAMPLE="? Шығарманың бас кейіпкері кім?\n+ Дұрыс жауап\n- Қате жауап\n- Қате жауап\n- Қате жауап\n\n? Келесі сұрақ…\n+ …\n- …\n- …";

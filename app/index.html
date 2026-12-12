@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<title>Шың 140 — бір бағдарлама: ББЖМ, ҰБТ, Кітап оқитын ұлт</title>
+<link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Шың 140">
+<meta property="og:title" content="Шың 140 — ББЖМ мен ҰБТ-ға дайындық, Кітап оқитын ұлт">
+<meta property="og:description" content="Бір бағдарлама: 5–9-сынып параграфтары бойынша ББЖМ тесттері, ҰБТ математикасы, Білім лентасы, Кітап оқитын ұлт. Қате кетсе — оқулықтың сол беті ашылады. Нәтиже мұғалімнің Google кестесіне түседі.">
+<meta property="og:url" content="https://mahsat836-svg.github.io/shyn140/app/">
+<meta name="author" content="Юлдашев Кадыржан">
+<meta name="description" content="Бір бағдарлама: 5–9-сынып параграфтары бойынша ББЖМ тесттері, ҰБТ математикасы, Білім лентасы, Кітап оқитын ұлт. Қате кетсе — оқулықтың сол беті ашылады.">
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#0f1b3d;--mut:#60708f;--line:#e3e8f2;--blue:#2f6fdb;--navy:#0b1530;--gold:#f5b841;--red:#e5484d;--yel:#f2b300;--grn:#1fa463;--vio:#7c3aed}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px}
+.logo{font-weight:900;font-size:18px;display:flex;align-items:center;gap:6px;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h2{margin:6px 0 10px;font-size:22px}
+h3{margin:18px 0 8px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(15,27,61,.05);margin-bottom:12px}
+.hero{background:radial-gradient(circle at 85% 10%,#f5b84166,transparent 45%),radial-gradient(circle at 10% 100%,#7c3aed55,transparent 50%),linear-gradient(135deg,#0b1530,#2f6fdb);color:#fff;border:0}
+.hero h2{font-size:24px;margin:0 0 4px}
+.hero p{margin:0;opacity:.9}
+.lvl{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.lvl i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff7a59);border-radius:99px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:16px 14px;text-align:left;color:#fff;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 18px rgba(15,27,61,.12);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile b{font-size:18px}.tile small{opacity:.9}
+.tile .ic{font-size:30px}
+.t1{background:linear-gradient(135deg,#2f6fdb,#1e3a8a)}.t2{background:linear-gradient(135deg,#7c3aed,#4c1d95)}.t3{background:linear-gradient(135deg,#f59e0b,#c2410c)}.t4{background:linear-gradient(135deg,#10b981,#065f46)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:#eaf0fb;color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff}.btn.gold{background:var(--gold);color:#14213d}.btn.gr{background:var(--grn);color:#fff}
+.btn.sm{padding:8px 12px;font-size:14px}
+.btn[disabled]{opacity:.45}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.seg button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.par{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.par .d{flex:none;width:12px;height:12px;border-radius:50%;background:#cfd6e3}
+.par .d.r{background:var(--red)}.par .d.y{background:var(--yel)}.par .d.g{background:var(--grn)}
+.par .tt{flex:1;font-weight:700}
+.par .tt small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.par .sc{font-weight:800;color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:#eef3ff;color:var(--blue);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sum div{background:#f5f7fc;border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:20px}
+.sum span{font-size:12px;color:var(--mut)}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:800;color:var(--mut);padding:4px 0}
+nav.tabs .i{font-size:22px}
+nav.tabs .on{color:var(--blue)}
+/* test */
+#test{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;overflow:auto}
+#test.on{display:block}
+.tbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;z-index:2}
+.tbar .x{border:0;background:#eef2fa;border-radius:50%;width:36px;height:36px;font-size:18px}
+.tbar .tt{flex:1;font-weight:800;font-size:15px;line-height:1.2}
+.tbar .tm{font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums}
+.prog{height:6px;background:#e3e8f2}.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.qwrap{max-width:680px;margin:0 auto;padding:18px 14px 120px}
+.qn{color:var(--mut);font-weight:800;font-size:13px}
+.qq{font-size:22px;font-weight:800;margin:6px 0 16px;line-height:1.35}
+.qq sup{font-size:.65em}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;font-size:18px;font-weight:700}
+.op .k{flex:none;width:30px;height:30px;border-radius:50%;background:#eef2fa;display:grid;place-items:center;font-size:14px}
+.op.sel{border-color:var(--blue);background:#eef4ff}
+.qnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.dots span{width:26px;height:26px;border-radius:8px;background:#e9eef7;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut)}
+.dots span.a{background:#cfe0ff;color:var(--blue)}.dots span.c{outline:2px solid var(--blue)}
+.res{text-align:center}
+.big{font-size:54px;font-weight:900;margin:4px 0}
+.msg{border-radius:14px;padding:12px 14px;margin:12px 0;text-align:left;font-weight:600}
+.msg.r{background:#fdecec}.msg.y{background:#fff6dc}.msg.g{background:#e6f7ef}
+.oq{background:#fff8e6;border:1px solid #f5d27a;border-radius:14px;padding:12px;margin:8px 0;text-align:left}
+.oq b{display:block}
+.oq .bk{font-size:13px;color:var(--mut)}
+.oq a.go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none;font-size:14px}
+.rv{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px;margin:8px 0;text-align:left}
+.rv .qt{font-weight:700;margin-bottom:6px}
+.rv .s{color:var(--mut);font-size:14px;margin-top:6px}
+.sync{font-size:13px;color:var(--mut);margin-top:6px}
+/* frames */
+.frame{position:fixed;inset:0;z-index:35;background:#000;display:none}
+.frame.on{display:block}
+.frame iframe{border:0;width:100%;height:100%}
+.frame .cls{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:2;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#0b1530;font-weight:900;padding:8px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* onboarding */
+.onb{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 20% 10%,#2f6fdb88,transparent 55%),radial-gradient(circle at 90% 90%,#f5b84177,transparent 55%),#0b1530;color:#fff;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.onb .box{max-width:420px;width:100%}
+.onb h1{font-size:32px;margin:6px 0}
+.onb input,.onb select{width:100%;font:inherit;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;margin-top:8px}
+.onb select option{color:#000}
+.onb .feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;font-size:14px}
+.onb .feat div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px}
+.hist{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.hist small{color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:8px}
+.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.bars i{display:block;margin:0 auto 4px;width:70%;border-radius:6px 6px 2px 2px;background:var(--blue);min-height:3px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:5px}
+.map span{aspect-ratio:1;border-radius:7px;background:#e3e8f2}
+.map span.r{background:var(--red)}.map span.y{background:var(--yel)}.map span.g{background:var(--grn)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;opacity:0;transition:.25s;z-index:70;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">⛰️ Шың 140</div>
+  <span class="chip">🔥 <span id="hS">0</span></span>
+  <span class="chip">⚡ <span id="hX">0</span></span>
+</div>
+
+<main>
+  <!-- БАСТЫ -->
+  <section class="view on" id="v-home">
+    <div class="card hero">
+      <h2 id="hello">Сәлем!</h2>
+      <p id="helloSub">Бүгін не үйренеміз?</p>
+      <div class="lvl"><i id="lvlI" style="width:0"></i></div>
+      <small id="lvlT" style="opacity:.85"></small>
+    </div>
+    <div class="grid2">
+      <button class="tile t1" data-go="bbzhm"><span class="ic">📘</span><span><b>ББЖМ</b><br><small>5–9-сынып параграфтары</small></span></button>
+      <button class="tile t2" data-go="ubt"><span class="ic">🎓</span><span><b>ҰБТ</b><br><small>математика, 31 тақырып</small></span></button>
+      <button class="tile t3" id="goLenta"><span class="ic">⚡</span><span><b>Білім лентасы</b><br><small>сырғыт — шеш — өс</small></span></button>
+      <button class="tile t4" data-go="kitap"><span class="ic">📚</span><span><b>Кітап оқитын ұлт</b><br><small>оқы — тест тапсыр</small></span></button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <b>🎯 Бүгінгі жоспар</b>
+      <div id="plan" style="margin-top:8px"></div>
+    </div>
+    <div class="card" id="weakCard" style="display:none">
+      <b>📖 Қайталайтын параграфтарым</b>
+      <div class="tip" style="color:var(--mut);font-size:13px">Қате кеткен тақырыптар — оқулықтың сол беті бір басуда ашылады</div>
+      <div id="weak"></div>
+    </div>
+  </section>
+
+  <!-- ББЖМ -->
+  <section class="view" id="v-bbzhm">
+    <h2>📘 ББЖМ-ға дайындық</h2>
+    <div class="card">
+      <b>🧪 ББЖМ сынақ: 5–9-сынып аралас (20 сұрақ, 40 мин)</b>
+      <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">Әр сұрақ бір параграфтан. Соңында қай параграфтан қате кеткенін және оқулықтың қай бетін оқу керегін көресің.</p>
+      <button class="btn pri" id="bbMix">Сынақты бастау</button>
+    </div>
+    <div class="seg" id="gSeg"></div>
+    <div class="row" style="justify-content:space-between;margin:10px 0 6px"><b id="gTitle"></b><small id="gStat" style="color:var(--mut)"></small></div>
+    <div id="parList"></div>
+  </section>
+
+  <!-- ҰБТ -->
+  <section class="view" id="v-ubt">
+    <h2>🎓 ҰБТ-ға дайындық</h2>
+    <div class="card">
+      <b>🧪 ҰБТ математика сынақ (20 сұрақ, 40 мин)</b>
+      <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">16 тақырыптан аралас. Қате кеткен тақырыптардың оқулықтағы тарауы көрсетіледі.</p>
+      <div class="row"><button class="btn pri" id="ubMix">Сынақты бастау</button><a class="btn" href="../" style="text-decoration:none">📝 Толық ҰБТ сынағы (140 балл)</a></div>
+    </div>
+    <div class="seg" id="uSeg"></div>
+    <div id="ubtList" style="margin-top:10px"></div>
+  </section>
+
+  <!-- КІТАП -->
+  <section class="view" id="v-kitap">
+    <div class="frame on" id="kFrame" style="position:static;height:calc(100dvh - 160px);border-radius:18px;overflow:hidden;background:#fff"><iframe id="kIf" title="Кітап оқитын ұлт" loading="lazy"></iframe></div>
+  </section>
+
+  <!-- НӘТИЖЕ -->
+  <section class="view" id="v-res">
+    <h2>📊 Менің нәтижелерім</h2>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><b id="rName"></b><button class="btn sm" id="editMe">✏️ Өзгерту</button></div>
+      <div class="sum" id="rSum"></div>
+    </div>
+    <div class="card"><b>Соңғы 7 күн (⚡ ұпай)</b><div class="bars" id="rBars"></div></div>
+    <div class="card"><b>ББЖМ параграфтар картасы (5–9-сынып)</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">🟥 &lt;50% · 🟨 50–79% · 🟩 80%+ · ⬜ тапсырылмаған</div><div class="map" id="rMap"></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><b>Тапсырған тесттерім</b><button class="btn sm gold" id="toTeacher">📤 Мұғалімге</button></div><div id="rHist"></div></div>
+    <div class="foot">Нәтижелер телефоныңда сақталады және мұғалімнің Google кестесіне автоматты түрде жіберіледі.</div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="on" data-go="home"><span class="i">🏠</span>Басты</button>
+  <button data-go="bbzhm"><span class="i">📘</span>ББЖМ</button>
+  <button data-go="ubt"><span class="i">🎓</span>ҰБТ</button>
+  <button data-go="kitap"><span class="i">📚</span>Кітап</button>
+  <button data-go="res"><span class="i">📊</span>Нәтиже</button>
+</nav>
+
+<div id="test"></div>
+<div class="frame" id="lFrame"><button class="cls" id="lClose">← Шың 140</button><iframe id="lIf" title="Білім лентасы"></iframe></div>
+<div id="toast"></div>
+
+<script src="../baqylau/config.js"></script>
+<script src="../testter/gen.js"></script>
+<script src="../oiyndar/mat-topics.js"></script>
+<script src="../assets/paragraphs.js"></script>
+<script src="../assets/oqulyq.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var MT=window.MT, SG=window.SHYN_GEN, PG=window.PARAGRAPHS, OQ=window.OQULYQ;
+var K="shyn140_app", LK="shyn140_lenta";
+var A=load();
+function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o)return o;}catch(e){}return {name:localStorage.getItem("shyn140_name")||"",cls:"",lit:"",hist:[],par:{},ubt:{},queue:[]};}
+function save(){try{localStorage.setItem(K,JSON.stringify(A));if(A.name)localStorage.setItem("shyn140_name",A.name);}catch(e){}}
+function L(){try{return JSON.parse(localStorage.getItem(LK))||{v:1,xp:0,streak:0,last:"",days:{},topics:{},liked:[],saved:[],mode:"ubt",grade:"",name:A.name,seen:0,best:0,combo:0,onb:true};}catch(e){return {v:1,xp:0,streak:0,days:{}};}}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function addXP(n){var l=L(),t=today();if(l.last!==t){var y=new Date();y.setDate(y.getDate()-1);var yk=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);l.streak=l.last===yk?(l.streak||0)+1:1;l.last=t;}l.xp=(l.xp||0)+n;l.days=l.days||{};l.days[t]=l.days[t]||{xp:0,ok:0,n:0};l.days[t].xp+=n;l.onb=true;if(A.name)l.name=A.name;try{localStorage.setItem(LK,JSON.stringify(l));}catch(e){}hud();}
+var LV=[[0,"Бастаушы"],[100,"Ізденуші"],[300,"Шешуші"],[600,"Білгір"],[1000,"Шебер"],[1600,"Сарапшы"],[2500,"Шың"]];
+function level(x){var i=0;while(i+1<LV.length&&x>=LV[i+1][0])i++;return{i:i,name:LV[i][1],from:LV[i][0],to:LV[i+1]?LV[i+1][0]:LV[i][0]+1000};}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2400);}
+function zone(p){return p==null?"":p<50?"r":p<80?"y":"g";}
+function mark(p){return p<=20?2:p<=50?3:p<=70?4:5;} // 10 балдық шкала: 0–2→2, 3–5→3, 6–7→4, 8–10→5
+
+/* ---------- деректер ---------- */
+var BB=MT.TOPICS.filter(function(t){return t.g>=5&&t.g<=9;});
+function pkey(t){return t.g+"|"+t.b+"|"+t.n;}
+var BRN={mat:"Математика",alg:"Алгебра",geo:"Геометрия"};
+var UBT=["Сандар жиыны","Арифметикалық амалдар","Бөлшектер мен рационал сандар","Түбір және дәреже","Санның бөлгіштері (жай, натурал)","Пайыз және пропорция","Сызықтық және квадрат теңдеулер","Теңсіздіктер","Функция және график","Прогрессиялар","Логарифм және көрсеткіштік функция","Тригонометрия","Туынды және интеграл","Планиметрия","Стереометрия","Мәтінді есептер (мат. сауаттылық)"];
+
+/* ---------- Google Sheets ---------- */
+function sheetURL(){return (window.BQ_URL||"").trim();}
+function send(rec){A.queue=A.queue||[];A.queue.push(rec);save();flush();}
+function flush(){var u=sheetURL();if(!u||!A.queue||!A.queue.length||!navigator.onLine)return;var q=A.queue.slice();A.queue=[];save();
+  q.forEach(function(d){fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).catch(function(){A.queue.push(d);save();});});}
+window.addEventListener("online",flush);
+
+/* ---------- навигация ---------- */
+var cur="home";
+function go(v){cur=v;document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v);});document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.go===v);});
+  if(v==="home")home();if(v==="bbzhm")bbzhm();if(v==="ubt")ubt();if(v==="res")results();if(v==="kitap"&&!$("kIf").src)$("kIf").src="../kitap/?embed=1";window.scrollTo(0,0);}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go);});});
+$("goLenta").onclick=openLenta;
+function openLenta(){$("lIf").src="../lenta/?embed=1";$("lFrame").classList.add("on");document.body.style.overflow="hidden";}
+$("lClose").onclick=function(){$("lFrame").classList.remove("on");$("lIf").src="about:blank";document.body.style.overflow="";hud();home();};
+
+function hud(){var l=L();$("hS").textContent=l.streak||0;$("hX").textContent=l.xp||0;}
+
+/* ---------- басты ---------- */
+function home(){hud();var l=L(),lv=level(l.xp||0);
+  $("hello").textContent=(A.name?"Сәлем, "+A.name.split(" ")[0]+"!":"Сәлем!");
+  $("helloSub").textContent=(A.cls?A.cls+"-сынып · ":"")+"Деңгей: "+lv.name+" · 🔥 "+(l.streak||0)+" күн";
+  $("lvlI").style.width=Math.round(((l.xp||0)-lv.from)/(lv.to-lv.from)*100)+"%";$("lvlT").textContent=(l.xp||0)+" ⚡ · келесі деңгейге "+(lv.to-(l.xp||0))+" ⚡";
+  var d=(l.days||{})[today()]||{n:0};var g=+A.cls||9;
+  var next=BB.filter(function(t){return t.g<=Math.min(9,g);}).sort(function(a,b){var pa=A.par[pkey(a)],pb=A.par[pkey(b)];return (pa?pa.best:-1)-(pb?pb.best:-1);})[0];
+  var kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
+  var items=[
+    [next?"📘 Параграф: «"+next.n+"» ("+next.g+"-сынып)":"📘 ББЖМ сынақ",A.par[next&&pkey(next)]&&A.par[pkey(next)].best>=80,function(){next?startPar(next):startMix("bbzhm");}],
+    ["⚡ Лентада 10 тапсырма ("+Math.min(10,d.n||0)+"/10)",(d.n||0)>=10,openLenta],
+    ["📚 Кітаптан 20 бет оқу ("+kb+" кітап оқылды)",false,function(){go("kitap");}]];
+  $("plan").innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+(it[1]?"g":"")+'"></span><span class="tt">'+esc(it[0])+'</span><span class="sc">'+(it[1]?"✓":"→")+'</span>';b.onclick=it[2];$("plan").appendChild(b);});
+  var weak=BB.filter(function(t){var p=A.par[pkey(t)];return p&&p.last<80;}).sort(function(a,b){return A.par[pkey(a)].last-A.par[pkey(b)].last;}).slice(0,4);
+  $("weakCard").style.display=weak.length?"":"none";$("weak").innerHTML=weak.map(function(t){return parBox(t,A.par[pkey(t)].last);}).join("");}
+function parBox(t,pct){var p=PG.get(t.g,t.b,t.n);if(!p)return "";return '<div class="oq"><b>'+esc(t.n)+(pct!=null?' · '+pct+'%':'')+'</b><div class="bk">'+esc(p.book)+(p.par?' · '+esc(p.par):'')+(p.exact?' · '+p.page+'-бет':'')+' — «'+esc(p.title)+'»</div><a class="go" href="'+p.url+'" target="_blank" rel="noopener">📖 '+(p.exact?'Оқулықтың '+p.page+'-бетін ашу':'Оқулықты ашу')+'</a></div>';}
+
+/* ---------- ББЖМ ---------- */
+var gSel=0;
+function bbzhm(){var gs=[5,6,7,8,9];if(!gSel)gSel=Math.min(9,Math.max(5,+A.cls||9));
+  $("gSeg").innerHTML=gs.map(function(g){return '<button class="'+(g===gSel?"on":"")+'" data-g="'+g+'">'+g+'-сынып</button>';}).join("");
+  $("gSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){gSel=+b.dataset.g;bbzhm();};});
+  var list=BB.filter(function(t){return t.g===gSel;}),done=0,sum=0;
+  $("parList").innerHTML="";
+  var lastB="";list.forEach(function(t){if(t.b!==lastB){lastB=t.b;$("parList").insertAdjacentHTML("beforeend",'<h3>'+BRN[t.b]+'</h3>');}
+    var p=A.par[pkey(t)],pg=PG.get(t.g,t.b,t.n);if(p){done++;sum+=p.best;}
+    var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+zone(p&&p.last)+'"></span><span class="tt">'+esc(t.n)+'<small>'+(pg?(pg.par?pg.par+" · ":"")+(pg.exact?pg.page+"-бет · ":"")+esc(pg.title):"")+'</small></span><span class="sc">'+(p?p.best+"%":"▶")+'</span>';
+    b.onclick=function(){startPar(t);};$("parList").appendChild(b);});
+  $("gTitle").textContent=gSel+"-сынып · "+list.length+" параграф";$("gStat").textContent=done?done+" тапсырылды · орташа "+Math.round(sum/done)+"%":"";}
+$("bbMix").onclick=function(){startMix("bbzhm");};
+
+/* ---------- ҰБТ ---------- */
+var uMode="ubt";
+function ubt(){$("uSeg").innerHTML='<button class="'+(uMode==="ubt"?"on":"")+'" data-m="ubt">ҰБТ тақырыптары</button><button class="'+(uMode==="lenta"?"on":"")+'" data-m="lenta">⚡ Лента</button>';
+  $("uSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(b.dataset.m==="lenta"){openLenta();return;}uMode=b.dataset.m;ubt();};});
+  $("ubtList").innerHTML="";UBT.forEach(function(n){var p=A.ubt[n];var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+zone(p&&p.last)+'"></span><span class="tt">'+esc(n)+'</span><span class="sc">'+(p?p.best+"%":"▶")+'</span>';b.onclick=function(){startUbt(n);};$("ubtList").appendChild(b);});}
+$("ubMix").onclick=function(){startMix("ubt");};
+
+/* ---------- тест құрастыру ---------- */
+function fromMT(t){var q=MT.make(t);if(!q)return null;var o=shuffle([q.a].concat(q.o.slice(0,3)));return{q:q.q,a:q.a,o:o,s:q.e||"",src:{kind:"par",t:t}};}
+function fromSG(n){var gens=SG.G[n];if(!gens)return null;for(var i=0;i<6;i++){try{var it=gens[Math.floor(Math.random()*gens.length)]();if(it.o.indexOf(it.a)<0)it.o[0]=it.a;return{q:it.q,a:it.a,o:it.o,s:it.s||"",src:{kind:"ubt",n:n}};}catch(e){}}return null;}
+function uniq(gen,n){var out=[],seen={},k=0;while(out.length<n&&k<n*25){k++;var q=gen(out.length);if(q&&!seen[q.q]){seen[q.q]=1;out.push(q);}}return out;}
+function startPar(t){run({title:t.g+"-сынып · "+t.n,kind:"bbzhm",key:pkey(t),topic:t,qs:uniq(function(){return fromMT(t);},10),min:15});}
+function startUbt(n){run({title:"ҰБТ · "+n,kind:"ubt",key:n,qs:uniq(function(){return fromSG(n);},10),min:15});}
+function startMix(kind){var qs;if(kind==="bbzhm"){var g=Math.max(5,Math.min(9,+A.cls||9));var pool=shuffle(BB.filter(function(t){return t.g<=g;}));qs=uniq(function(i){return fromMT(pool[i%pool.length]);},20);}
+  else{var p2=shuffle(UBT);qs=uniq(function(i){return fromSG(p2[i%p2.length]);},20);}
+  run({title:kind==="bbzhm"?"ББЖМ сынақ · 5–"+Math.max(5,Math.min(9,+A.cls||9))+"-сынып":"ҰБТ математика сынақ",kind:kind+"-mix",qs:qs,min:40});}
+
+/* ---------- тест өткізу ---------- */
+var T=null,timer=null;
+function run(cfg){if(!cfg.qs.length){toast("Сұрақ құрастырылмады, қайта көріңіз");return;}T=cfg;T.ans=[];T.i=0;T.t0=Date.now();T.end=T.t0+cfg.min*60000;$("test").classList.add("on");document.body.style.overflow="hidden";draw();clearInterval(timer);timer=setInterval(tick,1000);history.pushState({t:1},"");}
+function tick(){if(!T)return;var s=Math.max(0,Math.round((T.end-Date.now())/1000));var el=document.querySelector("#test .tm");if(el)el.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);if(s<=0){finish(true);}}
+function draw(){var Q=T.qs[T.i],K=["A","B","C","D","E"];
+  $("test").innerHTML='<div class="tbar"><button class="x" id="tX">✕</button><div class="tt">'+esc(T.title)+'</div><div class="tm"></div></div><div class="prog"><i style="width:'+(T.ans.filter(function(a){return a!=null;}).length/T.qs.length*100)+'%"></i></div>'+
+   '<div class="qwrap"><div class="qn">Сұрақ '+(T.i+1)+' / '+T.qs.length+'</div><div class="qq">'+Q.q+'</div>'+Q.o.map(function(o,k){return '<button class="op'+(T.ans[T.i]===o?" sel":"")+'" data-k="'+k+'"><span class="k">'+K[k]+'</span><span>'+o+'</span></button>';}).join("")+
+   '<div class="dots">'+T.qs.map(function(_,k){return '<span class="'+(T.ans[k]!=null?"a ":"")+(k===T.i?"c":"")+'" data-j="'+k+'">'+(k+1)+'</span>';}).join("")+'</div></div>'+
+   '<div class="qnav"><button class="btn" id="tP" '+(T.i?"":"disabled")+'>←</button><button class="btn pri" id="tN">'+(T.i<T.qs.length-1?"Келесі →":"Аяқтау ✓")+'</button>'+(T.i<T.qs.length-1?'<button class="btn gold" id="tF">Аяқтау</button>':'')+'</div>';
+  tick();
+  $("test").querySelectorAll(".op").forEach(function(b){b.onclick=function(){T.ans[T.i]=Q.o[+b.dataset.k];if(T.i<T.qs.length-1){T.i++;}draw();};});
+  $("test").querySelectorAll(".dots span").forEach(function(s){s.onclick=function(){T.i=+s.dataset.j;draw();};});
+  $("tP").onclick=function(){T.i--;draw();};
+  $("tN").onclick=function(){if(T.i<T.qs.length-1){T.i++;draw();}else finish(false);};
+  var f=$("tF");if(f)f.onclick=function(){var e=T.qs.length-T.ans.filter(function(a){return a!=null;}).length;if(e&&!f.dataset.s){f.dataset.s=1;f.textContent="Бос: "+e+". Аяқтау?";return;}finish(false);};
+  $("tX").onclick=closeTest;}
+function closeTest(){clearInterval(timer);T=null;$("test").classList.remove("on");$("test").innerHTML="";document.body.style.overflow="";go(cur);}
+window.addEventListener("popstate",function(){if($("test").classList.contains("on"))closeTest();if($("lFrame").classList.contains("on"))$("lClose").click();});
+
+function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(function(Q,k){if(T.ans[k]===Q.a)ok++;else wrong.push(k);});
+  var n=T.qs.length,pct=Math.round(ok/n*100),pass=ok*2>=n,sec=Math.round((Date.now()-T.t0)/1000);
+  // сақтау
+  var rec={t:Date.now(),kind:T.kind,title:T.title,ok:ok,n:n,pct:pct,sec:sec,wrong:[]};
+  if(T.kind==="bbzhm"){var p=A.par[T.key]||{best:0,n:0};p.best=Math.max(p.best,pct);p.last=pct;p.n++;A.par[T.key]=p;}
+  if(T.kind==="ubt"){var u=A.ubt[T.key]||{best:0,n:0};u.best=Math.max(u.best,pct);u.last=pct;u.n++;A.ubt[T.key]=u;}
+  // аралас сынақта әр параграфтың жеке нәтижесі
+  var per={};T.qs.forEach(function(Q,k){var key=Q.src.kind==="par"?pkey(Q.src.t):Q.src.n;per[key]=per[key]||{ok:0,n:0,src:Q.src};per[key].n++;if(T.ans[k]===Q.a)per[key].ok++;});
+  if(T.kind==="bbzhm-mix")Object.keys(per).forEach(function(key){var x=per[key],pp=Math.round(x.ok/x.n*100),p=A.par[key]||{best:0,n:0};p.last=pp;p.best=Math.max(p.best,pp);p.n++;A.par[key]=p;});
+  var wrongKeys=Object.keys(per).filter(function(k){return per[k].ok<per[k].n;});
+  rec.wrong=wrongKeys;A.hist.unshift(rec);A.hist=A.hist.slice(0,200);save();
+  addXP(ok*10+(pass?20:0));
+  send({id:(A.name||"").slice(0,20)+"-"+Date.now().toString(36),name:A.name||"—",cls:A.cls||"",lv:"Шың140 бағдарлама",subj:T.title,score:ok,total:n,grade:String(mark(pct)),status:timeout?"уақыт бітті":"app",reason:"",sec:sec,
+    detail:wrongKeys.map(function(k){var s=per[k].src;if(s.kind==="par"){var pg=PG.get(s.t.g,s.t.b,s.t.n);return s.t.g+"-сын. "+s.t.n+(pg&&pg.exact?" (оқулық "+pg.page+"-бет)":"");}return s.n;}).join("; ").slice(0,190)});
+  // нәтиже беті
+  var z=zone(pct),h='<div class="tbar"><button class="x" id="tX">✕</button><div class="tt">'+esc(T.title)+'</div></div><div class="qwrap res">'+
+    '<div class="big">'+ok+'/'+n+'</div><b>'+pct+'% · баға: '+mark(pct)+'</b>'+(timeout?'<div class="msg y">⏰ Уақыт бітті — жауап берілген сұрақтар есептелді.</div>':'')+
+    '<div class="sync">☁️ Нәтиже мұғалімнің Google кестесіне жіберілді'+(navigator.onLine?'':' (интернет қосылғанда)')+'</div>';
+  if(!pass)h+='<div class="msg r">«Жартысы — шекара»: жартысынан азы дұрыс. Жауаптар әзірге жабық. Төмендегі оқулық бетін оқып, ережені дәптерге жазып, тестті қайта тапсыр — сен міндетті түрде үлгересің!</div>';
+  else h+='<div class="msg '+z+'">'+(z==="g"?"Керемет! Тақырып меңгерілді.":"Жақсы! Енді қатемен жұмыс: әр қатені шешу жолымен талда.")+'</div>';
+  // оқулық беттері
+  var boxes=wrongKeys.map(function(k){var s=per[k].src;if(s.kind==="par")return parBox(s.t,Math.round(per[k].ok/per[k].n*100));return OQ?OQ.html(s.n):"";}).join("");
+  if(boxes)h+='<h3 style="text-align:left">📖 Оқулықтан қайтала'+(wrongKeys.length>1?' ('+wrongKeys.length+' тақырып)':'')+'</h3>'+boxes;
+  if(pass&&wrong.length){h+='<h3 style="text-align:left">🔍 Қатемен жұмыс ('+wrong.length+')</h3>'+wrong.map(function(k){var Q=T.qs[k];return '<div class="rv"><div class="qt">'+(k+1)+'. '+Q.q+'</div>Сенің жауабың: <b>'+(T.ans[k]==null?"—":T.ans[k])+'</b> · Дұрыс: <b style="color:var(--grn)">'+Q.a+'</b>'+(Q.s?'<div class="s">'+Q.s+'</div>':'')+'</div>';}).join("");}
+  h+='<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="rAgain">🔁 Жаңа нұсқа</button><button class="btn" id="rHome">🏠 Басты</button></div></div>';
+  $("test").innerHTML=h;$("test").scrollTop=0;
+  var cfg={title:T.title,kind:T.kind,key:T.key,topic:T.topic,min:T.min};
+  $("tX").onclick=closeTest;$("rHome").onclick=function(){closeTest();go("home");};
+  $("rAgain").onclick=function(){if(cfg.kind==="bbzhm")startPar(cfg.topic);else if(cfg.kind==="ubt")startUbt(cfg.key);else startMix(cfg.kind.replace("-mix",""));};
+  T={title:T.title,kind:"done"};if(pct===100)confetti();}
+
+/* ---------- нәтижелер ---------- */
+function results(){var l=L();$("rName").textContent=(A.name||"Оқушы")+(A.cls?" · "+A.cls+"-сынып":"");
+  var tests=A.hist.length,avg=tests?Math.round(A.hist.reduce(function(s,h){return s+h.pct;},0)/tests):0,kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
+  var parDone=Object.keys(A.par).length,parG=Object.keys(A.par).filter(function(k){return A.par[k].last>=80;}).length;
+  $("rSum").innerHTML='<div><b>'+tests+'</b><span>тест</span></div><div><b>'+avg+'%</b><span>орташа</span></div><div><b>'+(l.xp||0)+'</b><span>⚡ ұпай</span></div><div><b>🔥 '+(l.streak||0)+'</b><span>күн</span></div><div><b>'+parG+'/'+BB.length+'</b><span>параграф 🟩</span></div><div><b>'+kb+'</b><span>кітап</span></div>';
+  var bars="",mx=1,ds=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var v=((l.days||{})[k]||{}).xp||0;mx=Math.max(mx,v);ds.push([["Жс","Дс","Сс","Ср","Бс","Жм","Сн"][d.getDay()],v]);}
+  $("rBars").innerHTML=ds.map(function(x){return '<div><i style="height:'+Math.round(x[1]/mx*90)+'px"></i>'+x[0]+'</div>';}).join("");
+  $("rMap").innerHTML=BB.map(function(t){var p=A.par[pkey(t)];return '<span class="'+zone(p&&p.last)+'" title="'+esc(t.g+"-сынып · "+t.n+(p?" · "+p.last+"%":""))+'"></span>';}).join("");
+  $("rHist").innerHTML=A.hist.length?A.hist.slice(0,40).map(function(h){var d=new Date(h.t);return '<div class="hist"><span>'+esc(h.title)+'<br><small>'+d.toLocaleDateString("ru-RU")+' '+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+'</small></span><b style="color:'+(h.pct>=80?"var(--grn)":h.pct>=50?"#b88400":"var(--red)")+'">'+h.ok+'/'+h.n+'</b></div>';}).join(""):'<p style="color:var(--mut)">Әзірге тест тапсырылмаған.</p>';}
+$("toTeacher").onclick=function(){var lines=["Шың 140 · нәтижелерім","Оқушы: "+(A.name||"—")+(A.cls?", "+A.cls+"-сынып":"")];A.hist.slice(0,10).forEach(function(h){lines.push("• "+h.title+": "+h.ok+"/"+h.n+" ("+h.pct+"%)");});var weak=Object.keys(A.par).filter(function(k){return A.par[k].last<50;}).map(function(k){return k.split("|")[0]+"-сын. "+k.split("|")[2];});if(weak.length)lines.push("Қайталайтын параграфтар: "+weak.slice(0,6).join(", "));window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank");};
+$("editMe").onclick=function(){onboard(true);};
+
+/* ---------- кіру ---------- */
+function onboard(edit){var o=document.createElement("div");o.className="onb";o.innerHTML='<div class="box"><div style="font-size:56px">⛰️</div><h1>Шың 140</h1><p style="opacity:.9;margin:0">ББЖМ мен ҰБТ-ға дайындық, Кітап оқитын ұлт — бір бағдарламада.</p>'+
+  (edit?'':'<div class="feat"><div>📘 5–9-сынып параграфтары</div><div>📖 Қате кетсе — оқулық беті</div><div>⚡ Лента, ұпай, серия</div><div>☁️ Нәтиже мұғалімге</div></div>')+
+  '<input id="oN" placeholder="Аты-жөнің (мысалы: Айбек Сейітов)" value="'+esc(A.name)+'" autocomplete="name"><select id="oC"><option value="">Сыныбың</option>'+[5,6,7,8,9,10,11].map(function(g){return '<option'+(String(g)===String(A.cls)?' selected':'')+'>'+g+'</option>';}).join("")+'</select><input id="oL" placeholder="Сынып литері (А, Ә, Б…)" value="'+esc(A.lit||"")+'">'+
+  '<button class="btn gold" id="oGo" style="width:100%;margin-top:14px;padding:15px;font-size:17px">'+(edit?'Сақтау':'Бастау 🚀')+'</button><p style="font-size:12px;opacity:.7;margin-top:10px">Аты-жөнің тек мұғалімге нәтиже жіберу үшін қажет.</p></div>';
+  document.body.appendChild(o);
+  $("oGo").onclick=function(){var n=$("oN").value.trim(),c=$("oC").value;if(!n||!c){toast("Аты-жөнің мен сыныбыңды жаз");return;}A.name=n;A.cls=c;A.lit=$("oL").value.trim().toUpperCase().slice(0,2);save();var l=L();l.name=n;l.mode=(+c>=10?"ubt":"bbzhm");l.onb=true;try{localStorage.setItem(LK,JSON.stringify(l));}catch(e){}o.remove();gSel=0;go(cur);};}
+
+function confetti(){var C=["#f5b841","#1fa463","#2f6fdb","#e5484d","#7c3aed"];for(var i=0;i<90;i++){(function(){var c=document.createElement("div");c.style.cssText="position:fixed;z-index:80;width:9px;height:14px;border-radius:2px;pointer-events:none;background:"+C[Math.floor(Math.random()*C.length)];var x=innerWidth/2,y=innerHeight/3,a=Math.random()*6.28,v=4+Math.random()*8,vx=Math.cos(a)*v,vy=Math.sin(a)*v-6,r=0,life=0;document.body.appendChild(c);(function f(){life++;vy+=.35;x+=vx;y+=vy;r+=12;c.style.transform="translate("+x+"px,"+y+"px) rotate("+r+"deg)";if(life<90)requestAnimationFrame(f);else c.remove();})();})();}}
+
+/* ---------- іске қосу ---------- */
+var h=(location.hash||"").replace("#","");if(["bbzhm","ubt","kitap","res"].indexOf(h)>=0)cur=h;
+go(cur);if(!A.name||!A.cls)onboard(false);flush();
+})();
+</script>
+</body>
+</html>
