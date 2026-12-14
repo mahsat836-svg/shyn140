@@ -307,12 +307,15 @@ function layout(){var g=G();BB=topicsFor(g);
   T.push('<button class="tile t1" data-go="bbzhm"><span class="ic">'+(g<=4?"📗":"📘")+'</span><span><b>'+(g===9?"ББЖМ":g>=10?"1–11 тақырыптар":"Математика")+'</b><br><small>'+(g>=10?"қайталау · "+BB.length+" тақырып":"1–"+g+"-сынып · "+BB.length+" тақырып")+'</small></span></button>');
   if(g>=5)T.push('<button class="tile t3" data-act="lenta"><span class="ic">⚡</span><span><b>Білім лентасы</b><br><small>сырғыт — шеш — өс</small></span></button>');
   else T.push('<a class="tile t3" href="../oiyndar/" style="text-decoration:none"><span class="ic">🎮</span><span><b>Ойындар</b><br><small>Білім Арена · бәйге, арқан тартыс</small></span></a>');
-  T.push('<button class="tile t4" data-go="kitap"><span class="ic">📚</span><span><b>Кітап оқитын ұлт</b><br><small>оқы — тест тапсыр</small></span></button>');
+  if(g>=5)T.push('<button class="tile t4" data-go="kitap"><span class="ic">📚</span><span><b>Кітап оқитын ұлт</b><br><small>оқы — тест тапсыр · 5-сыныптан</small></span></button>');
+  else T.push('<button class="tile t4" data-act="mix"><span class="ic">🧩</span><span><b>Аралас сынақ</b><br><small>1–'+g+'-сынып · 20 сұрақ</small></span></button>');
   if(g<=4)T.push('<button class="tile" data-go="res" style="background:linear-gradient(135deg,#ec4899,#9d174d)"><span class="ic">⭐</span><span><b>Жұлдыздарым</b><br><small>нәтижем мен жетістігім</small></span></button>');
   if(g>=5&&g<10)T.push('<a class="tile" href="../oiyndar/" style="text-decoration:none;background:linear-gradient(135deg,#ec4899,#9d174d)"><span class="ic">🎮</span><span><b>Ойындар</b><br><small>Білім Арена</small></span></a>');
   $("tiles").innerHTML=T.join("");
   $("tiles").querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go);};});
   $("tiles").querySelectorAll("[data-act=lenta]").forEach(function(b){b.onclick=openLenta;});
+  $("tiles").querySelectorAll("[data-act=mix]").forEach(function(b){b.onclick=function(){startMix("bbzhm");};});
+  var nk=document.querySelector('nav.tabs [data-go="kitap"]');if(nk)nk.style.display=g>=5?"":"none";
   $("gradeNoteT").innerHTML=A.cls?("<b>"+g+"-сынып</b>: саған "+(g===1?"1-сынып":"1–"+g+"-сынып")+" тапсырмалары ашық"+(g>=10?" және ҰБТ бөлімі":g===9?" және ББЖМ сынағы":"")+". Жоғары сыныптың тақырыптары өз уақытында ашылады."):"";
   var tr={5:"5-сынып: бөлшектер · 20 сұрақ, 45 мин",10:"10-сынып: тригонометрия · 20 сұрақ, 45 мин",11:"11-сынып: мат. сауаттылық · 20 сұрақ, 45 мин"};
   $("tarauCard").style.display=tr[g]?"flex":"none";if(tr[g])$("tarauT").textContent=tr[g];
@@ -366,7 +369,7 @@ function home(){layout();hud();var l=L(),lv=level(l.xp||0);
   var items=[
     [next?(g<=4?"📗":"📘")+" Тақырып: «"+next.n+"» ("+next.g+"-сынып)":"📘 Аралас сынақ",A.par[next&&pkey(next)]&&A.par[pkey(next)].best>=80,function(){next?startPar(next):startMix("bbzhm");}],
     g>=5?["⚡ Лентада 10 тапсырма ("+Math.min(10,d.n||0)+"/10)",(d.n||0)>=10,openLenta]:["🎮 Білім Арена ойыны",false,function(){location.href="../oiyndar/";}],
-    ["📚 Кітаптан 20 бет оқу ("+kb+" кітап оқылды)",false,function(){go("kitap");}]];
+    g>=5?["📚 Кітаптан 20 бет оқу ("+kb+" кітап оқылды)",false,function(){go("kitap");}]:["🧩 Аралас сынақ: 1–"+g+"-сынып",false,function(){startMix("bbzhm");}]];
   $("plan").innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+(it[1]?"g":"")+'"></span><span class="tt">'+esc(it[0])+'</span><span class="sc">'+(it[1]?"✓":"→")+'</span>';b.onclick=it[2];$("plan").appendChild(b);});
   var weak=BB.filter(function(t){var p=A.par[pkey(t)];return p&&p.last<80;}).sort(function(a,b){return A.par[pkey(a)].last-A.par[pkey(b)].last;}).slice(0,4);
   healthCard();$("weakCard").style.display=weak.length?"":"none";$("weak").innerHTML=weak.map(function(t){return parBox(t,A.par[pkey(t)].last);}).join("");}
