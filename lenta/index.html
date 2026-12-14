@@ -277,5 +277,6 @@ hud();if(!st.onb)onboard();else reset();
 document.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="j"){feed.scrollBy({top:innerHeight,behavior:"smooth"});e.preventDefault();}if(e.key==="ArrowUp"||e.key==="k"){feed.scrollBy({top:-innerHeight,behavior:"smooth"});e.preventDefault();}if(current&&/^[1-4]$/.test(e.key)){var b=current.querySelectorAll(".opt")[+e.key-1];if(b)b.click();}});
 })();
 </script>
+<script src="../assets/densaulyq.js"></script>
 </body>
 </html>

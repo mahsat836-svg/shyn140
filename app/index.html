@@ -118,11 +118,53 @@ nav.tabs .on{color:var(--blue)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;opacity:0;transition:.25s;z-index:70;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+/* автор */
+.logo small{display:block;font-size:10.5px;font-weight:700;opacity:.75;letter-spacing:.2px;line-height:1.1}
+.author{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff,#f4f7ff);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.author .av{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 4px 10px rgba(47,111,219,.3)}
+.author b{display:block;font-size:15px}
+.author small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
+/* денсаулық */
+.hcard{background:linear-gradient(135deg,#ecfdf5,#f0fdf9);border:1px solid #a7f3d0}
+.hcard .hrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.hcard .hrow div{background:#fff;border-radius:12px;padding:8px;text-align:center}
+.hcard .hrow b{display:block;font-size:18px;color:#065f46}
+.hcard .hrow span{font-size:11.5px;color:var(--mut)}
+.hcard .tip{font-size:13px;color:#065f46;margin-top:6px}
+/* қатемен жұмыс дәптері */
+.pdfc{border:2px dashed #f59e0b;background:#fffbeb}
+.pdfc select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+#print{display:none}
+@media print{
+  @page{size:A4;margin:13mm 13mm 14mm}
+  html,body{background:#fff!important}
+  body>*:not(#print){display:none!important}
+  #print{display:block!important;color:#000;font:11.5pt/1.4 "Times New Roman",Times,serif}
+}
+#print .ph{display:flex;justify-content:space-between;gap:10px;border-bottom:2.5px solid #000;padding-bottom:6px}
+#print .ph h1{font-size:17pt;margin:0}
+#print .ph .r{text-align:right;font-size:10.5pt}
+#print .meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:8px 0;font-size:11pt}
+#print .ins{border:1px solid #000;border-radius:6px;padding:6px 10px;margin:8px 0 10px;font-size:10.5pt}
+#print h2{font-size:13.5pt;margin:14px 0 6px;border-bottom:1px solid #000;padding-bottom:2px;break-after:avoid}
+#print .pi{break-inside:avoid;border:1px solid #999;border-radius:6px;padding:7px 10px;margin:0 0 8px}
+#print .pi .tp{font-size:9.5pt;color:#333;display:flex;justify-content:space-between;gap:8px}
+#print .pi .q{font-weight:700;margin:3px 0}
+#print .pi .q sup{font-size:.7em}
+#print .pi .ops{display:flex;flex-wrap:wrap;gap:2px 22px;margin:2px 0}
+#print .pi .was{font-size:10pt}
+#print .pi .ws{height:72px;margin-top:5px;background:repeating-linear-gradient(#fff 0 23px,#bbb 23px 24px)}
+#print .pi .bk{font-size:9.5pt;color:#333;margin-top:3px}
+#print .key{break-before:page}
+#print .kr{break-inside:avoid;padding:4px 0;border-bottom:1px dotted #999;font-size:10.5pt}
+#print .pf{margin-top:14px;border-top:1px solid #000;padding-top:5px;font-size:9.5pt;display:flex;justify-content:space-between;gap:10px}
+#print .self{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;font-size:10.5pt}
+#print .self div{border:1px solid #000;border-radius:6px;padding:5px 8px}
 </style>
 </head>
-<body>
+<body data-hz-nopill>
 <div class="top">
-  <div class="logo">⛰️ Шың 140</div>
+  <div class="logo"><span>⛰️</span><span>Шың 140<small>авторы: К.Ф. Юлдашев</small></span></div>
   <span class="chip">🔥 <span id="hS">0</span></span>
   <span class="chip">⚡ <span id="hX">0</span></span>
 </div>
@@ -151,6 +193,17 @@ nav.tabs .on{color:var(--blue)}
       <b>📖 Қайталайтын параграфтарым</b>
       <div class="tip" style="color:var(--mut);font-size:13px">Қате кеткен тақырыптар — оқулықтың сол беті бір басуда ашылады</div>
       <div id="weak"></div>
+    </div>
+    <div class="card hcard" id="hCard">
+      <div class="row" style="justify-content:space-between"><b>💚 Денсаулық сақшысы</b><small style="color:#065f46;font-weight:800">бүгін</small></div>
+      <div class="hrow"><div><b id="hzA">0 мин</b><span>экран уақыты</span></div><div><b id="hzE">0</b><span>👀 көз демалысы</span></div><div><b id="hzM">0</b><span>🤸 сергіту</span></div></div>
+      <div style="font-size:13px;color:var(--mut)" id="hzNext">Әр 20 минутта — көзге демалыс, әр 40 минутта — 2 минуттық сергіту жаттығуы өзі шығады.</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm gr" id="hzGo">🤸 Қазір сергіту</button><button class="btn sm" id="hzEye">👀 Көзді демалдыру</button></div>
+      <div class="tip" id="hzTip"></div>
+    </div>
+    <div class="author">
+      <div class="av">ЮК</div>
+      <div><small>Платформа авторы</small><b>Юлдашев Кадыржан Фазылович</b><small>Математика пәнінің мұғалімі, педагог-сарапшы · Ө.Жәнібеков атындағы ЖББМ · Сауран ауданы, Түркістан облысы</small></div>
     </div>
   </section>
 
@@ -193,8 +246,14 @@ nav.tabs .on{color:var(--blue)}
     </div>
     <div class="card"><b>Соңғы 7 күн (⚡ ұпай)</b><div class="bars" id="rBars"></div></div>
     <div class="card"><b>ББЖМ параграфтар картасы (5–9-сынып)</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">🟥 &lt;50% · 🟨 50–79% · 🟩 80%+ · ⬜ тапсырылмаған</div><div class="map" id="rMap"></div></div>
+    <div class="card pdfc" id="pdfCard">
+      <b>🖨 Қатемен жұмыс дәптері (PDF)</b>
+      <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">Қате кеткен есептерің + әр тақырыпқа ұқсас жаңа есептер + соңғы бетте жауаптар мен шешу жолы. Басып шығаруға дайын (A4). Ашылған терезеде «PDF ретінде сақтау» не «Басып шығару» таңда.</p>
+      <div class="row"><select id="pdfRange"><option value="last">Соңғы тест</option><option value="7" selected>Соңғы 7 күн</option><option value="all">Барлық қателер</option></select><select id="pdfSim"><option value="0">Ұқсас есепсіз</option><option value="1">+1 ұқсас есеп</option><option value="2" selected>+2 ұқсас есеп</option><option value="3">+3 ұқсас есеп</option></select></div>
+      <div class="row" style="margin-top:10px"><button class="btn gold" id="pdfGo">🖨 PDF дайындау</button><small id="pdfCnt" style="color:var(--mut)"></small></div>
+    </div>
     <div class="card"><div class="row" style="justify-content:space-between"><b>Тапсырған тесттерім</b><button class="btn sm gold" id="toTeacher">📤 Мұғалімге</button></div><div id="rHist"></div></div>
-    <div class="foot">Нәтижелер телефоныңда сақталады және мұғалімнің Google кестесіне автоматты түрде жіберіледі.</div>
+    <div class="foot">Нәтижелер телефоныңда сақталады және мұғалімнің Google кестесіне автоматты түрде жіберіледі.<br>© Шың 140 · авторы Юлдашев Кадыржан Фазылович, Ө.Жәнібеков атындағы ЖББМ</div>
   </section>
 </main>
 
@@ -209,7 +268,9 @@ nav.tabs .on{color:var(--blue)}
 <div id="test"></div>
 <div class="frame" id="lFrame"><button class="cls" id="lClose">← Шың 140</button><iframe id="lIf" title="Білім лентасы"></iframe></div>
 <div id="toast"></div>
+<div id="print"></div>
 
+<script src="../assets/densaulyq.js"></script>
 <script src="../baqylau/config.js"></script>
 <script src="../testter/gen.js"></script>
 <script src="../oiyndar/mat-topics.js"></script>
@@ -222,7 +283,8 @@ var $=function(i){return document.getElementById(i);};
 var MT=window.MT, SG=window.SHYN_GEN, PG=window.PARAGRAPHS, OQ=window.OQULYQ;
 var K="shyn140_app", LK="shyn140_lenta";
 var A=load();
-function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o)return o;}catch(e){}return {name:localStorage.getItem("shyn140_name")||"",cls:"",lit:"",hist:[],par:{},ubt:{},queue:[]};}
+function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o)return o;}catch(e){}return {name:localStorage.getItem("shyn140_name")||"",cls:"",lit:"",hist:[],par:{},ubt:{},queue:[],err:[]};}
+if(!A.err)A.err=[];
 function save(){try{localStorage.setItem(K,JSON.stringify(A));if(A.name)localStorage.setItem("shyn140_name",A.name);}catch(e){}}
 function L(){try{return JSON.parse(localStorage.getItem(LK))||{v:1,xp:0,streak:0,last:"",days:{},topics:{},liked:[],saved:[],mode:"ubt",grade:"",name:A.name,seen:0,best:0,combo:0,onb:true};}catch(e){return {v:1,xp:0,streak:0,days:{}};}}
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
@@ -259,6 +321,18 @@ $("lClose").onclick=function(){$("lFrame").classList.remove("on");$("lIf").src="
 
 function hud(){var l=L();$("hS").textContent=l.streak||0;$("hX").textContent=l.xp||0;}
 
+/* ---------- денсаулық ---------- */
+var HZ=window.SHYN_HEALTH||{busy:function(){},show:function(){},stats:function(){return null;}};
+HZ.onDone=function(xp){addXP(xp);};
+HZ.onTick=healthCard;
+var tipI=Math.floor(Math.random()*6);
+function healthCard(st){st=st||HZ.stats();if(!st||!$("hzA"))return;$("hzA").textContent=st.fmt(st.active);$("hzE").textContent=st.eye;$("hzM").textContent=st.move;
+  $("hzNext").textContent="Келесі көз демалысы ~"+Math.ceil(st.nextEye/60)+" мин, сергіту ~"+Math.ceil(st.nextMove/60)+" минуттан соң."+(st.active>=5400?" Бүгін көп отырдың — далаға шығып демал!":"");
+  $("hzTip").textContent=st.tips[tipI%st.tips.length];}
+$("hzGo").onclick=function(){HZ.show("move");};
+$("hzEye").onclick=function(){HZ.show("eye");};
+$("hzTip").onclick=function(){tipI++;healthCard();};
+
 /* ---------- басты ---------- */
 function home(){hud();var l=L(),lv=level(l.xp||0);
   $("hello").textContent=(A.name?"Сәлем, "+A.name.split(" ")[0]+"!":"Сәлем!");
@@ -273,7 +347,7 @@ function home(){hud();var l=L(),lv=level(l.xp||0);
     ["📚 Кітаптан 20 бет оқу ("+kb+" кітап оқылды)",false,function(){go("kitap");}]];
   $("plan").innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+(it[1]?"g":"")+'"></span><span class="tt">'+esc(it[0])+'</span><span class="sc">'+(it[1]?"✓":"→")+'</span>';b.onclick=it[2];$("plan").appendChild(b);});
   var weak=BB.filter(function(t){var p=A.par[pkey(t)];return p&&p.last<80;}).sort(function(a,b){return A.par[pkey(a)].last-A.par[pkey(b)].last;}).slice(0,4);
-  $("weakCard").style.display=weak.length?"":"none";$("weak").innerHTML=weak.map(function(t){return parBox(t,A.par[pkey(t)].last);}).join("");}
+  healthCard();$("weakCard").style.display=weak.length?"":"none";$("weak").innerHTML=weak.map(function(t){return parBox(t,A.par[pkey(t)].last);}).join("");}
 function parBox(t,pct){var p=PG.get(t.g,t.b,t.n);if(!p)return "";return '<div class="oq"><b>'+esc(t.n)+(pct!=null?' · '+pct+'%':'')+'</b><div class="bk">'+esc(p.book)+(p.par?' · '+esc(p.par):'')+(p.exact?' · '+p.page+'-бет':'')+' — «'+esc(p.title)+'»</div><a class="go" href="'+p.url+'" target="_blank" rel="noopener">📖 '+(p.exact?'Оқулықтың '+p.page+'-бетін ашу':'Оқулықты ашу')+'</a></div>';}
 
 /* ---------- ББЖМ ---------- */
@@ -309,7 +383,7 @@ function startMix(kind){var qs;if(kind==="bbzhm"){var g=Math.max(5,Math.min(9,+A
 
 /* ---------- тест өткізу ---------- */
 var T=null,timer=null;
-function run(cfg){if(!cfg.qs.length){toast("Сұрақ құрастырылмады, қайта көріңіз");return;}T=cfg;T.ans=[];T.i=0;T.t0=Date.now();T.end=T.t0+cfg.min*60000;$("test").classList.add("on");document.body.style.overflow="hidden";draw();clearInterval(timer);timer=setInterval(tick,1000);history.pushState({t:1},"");}
+function run(cfg){if(!cfg.qs.length){toast("Сұрақ құрастырылмады, қайта көріңіз");return;}T=cfg;T.ans=[];T.i=0;T.t0=Date.now();T.end=T.t0+cfg.min*60000;$("test").classList.add("on");document.body.style.overflow="hidden";HZ.busy(true);draw();clearInterval(timer);timer=setInterval(tick,1000);history.pushState({t:1},"");}
 function tick(){if(!T)return;var s=Math.max(0,Math.round((T.end-Date.now())/1000));var el=document.querySelector("#test .tm");if(el)el.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);if(s<=0){finish(true);}}
 function draw(){var Q=T.qs[T.i],K=["A","B","C","D","E"];
   $("test").innerHTML='<div class="tbar"><button class="x" id="tX">✕</button><div class="tt">'+esc(T.title)+'</div><div class="tm"></div></div><div class="prog"><i style="width:'+(T.ans.filter(function(a){return a!=null;}).length/T.qs.length*100)+'%"></i></div>'+
@@ -323,7 +397,7 @@ function draw(){var Q=T.qs[T.i],K=["A","B","C","D","E"];
   $("tN").onclick=function(){if(T.i<T.qs.length-1){T.i++;draw();}else finish(false);};
   var f=$("tF");if(f)f.onclick=function(){var e=T.qs.length-T.ans.filter(function(a){return a!=null;}).length;if(e&&!f.dataset.s){f.dataset.s=1;f.textContent="Бос: "+e+". Аяқтау?";return;}finish(false);};
   $("tX").onclick=closeTest;}
-function closeTest(){clearInterval(timer);T=null;$("test").classList.remove("on");$("test").innerHTML="";document.body.style.overflow="";go(cur);}
+function closeTest(){clearInterval(timer);T=null;HZ.busy(false);$("test").classList.remove("on");$("test").innerHTML="";document.body.style.overflow="";go(cur);}
 window.addEventListener("popstate",function(){if($("test").classList.contains("on"))closeTest();if($("lFrame").classList.contains("on"))$("lClose").click();});
 
 function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(function(Q,k){if(T.ans[k]===Q.a)ok++;else wrong.push(k);});
@@ -336,6 +410,10 @@ function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(fun
   var per={};T.qs.forEach(function(Q,k){var key=Q.src.kind==="par"?pkey(Q.src.t):Q.src.n;per[key]=per[key]||{ok:0,n:0,src:Q.src};per[key].n++;if(T.ans[k]===Q.a)per[key].ok++;});
   if(T.kind==="bbzhm-mix")Object.keys(per).forEach(function(key){var x=per[key],pp=Math.round(x.ok/x.n*100),p=A.par[key]||{best:0,n:0};p.last=pp;p.best=Math.max(p.best,pp);p.n++;A.par[key]=p;});
   var wrongKeys=Object.keys(per).filter(function(k){return per[k].ok<per[k].n;});
+  var seenQ={};A.err.forEach(function(e){seenQ[e.q]=1;});
+  wrong.forEach(function(k){var Q=T.qs[k];if(seenQ[Q.q])return;seenQ[Q.q]=1;var s=Q.src;
+    A.err.unshift({t:rec.t,test:T.title,q:Q.q,o:Q.o,a:Q.a,s:Q.s||"",your:T.ans[k]==null?null:T.ans[k],pass:pass,src:s.kind==="par"?{kind:"par",g:s.t.g,b:s.t.b,n:s.t.n}:{kind:"ubt",n:s.n}});});
+  A.err=A.err.slice(0,400);
   rec.wrong=wrongKeys;A.hist.unshift(rec);A.hist=A.hist.slice(0,200);save();
   addXP(ok*10+(pass?20:0));
   send({id:(A.name||"").slice(0,20)+"-"+Date.now().toString(36),name:A.name||"—",cls:A.cls||"",lv:"Шың140 бағдарлама",subj:T.title,score:ok,total:n,grade:String(mark(pct)),status:timeout?"уақыт бітті":"app",reason:"",sec:sec,
@@ -350,10 +428,13 @@ function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(fun
   var boxes=wrongKeys.map(function(k){var s=per[k].src;if(s.kind==="par")return parBox(s.t,Math.round(per[k].ok/per[k].n*100));return OQ?OQ.html(s.n):"";}).join("");
   if(boxes)h+='<h3 style="text-align:left">📖 Оқулықтан қайтала'+(wrongKeys.length>1?' ('+wrongKeys.length+' тақырып)':'')+'</h3>'+boxes;
   if(pass&&wrong.length){h+='<h3 style="text-align:left">🔍 Қатемен жұмыс ('+wrong.length+')</h3>'+wrong.map(function(k){var Q=T.qs[k];return '<div class="rv"><div class="qt">'+(k+1)+'. '+Q.q+'</div>Сенің жауабың: <b>'+(T.ans[k]==null?"—":T.ans[k])+'</b> · Дұрыс: <b style="color:var(--grn)">'+Q.a+'</b>'+(Q.s?'<div class="s">'+Q.s+'</div>':'')+'</div>';}).join("");}
-  h+='<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="rAgain">🔁 Жаңа нұсқа</button><button class="btn" id="rHome">🏠 Басты</button></div></div>';
+  h+='<div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="rAgain">🔁 Жаңа нұсқа</button>'+(wrong.length?'<button class="btn gold" id="rPdf">🖨 Қателерді PDF-ке</button>':'')+'<button class="btn" id="rHome">🏠 Басты</button></div>'+
+    '<div class="msg g" style="font-size:14px">💚 Тест бітті — көзіңді демалдыр: 20 секунд терезеден алысқа қара, орныңнан тұрып созыл.</div></div>';
   $("test").innerHTML=h;$("test").scrollTop=0;
   var cfg={title:T.title,kind:T.kind,key:T.key,topic:T.topic,min:T.min};
   $("tX").onclick=closeTest;$("rHome").onclick=function(){closeTest();go("home");};
+  if($("rPdf"))$("rPdf").onclick=function(){printErrors("last",2);};
+  HZ.busy(false);
   $("rAgain").onclick=function(){if(cfg.kind==="bbzhm")startPar(cfg.topic);else if(cfg.kind==="ubt")startUbt(cfg.key);else startMix(cfg.kind.replace("-mix",""));};
   T={title:T.title,kind:"done"};if(pct===100)confetti();}
 
@@ -365,6 +446,7 @@ function results(){var l=L();$("rName").textContent=(A.name||"Оқушы")+(A.cl
   var bars="",mx=1,ds=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var v=((l.days||{})[k]||{}).xp||0;mx=Math.max(mx,v);ds.push([["Жс","Дс","Сс","Ср","Бс","Жм","Сн"][d.getDay()],v]);}
   $("rBars").innerHTML=ds.map(function(x){return '<div><i style="height:'+Math.round(x[1]/mx*90)+'px"></i>'+x[0]+'</div>';}).join("");
   $("rMap").innerHTML=BB.map(function(t){var p=A.par[pkey(t)];return '<span class="'+zone(p&&p.last)+'" title="'+esc(t.g+"-сынып · "+t.n+(p?" · "+p.last+"%":""))+'"></span>';}).join("");
+  pdfCount();
   $("rHist").innerHTML=A.hist.length?A.hist.slice(0,40).map(function(h){var d=new Date(h.t);return '<div class="hist"><span>'+esc(h.title)+'<br><small>'+d.toLocaleDateString("ru-RU")+' '+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+'</small></span><b style="color:'+(h.pct>=80?"var(--grn)":h.pct>=50?"#b88400":"var(--red)")+'">'+h.ok+'/'+h.n+'</b></div>';}).join(""):'<p style="color:var(--mut)">Әзірге тест тапсырылмаған.</p>';}
 $("toTeacher").onclick=function(){var lines=["Шың 140 · нәтижелерім","Оқушы: "+(A.name||"—")+(A.cls?", "+A.cls+"-сынып":"")];A.hist.slice(0,10).forEach(function(h){lines.push("• "+h.title+": "+h.ok+"/"+h.n+" ("+h.pct+"%)");});var weak=Object.keys(A.par).filter(function(k){return A.par[k].last<50;}).map(function(k){return k.split("|")[0]+"-сын. "+k.split("|")[2];});if(weak.length)lines.push("Қайталайтын параграфтар: "+weak.slice(0,6).join(", "));window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank");};
 $("editMe").onclick=function(){onboard(true);};
@@ -373,9 +455,41 @@ $("editMe").onclick=function(){onboard(true);};
 function onboard(edit){var o=document.createElement("div");o.className="onb";o.innerHTML='<div class="box"><div style="font-size:56px">⛰️</div><h1>Шың 140</h1><p style="opacity:.9;margin:0">ББЖМ мен ҰБТ-ға дайындық, Кітап оқитын ұлт — бір бағдарламада.</p>'+
   (edit?'':'<div class="feat"><div>📘 5–9-сынып параграфтары</div><div>📖 Қате кетсе — оқулық беті</div><div>⚡ Лента, ұпай, серия</div><div>☁️ Нәтиже мұғалімге</div></div>')+
   '<input id="oN" placeholder="Аты-жөнің (мысалы: Айбек Сейітов)" value="'+esc(A.name)+'" autocomplete="name"><select id="oC"><option value="">Сыныбың</option>'+[5,6,7,8,9,10,11].map(function(g){return '<option'+(String(g)===String(A.cls)?' selected':'')+'>'+g+'</option>';}).join("")+'</select><input id="oL" placeholder="Сынып литері (А, Ә, Б…)" value="'+esc(A.lit||"")+'">'+
-  '<button class="btn gold" id="oGo" style="width:100%;margin-top:14px;padding:15px;font-size:17px">'+(edit?'Сақтау':'Бастау 🚀')+'</button><p style="font-size:12px;opacity:.7;margin-top:10px">Аты-жөнің тек мұғалімге нәтиже жіберу үшін қажет.</p></div>';
+  '<button class="btn gold" id="oGo" style="width:100%;margin-top:14px;padding:15px;font-size:17px">'+(edit?'Сақтау':'Бастау 🚀')+'</button><p style="font-size:12px;opacity:.7;margin-top:10px">Аты-жөнің тек мұғалімге нәтиже жіберу үшін қажет.</p><p style="font-size:12.5px;opacity:.85;margin-top:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px">Платформа авторы: <b>Юлдашев Кадыржан Фазылович</b><br>математика пәнінің мұғалімі · Ө.Жәнібеков атындағы ЖББМ, Сауран ауданы</p></div>';
   document.body.appendChild(o);
   $("oGo").onclick=function(){var n=$("oN").value.trim(),c=$("oC").value;if(!n||!c){toast("Аты-жөнің мен сыныбыңды жаз");return;}A.name=n;A.cls=c;A.lit=$("oL").value.trim().toUpperCase().slice(0,2);save();var l=L();l.name=n;l.mode=(+c>=10?"ubt":"bbzhm");l.onb=true;try{localStorage.setItem(LK,JSON.stringify(l));}catch(e){}o.remove();gSel=0;go(cur);};}
+
+/* ---------- қатемен жұмыс дәптері (PDF) ---------- */
+function pickErr(range){if(!A.err.length)return[];if(range==="last"){var t0=A.err[0].t;return A.err.filter(function(e){return e.t===t0;});}
+  if(range==="all")return A.err.slice();var lim=Date.now()-(+range)*864e5;return A.err.filter(function(e){return e.t>=lim;});}
+function pdfCount(){var n=pickErr($("pdfRange").value).length;$("pdfCnt").textContent=A.err.length?(n+" қате есеп таңдалды"):"Әзірге қате есеп жоқ — тест тапсыр.";$("pdfGo").disabled=!n;}
+$("pdfRange").onchange=pdfCount;
+$("pdfGo").onclick=function(){printErrors($("pdfRange").value,+$("pdfSim").value);};
+function topicOf(src){if(src.kind==="par"){for(var i=0;i<BB.length;i++){var t=BB[i];if(t.g===src.g&&t.b===src.b&&t.n===src.n)return t;}return null;}return null;}
+function srcName(src){return src.kind==="par"?src.g+"-сынып · "+(BRN[src.b]||"")+" · "+src.n:"ҰБТ · "+src.n;}
+function bookRef(src){if(src.kind==="par"){var p=PG.get(src.g,src.b,src.n);if(p)return "📖 "+p.book+(p.par?", "+p.par:"")+(p.exact?", "+p.page+"-бет":"")+" — «"+p.title+"»";}return "";}
+function printErrors(range,sim){var list=pickErr(range);if(!list.length){toast("Қате есеп жоқ");return;}
+  var K=["A","B","C","D","E"],d=new Date(),ds=d.toLocaleDateString("ru-RU");
+  // ұқсас есептер: әр тақырыпқа sim данадан
+  var topics={},order=[];list.forEach(function(e){var k=JSON.stringify(e.src);if(!topics[k]){topics[k]=e.src;order.push(k);}});
+  var simQ=[];if(sim)order.forEach(function(k){var s=topics[k],t=topicOf(s);var qs=uniq(function(){return t?fromMT(t):fromSG(s.n);},sim);qs.forEach(function(q){simQ.push({q:q.q,o:q.o,a:q.a,s:q.s,src:s});});});
+  function ops(o){return '<div class="ops">'+o.map(function(x,i){return '<span>'+K[i]+') '+x+'</span>';}).join("")+'</div>';}
+  var h='<div class="ph"><div><h1>⛰️ Шың 140 · Қатемен жұмыс дәптері</h1><div style="font-size:10.5pt">ББЖМ · ҰБТ · бір бағдарлама — mahsat836-svg.github.io/shyn140/app</div></div><div class="r">Платформа авторы:<br><b>Юлдашев Кадыржан Фазылович</b><br>математика пәнінің мұғалімі<br>Ө.Жәнібеков атындағы ЖББМ</div></div>'+
+    '<div class="meta"><div>Оқушы: <b>'+esc(A.name||"________________")+'</b></div><div>Сынып: <b>'+esc((A.cls||"___")+(A.lit?" «"+A.lit+"»":""))+'</b></div><div>Күні: <b>'+ds+'</b></div><div>Қате есеп: <b>'+list.length+'</b> · ұқсас есеп: <b>'+simQ.length+'</b></div></div>'+
+    '<div class="ins"><b>Қалай жұмыс істейміз:</b> 1) Әр қате есепті қайта шығар — шешуін сызықтарға жаз. 2) «Ұқсас жаңа есептер» бөлімімен өзіңді тексер. 3) Тек соңынан жауаптар бетін ашып, өзіңді тексер. 4) Түсінбеген есепті мұғалімге көрсет. 📖 — оқулықтың қай бетін оқу керегі.</div>';
+  h+='<h2>I. Қате кеткен есептерім ('+list.length+')</h2>';
+  list.forEach(function(e,i){h+='<div class="pi"><div class="tp"><span><b>'+(i+1)+'.</b> '+esc(srcName(e.src))+'</span><span>'+new Date(e.t).toLocaleDateString("ru-RU")+'</span></div><div class="q">'+e.q+'</div>'+ops(e.o)+
+    '<div class="was">Бұрынғы жауабым: <b>'+(e.your==null?"— (жауап бермедім)":e.your)+'</b> ✗ · Дұрыс жауап: ____</div><div class="ws"></div>'+(bookRef(e.src)?'<div class="bk">'+esc(bookRef(e.src))+'</div>':'')+'</div>';});
+  if(simQ.length){h+='<h2>II. Ұқсас жаңа есептер — өзіңді тексер ('+simQ.length+')</h2>';
+    simQ.forEach(function(e,i){h+='<div class="pi"><div class="tp"><span><b>'+(list.length+i+1)+'.</b> '+esc(srcName(e.src))+'</span><span>жаңа есеп</span></div><div class="q">'+e.q+'</div>'+ops(e.o)+'<div class="ws"></div></div>';});}
+  h+='<div class="self"><div>☐ Барлығын өзім шығардым</div><div>☐ Ережені дәптерге жаздым</div><div>☐ Тестті қайта тапсырдым</div></div>';
+  h+='<div class="key"><div class="ph"><h1>🔑 Жауаптар мен шешу жолдары</h1><div class="r">'+esc(A.name||"")+' · '+ds+'</div></div>';
+  list.forEach(function(e,i){h+='<div class="kr"><b>'+(i+1)+'.</b> '+(e.pass?'Жауабы: <b>'+e.a+'</b>'+(e.s?' — '+e.s:''):'<i>«Жартысы — шекара»: бұл тестте жартысынан азы дұрыс болды, сондықтан жауап жабық. '+esc(bookRef(e.src)||"Оқулықтан ережені оқы")+' — сосын тестті қайта тапсыр.</i>')+'</div>';});
+  simQ.forEach(function(e,i){h+='<div class="kr"><b>'+(list.length+i+1)+'.</b> Жауабы: <b>'+e.a+'</b>'+(e.s?' — '+e.s:'')+'</div>';});
+  h+='<div class="pf"><span>💚 Есеп шығарған соң 20 секунд терезеден алысқа қара, орныңнан тұрып созыл.</span><span>© Шың 140 · Юлдашев К.Ф.</span></div></div>';
+  $("print").innerHTML=h;
+  var ot=document.title;document.title="Қатемен жұмыс — "+(A.name||"оқушы")+" — "+ds;
+  setTimeout(function(){window.print();setTimeout(function(){document.title=ot;},1500);},150);}
 
 function confetti(){var C=["#f5b841","#1fa463","#2f6fdb","#e5484d","#7c3aed"];for(var i=0;i<90;i++){(function(){var c=document.createElement("div");c.style.cssText="position:fixed;z-index:80;width:9px;height:14px;border-radius:2px;pointer-events:none;background:"+C[Math.floor(Math.random()*C.length)];var x=innerWidth/2,y=innerHeight/3,a=Math.random()*6.28,v=4+Math.random()*8,vx=Math.cos(a)*v,vy=Math.sin(a)*v-6,r=0,life=0;document.body.appendChild(c);(function f(){life++;vy+=.35;x+=vx;y+=vy;r+=12;c.style.transform="translate("+x+"px,"+y+"px) rotate("+r+"deg)";if(life<90)requestAnimationFrame(f);else c.remove();})();})();}}
 
