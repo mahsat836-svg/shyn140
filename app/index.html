@@ -178,13 +178,9 @@ nav.tabs .on{color:var(--blue)}
       <div class="lvl"><i id="lvlI" style="width:0"></i></div>
       <small id="lvlT" style="opacity:.85"></small>
     </div>
-    <div class="grid2">
-      <button class="tile t1" data-go="bbzhm"><span class="ic">📘</span><span><b>ББЖМ</b><br><small>5–9-сынып параграфтары</small></span></button>
-      <button class="tile t2" data-go="ubt"><span class="ic">🎓</span><span><b>ҰБТ</b><br><small>математика, 31 тақырып</small></span></button>
-      <button class="tile t3" id="goLenta"><span class="ic">⚡</span><span><b>Білім лентасы</b><br><small>сырғыт — шеш — өс</small></span></button>
-      <button class="tile t4" data-go="kitap"><span class="ic">📚</span><span><b>Кітап оқитын ұлт</b><br><small>оқы — тест тапсыр</small></span></button>
-    </div>
-    <a class="card" href="../tarau/" style="display:flex;align-items:center;gap:12px;margin-top:12px;text-decoration:none;color:inherit;border:2px solid var(--gold)"><span style="font-size:34px">📝</span><span style="flex:1"><b>Тарау тесттері</b><br><small style="color:var(--mut)">5-сынып: бөлшектер · 10-сынып: тригонометрия · 11-сынып: мат. сауаттылық · 20 сұрақ, 45 мин</small></span><span style="font-weight:900;color:var(--blue)">→</span></a>
+    <div class="grid2" id="tiles"></div>
+    <div class="card" id="gradeNote" style="margin-top:12px;display:flex;gap:10px;align-items:center;background:#eef4ff;border-color:#cfe0ff"><span style="font-size:26px">🔓</span><span id="gradeNoteT" style="font-size:14px;font-weight:600"></span></div>
+    <a class="card" id="tarauCard" href="../tarau/" style="display:flex;align-items:center;gap:12px;margin-top:12px;text-decoration:none;color:inherit;border:2px solid var(--gold)"><span style="font-size:34px">📝</span><span style="flex:1"><b>Тарау тесттері</b><br><small style="color:var(--mut)" id="tarauT"></small></span><span style="font-weight:900;color:var(--blue)">→</span></a>
     <a class="card" href="../arena/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><span style="font-size:34px">🏆</span><span style="flex:1"><b>Білім Арена — бәрі бір жерде</b><br><small style="color:var(--mut)">Ойындар, тесттер, бейнесабақтар, мүмкіндіктер, мұғалімге құралдар</small></span><span style="font-weight:900;color:var(--blue)">→</span></a>
     <div class="card" style="margin-top:12px">
       <b>🎯 Бүгінгі жоспар</b>
@@ -210,10 +206,10 @@ nav.tabs .on{color:var(--blue)}
 
   <!-- ББЖМ -->
   <section class="view" id="v-bbzhm">
-    <h2>📘 ББЖМ-ға дайындық</h2>
+    <h2 id="bbH">📘 ББЖМ-ға дайындық</h2>
     <div class="card">
-      <b>🧪 ББЖМ сынақ: 5–9-сынып аралас (20 сұрақ, 40 мин)</b>
-      <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">Әр сұрақ бір параграфтан. Соңында қай параграфтан қате кеткенін және оқулықтың қай бетін оқу керегін көресің.</p>
+      <b id="bbMixT">🧪 ББЖМ сынақ: 5–9-сынып аралас (20 сұрақ, 40 мин)</b>
+      <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">Әр сұрақ бір тақырыптан. Соңында қай тақырыптан қате кеткенін көресің.</p>
       <button class="btn pri" id="bbMix">Сынақты бастау</button>
     </div>
     <div class="seg" id="gSeg"></div>
@@ -246,7 +242,7 @@ nav.tabs .on{color:var(--blue)}
       <div class="sum" id="rSum"></div>
     </div>
     <div class="card"><b>Соңғы 7 күн (⚡ ұпай)</b><div class="bars" id="rBars"></div></div>
-    <div class="card"><b>ББЖМ параграфтар картасы (5–9-сынып)</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">🟥 &lt;50% · 🟨 50–79% · 🟩 80%+ · ⬜ тапсырылмаған</div><div class="map" id="rMap"></div></div>
+    <div class="card"><b id="mapT">Тақырыптар картасы</b><div style="font-size:12px;color:var(--mut);margin:4px 0 8px">🟥 &lt;50% · 🟨 50–79% · 🟩 80%+ · ⬜ тапсырылмаған</div><div class="map" id="rMap"></div></div>
     <div class="card pdfc" id="pdfCard">
       <b>🖨 Қатемен жұмыс дәптері (PDF)</b>
       <p style="margin:6px 0 10px;color:var(--mut);font-size:14px">Қате кеткен есептерің + әр тақырыпқа ұқсас жаңа есептер + соңғы бетте жауаптар мен шешу жолы. Басып шығаруға дайын (A4). Ашылған терезеде «PDF ретінде сақтау» не «Басып шығару» таңда.</p>
@@ -260,8 +256,9 @@ nav.tabs .on{color:var(--blue)}
 
 <nav class="tabs">
   <button class="on" data-go="home"><span class="i">🏠</span>Басты</button>
-  <button data-go="bbzhm"><span class="i">📘</span>ББЖМ</button>
-  <button data-go="ubt"><span class="i">🎓</span>ҰБТ</button>
+  <button data-go="bbzhm" id="navBb"><span class="i">📘</span><span>ББЖМ</span></button>
+  <button data-go="ubt" id="navUbt"><span class="i">🎓</span>ҰБТ</button>
+  <button id="navGame" style="display:none"><span class="i">🎮</span>Ойын</button>
   <button data-go="kitap"><span class="i">📚</span>Кітап</button>
   <button data-go="res"><span class="i">📊</span>Нәтиже</button>
 </nav>
@@ -284,7 +281,7 @@ var $=function(i){return document.getElementById(i);};
 var MT=window.MT, SG=window.SHYN_GEN, PG=window.PARAGRAPHS, OQ=window.OQULYQ;
 var K="shyn140_app", LK="shyn140_lenta";
 var A=load();
-function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o)return o;}catch(e){}return {name:localStorage.getItem("shyn140_name")||"",cls:"",lit:"",hist:[],par:{},ubt:{},queue:[],err:[]};}
+function load(){try{var o=JSON.parse(localStorage.getItem(K));if(o){o.hist=o.hist||[];o.par=o.par||{};o.ubt=o.ubt||{};o.queue=o.queue||[];o.name=o.name||"";o.cls=o.cls||"";return o;}}catch(e){}return {name:localStorage.getItem("shyn140_name")||"",cls:"",lit:"",hist:[],par:{},ubt:{},queue:[],err:[]};}
 if(!A.err)A.err=[];
 function save(){try{localStorage.setItem(K,JSON.stringify(A));if(A.name)localStorage.setItem("shyn140_name",A.name);}catch(e){}}
 function L(){try{return JSON.parse(localStorage.getItem(LK))||{v:1,xp:0,streak:0,last:"",days:{},topics:{},liked:[],saved:[],mode:"ubt",grade:"",name:A.name,seen:0,best:0,combo:0,onb:true};}catch(e){return {v:1,xp:0,streak:0,days:{}};}}
@@ -299,7 +296,32 @@ function zone(p){return p==null?"":p<50?"r":p<80?"y":"g";}
 function mark(p){return p<=20?2:p<=50?3:p<=70?4:5;} // 10 балдық шкала: 0–2→2, 3–5→3, 6–7→4, 8–10→5
 
 /* ---------- деректер ---------- */
-var BB=MT.TOPICS.filter(function(t){return t.g>=5&&t.g<=9;});
+var BB=[];
+function G(){return Math.max(1,Math.min(11,+A.cls||9));}
+function topicsFor(g){return MT.TOPICS.filter(function(t){return t.g<=g;});}
+function gradeLabel(g){return g<=4?"📗 Математика":g<=8?"📘 Математика":g===9?"📘 ББЖМ":"📘 Тақырыптар";}
+/* ---------- сыныпқа қарай ашылатын бөлімдер ---------- */
+function layout(){var g=G();BB=topicsFor(g);
+  var T=[];
+  if(g>=10)T.push('<button class="tile t2" data-go="ubt"><span class="ic">🎓</span><span><b>ҰБТ</b><br><small>математика, 16 тақырып + сынақ</small></span></button>');
+  T.push('<button class="tile t1" data-go="bbzhm"><span class="ic">'+(g<=4?"📗":"📘")+'</span><span><b>'+(g===9?"ББЖМ":g>=10?"1–11 тақырыптар":"Математика")+'</b><br><small>'+(g>=10?"қайталау · "+BB.length+" тақырып":"1–"+g+"-сынып · "+BB.length+" тақырып")+'</small></span></button>');
+  if(g>=5)T.push('<button class="tile t3" data-act="lenta"><span class="ic">⚡</span><span><b>Білім лентасы</b><br><small>сырғыт — шеш — өс</small></span></button>');
+  else T.push('<a class="tile t3" href="../oiyndar/" style="text-decoration:none"><span class="ic">🎮</span><span><b>Ойындар</b><br><small>Білім Арена · бәйге, арқан тартыс</small></span></a>');
+  T.push('<button class="tile t4" data-go="kitap"><span class="ic">📚</span><span><b>Кітап оқитын ұлт</b><br><small>оқы — тест тапсыр</small></span></button>');
+  if(g<=4)T.push('<button class="tile" data-go="res" style="background:linear-gradient(135deg,#ec4899,#9d174d)"><span class="ic">⭐</span><span><b>Жұлдыздарым</b><br><small>нәтижем мен жетістігім</small></span></button>');
+  if(g>=5&&g<10)T.push('<a class="tile" href="../oiyndar/" style="text-decoration:none;background:linear-gradient(135deg,#ec4899,#9d174d)"><span class="ic">🎮</span><span><b>Ойындар</b><br><small>Білім Арена</small></span></a>');
+  $("tiles").innerHTML=T.join("");
+  $("tiles").querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go);};});
+  $("tiles").querySelectorAll("[data-act=lenta]").forEach(function(b){b.onclick=openLenta;});
+  $("gradeNoteT").innerHTML=A.cls?("<b>"+g+"-сынып</b>: саған "+(g===1?"1-сынып":"1–"+g+"-сынып")+" тапсырмалары ашық"+(g>=10?" және ҰБТ бөлімі":g===9?" және ББЖМ сынағы":"")+". Жоғары сыныптың тақырыптары өз уақытында ашылады."):"";
+  var tr={5:"5-сынып: бөлшектер · 20 сұрақ, 45 мин",10:"10-сынып: тригонометрия · 20 сұрақ, 45 мин",11:"11-сынып: мат. сауаттылық · 20 сұрақ, 45 мин"};
+  $("tarauCard").style.display=tr[g]?"flex":"none";if(tr[g])$("tarauT").textContent=tr[g];
+  $("navBb").querySelector("span:last-child").textContent=g===9?"ББЖМ":"Тақырып";$("navBb").querySelector(".i").textContent=g<=4?"📗":"📘";
+  $("navUbt").style.display=g>=10?"":"none";$("navGame").style.display=g>=10?"none":"";
+  $("bbH").textContent=g===9?"📘 ББЖМ-ға дайындық":g>=10?"📘 1–11-сынып тақырыптары":gradeLabel(g)+" · 1–"+g+"-сынып";
+  $("bbMixT").textContent="🧪 "+(g===9?"ББЖМ сынақ: 5–9-сынып":"Аралас сынақ: 1–"+g+"-сынып")+" (20 сұрақ, 40 мин)";
+  $("mapT").textContent="Тақырыптар картасы (1–"+g+"-сынып)";}
+$("navGame").onclick=function(){location.href="../oiyndar/";};
 function pkey(t){return t.g+"|"+t.b+"|"+t.n;}
 var BRN={mat:"Математика",alg:"Алгебра",geo:"Геометрия"};
 var UBT=["Сандар жиыны","Арифметикалық амалдар","Бөлшектер мен рационал сандар","Түбір және дәреже","Санның бөлгіштері (жай, натурал)","Пайыз және пропорция","Сызықтық және квадрат теңдеулер","Теңсіздіктер","Функция және график","Прогрессиялар","Логарифм және көрсеткіштік функция","Тригонометрия","Туынды және интеграл","Планиметрия","Стереометрия","Мәтінді есептер (мат. сауаттылық)"];
@@ -316,7 +338,6 @@ var cur="home";
 function go(v){cur=v;document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v);});document.querySelectorAll("nav.tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.go===v);});
   if(v==="home")home();if(v==="bbzhm")bbzhm();if(v==="ubt")ubt();if(v==="res")results();if(v==="kitap"&&!$("kIf").src)$("kIf").src="../kitap/?embed=1";window.scrollTo(0,0);}
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go);});});
-$("goLenta").onclick=openLenta;
 function openLenta(){$("lIf").src="../lenta/?embed=1";$("lFrame").classList.add("on");document.body.style.overflow="hidden";}
 $("lClose").onclick=function(){$("lFrame").classList.remove("on");$("lIf").src="about:blank";document.body.style.overflow="";hud();home();};
 
@@ -335,16 +356,16 @@ $("hzEye").onclick=function(){HZ.show("eye");};
 $("hzTip").onclick=function(){tipI++;healthCard();};
 
 /* ---------- басты ---------- */
-function home(){hud();var l=L(),lv=level(l.xp||0);
+function home(){layout();hud();var l=L(),lv=level(l.xp||0);
   $("hello").textContent=(A.name?"Сәлем, "+A.name.split(" ")[0]+"!":"Сәлем!");
   $("helloSub").textContent=(A.cls?A.cls+"-сынып · ":"")+"Деңгей: "+lv.name+" · 🔥 "+(l.streak||0)+" күн";
   $("lvlI").style.width=Math.round(((l.xp||0)-lv.from)/(lv.to-lv.from)*100)+"%";$("lvlT").textContent=(l.xp||0)+" ⚡ · келесі деңгейге "+(lv.to-(l.xp||0))+" ⚡";
-  var d=(l.days||{})[today()]||{n:0};var g=+A.cls||9;
-  var next=BB.filter(function(t){return t.g<=Math.min(9,g);}).sort(function(a,b){var pa=A.par[pkey(a)],pb=A.par[pkey(b)];return (pa?pa.best:-1)-(pb?pb.best:-1);})[0];
+  var d=(l.days||{})[today()]||{n:0};var g=G();
+  var next=BB.filter(function(t){return t.g>=Math.max(1,g-2);}).sort(function(a,b){var pa=A.par[pkey(a)],pb=A.par[pkey(b)];return (pa?pa.best:-1)-(pb?pb.best:-1);})[0];
   var kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
   var items=[
-    [next?"📘 Параграф: «"+next.n+"» ("+next.g+"-сынып)":"📘 ББЖМ сынақ",A.par[next&&pkey(next)]&&A.par[pkey(next)].best>=80,function(){next?startPar(next):startMix("bbzhm");}],
-    ["⚡ Лентада 10 тапсырма ("+Math.min(10,d.n||0)+"/10)",(d.n||0)>=10,openLenta],
+    [next?(g<=4?"📗":"📘")+" Тақырып: «"+next.n+"» ("+next.g+"-сынып)":"📘 Аралас сынақ",A.par[next&&pkey(next)]&&A.par[pkey(next)].best>=80,function(){next?startPar(next):startMix("bbzhm");}],
+    g>=5?["⚡ Лентада 10 тапсырма ("+Math.min(10,d.n||0)+"/10)",(d.n||0)>=10,openLenta]:["🎮 Білім Арена ойыны",false,function(){location.href="../oiyndar/";}],
     ["📚 Кітаптан 20 бет оқу ("+kb+" кітап оқылды)",false,function(){go("kitap");}]];
   $("plan").innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+(it[1]?"g":"")+'"></span><span class="tt">'+esc(it[0])+'</span><span class="sc">'+(it[1]?"✓":"→")+'</span>';b.onclick=it[2];$("plan").appendChild(b);});
   var weak=BB.filter(function(t){var p=A.par[pkey(t)];return p&&p.last<80;}).sort(function(a,b){return A.par[pkey(a)].last-A.par[pkey(b)].last;}).slice(0,4);
@@ -353,7 +374,7 @@ function parBox(t,pct){var p=PG.get(t.g,t.b,t.n);if(!p)return "";return '<div cl
 
 /* ---------- ББЖМ ---------- */
 var gSel=0;
-function bbzhm(){var gs=[5,6,7,8,9];if(!gSel)gSel=Math.min(9,Math.max(5,+A.cls||9));
+function bbzhm(){layout();var g=G(),gs=[];for(var i=1;i<=g;i++)gs.push(i);if(!gSel||gSel>g)gSel=g;
   $("gSeg").innerHTML=gs.map(function(g){return '<button class="'+(g===gSel?"on":"")+'" data-g="'+g+'">'+g+'-сынып</button>';}).join("");
   $("gSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){gSel=+b.dataset.g;bbzhm();};});
   var list=BB.filter(function(t){return t.g===gSel;}),done=0,sum=0;
@@ -362,7 +383,7 @@ function bbzhm(){var gs=[5,6,7,8,9];if(!gSel)gSel=Math.min(9,Math.max(5,+A.cls||
     var p=A.par[pkey(t)],pg=PG.get(t.g,t.b,t.n);if(p){done++;sum+=p.best;}
     var b=document.createElement("button");b.className="par";b.innerHTML='<span class="d '+zone(p&&p.last)+'"></span><span class="tt">'+esc(t.n)+'<small>'+(pg?(pg.par?pg.par+" · ":"")+(pg.exact?pg.page+"-бет · ":"")+esc(pg.title):"")+'</small></span><span class="sc">'+(p?p.best+"%":"▶")+'</span>';
     b.onclick=function(){startPar(t);};$("parList").appendChild(b);});
-  $("gTitle").textContent=gSel+"-сынып · "+list.length+" параграф";$("gStat").textContent=done?done+" тапсырылды · орташа "+Math.round(sum/done)+"%":"";}
+  $("gTitle").textContent=gSel+"-сынып · "+list.length+" тақырып";$("gStat").textContent=done?done+" тапсырылды · орташа "+Math.round(sum/done)+"%":"";}
 $("bbMix").onclick=function(){startMix("bbzhm");};
 
 /* ---------- ҰБТ ---------- */
@@ -378,9 +399,9 @@ function fromSG(n){var gens=SG.G[n];if(!gens)return null;for(var i=0;i<6;i++){tr
 function uniq(gen,n){var out=[],seen={},k=0;while(out.length<n&&k<n*25){k++;var q=gen(out.length);if(q&&!seen[q.q]){seen[q.q]=1;out.push(q);}}return out;}
 function startPar(t){run({title:t.g+"-сынып · "+t.n,kind:"bbzhm",key:pkey(t),topic:t,qs:uniq(function(){return fromMT(t);},10),min:15});}
 function startUbt(n){run({title:"ҰБТ · "+n,kind:"ubt",key:n,qs:uniq(function(){return fromSG(n);},10),min:15});}
-function startMix(kind){var qs;if(kind==="bbzhm"){var g=Math.max(5,Math.min(9,+A.cls||9));var pool=shuffle(BB.filter(function(t){return t.g<=g;}));qs=uniq(function(i){return fromMT(pool[i%pool.length]);},20);}
+function startMix(kind){var qs;if(kind==="bbzhm"){var g=G();var pool=shuffle(BB.filter(function(t){return g===9?t.g>=5:t.g>=Math.max(1,g-3);}));qs=uniq(function(i){return fromMT(pool[i%pool.length]);},20);}
   else{var p2=shuffle(UBT);qs=uniq(function(i){return fromSG(p2[i%p2.length]);},20);}
-  run({title:kind==="bbzhm"?"ББЖМ сынақ · 5–"+Math.max(5,Math.min(9,+A.cls||9))+"-сынып":"ҰБТ математика сынақ",kind:kind+"-mix",qs:qs,min:40});}
+  run({title:kind==="bbzhm"?(G()===9?"ББЖМ сынақ · 5–9-сынып":"Аралас сынақ · "+G()+"-сынып"):"ҰБТ математика сынақ",kind:kind+"-mix",qs:qs,min:40});}
 
 /* ---------- тест өткізу ---------- */
 var T=null,timer=null;
@@ -440,10 +461,10 @@ function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(fun
   T={title:T.title,kind:"done"};if(pct===100)confetti();}
 
 /* ---------- нәтижелер ---------- */
-function results(){var l=L();$("rName").textContent=(A.name||"Оқушы")+(A.cls?" · "+A.cls+"-сынып":"");
+function results(){layout();var l=L();$("rName").textContent=(A.name||"Оқушы")+(A.cls?" · "+A.cls+"-сынып":"");
   var tests=A.hist.length,avg=tests?Math.round(A.hist.reduce(function(s,h){return s+h.pct;},0)/tests):0,kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
   var parDone=Object.keys(A.par).length,parG=Object.keys(A.par).filter(function(k){return A.par[k].last>=80;}).length;
-  $("rSum").innerHTML='<div><b>'+tests+'</b><span>тест</span></div><div><b>'+avg+'%</b><span>орташа</span></div><div><b>'+(l.xp||0)+'</b><span>⚡ ұпай</span></div><div><b>🔥 '+(l.streak||0)+'</b><span>күн</span></div><div><b>'+parG+'/'+BB.length+'</b><span>параграф 🟩</span></div><div><b>'+kb+'</b><span>кітап</span></div>';
+  $("rSum").innerHTML='<div><b>'+tests+'</b><span>тест</span></div><div><b>'+avg+'%</b><span>орташа</span></div><div><b>'+(l.xp||0)+'</b><span>⚡ ұпай</span></div><div><b>🔥 '+(l.streak||0)+'</b><span>күн</span></div><div><b>'+parG+'/'+BB.length+'</b><span>тақырып 🟩</span></div><div><b>'+kb+'</b><span>кітап</span></div>';
   var bars="",mx=1,ds=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var v=((l.days||{})[k]||{}).xp||0;mx=Math.max(mx,v);ds.push([["Жс","Дс","Сс","Ср","Бс","Жм","Сн"][d.getDay()],v]);}
   $("rBars").innerHTML=ds.map(function(x){return '<div><i style="height:'+Math.round(x[1]/mx*90)+'px"></i>'+x[0]+'</div>';}).join("");
   $("rMap").innerHTML=BB.map(function(t){var p=A.par[pkey(t)];return '<span class="'+zone(p&&p.last)+'" title="'+esc(t.g+"-сынып · "+t.n+(p?" · "+p.last+"%":""))+'"></span>';}).join("");
@@ -454,8 +475,8 @@ $("editMe").onclick=function(){onboard(true);};
 
 /* ---------- кіру ---------- */
 function onboard(edit){var o=document.createElement("div");o.className="onb";o.innerHTML='<div class="box"><div style="font-size:56px">⛰️</div><h1>Шың 140</h1><p style="opacity:.9;margin:0">ББЖМ мен ҰБТ-ға дайындық, Кітап оқитын ұлт — бір бағдарламада.</p>'+
-  (edit?'':'<div class="feat"><div>📘 5–9-сынып параграфтары</div><div>📖 Қате кетсе — оқулық беті</div><div>⚡ Лента, ұпай, серия</div><div>☁️ Нәтиже мұғалімге</div></div>')+
-  '<input id="oN" placeholder="Аты-жөнің (мысалы: Айбек Сейітов)" value="'+esc(A.name)+'" autocomplete="name"><select id="oC"><option value="">Сыныбың</option>'+[5,6,7,8,9,10,11].map(function(g){return '<option'+(String(g)===String(A.cls)?' selected':'')+'>'+g+'</option>';}).join("")+'</select><input id="oL" placeholder="Сынып литері (А, Ә, Б…)" value="'+esc(A.lit||"")+'">'+
+  (edit?'':'<div class="feat"><div>🔓 Сыныбыңа сай бөлімдер</div><div>📖 Қате кетсе — оқулық беті</div><div>⚡ Лента, ұпай, серия</div><div>☁️ Нәтиже мұғалімге</div></div>')+
+  '<input id="oN" placeholder="Аты-жөнің (мысалы: Айбек Сейітов)" value="'+esc(A.name)+'" autocomplete="name"><select id="oC"><option value="">Сыныбың</option>'+[1,2,3,4,5,6,7,8,9,10,11].map(function(g){return '<option'+(String(g)===String(A.cls)?' selected':'')+'>'+g+'</option>';}).join("")+'</select><input id="oL" placeholder="Сынып литері (А, Ә, Б…)" value="'+esc(A.lit||"")+'">'+
   '<button class="btn gold" id="oGo" style="width:100%;margin-top:14px;padding:15px;font-size:17px">'+(edit?'Сақтау':'Бастау 🚀')+'</button><p style="font-size:12px;opacity:.7;margin-top:10px">Аты-жөнің тек мұғалімге нәтиже жіберу үшін қажет.</p><p style="font-size:12.5px;opacity:.85;margin-top:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px">Платформа авторы: <b>Юлдашев Кадыржан Фазылович</b><br>математика пәнінің мұғалімі · Ө.Жәнібеков атындағы ЖББМ, Сауран ауданы</p></div>';
   document.body.appendChild(o);
   $("oGo").onclick=function(){var n=$("oN").value.trim(),c=$("oC").value;if(!n||!c){toast("Аты-жөнің мен сыныбыңды жаз");return;}A.name=n;A.cls=c;A.lit=$("oL").value.trim().toUpperCase().slice(0,2);save();var l=L();l.name=n;l.mode=(+c>=10?"ubt":"bbzhm");l.onb=true;try{localStorage.setItem(LK,JSON.stringify(l));}catch(e){}o.remove();gSel=0;go(cur);};}

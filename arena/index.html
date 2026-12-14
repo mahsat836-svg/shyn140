@@ -39,6 +39,11 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 .author b{display:block;font-size:16px}.author small{display:block;color:var(--mut);font-size:13px}
 .author img{width:92px;height:92px;margin-left:auto;flex:none}
 @media (max-width:560px){.author img{display:none}}
+.gpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-weight:800;font-size:14px}
+.gpick button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:900;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.gpick button.on{background:var(--gold);color:#14213d}
+.c.off{display:none}
+.gmsg{background:#eef4ff;border:1px solid #cfe0ff;border-radius:14px;padding:10px 14px;margin-top:16px;font-weight:600;font-size:14px}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 </style>
 </head>
@@ -48,6 +53,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
     <span class="k">⛰️ ШЫҢ 140 · АУЫЛ МЕКТЕБІ + ЖИ</span>
     <h1>БІЛІМ АРЕНА</h1>
     <p>ББЖМ · ҰБТ · ойындар · тесттер · кітап · денсаулық — <b>бәрі бір сілтемеде</b>. 1–11-сынып.</p>
+    <div class="gpick" id="gpick"><span>Сыныбың:</span></div>
     <div class="main">
       <a href="../app/">⛰️ Оқуды бастау</a>
       <a class="alt" href="../oiyndar/">🎮 Ойындар</a>
@@ -57,43 +63,44 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 </header>
 
 <main class="wrap">
+  <div class="gmsg" id="gmsg">🔓 Сыныбыңды таңда — саған керек бөлімдер ғана ашылады. Мұғалімге — «Бәрі».</div>
   <h2>🎓 Оқушыға <small>телефоннан да, компьютерден де</small></h2>
   <div class="grid">
-    <a class="c" href="../app/"><span class="i">⛰️</span><span><b>Бір бағдарлама</b><small>ББЖМ 5–9-сынып, ҰБТ, лента, кітап, нәтижелерім</small></span></a>
-    <a class="c" href="../app/#bbzhm"><span class="i">📘</span><span><b>ББЖМ-ға дайындық</b><small>61 параграф · қате кетсе — оқулықтың сол беті</small></span></a>
-    <a class="c" href="../app/#ubt"><span class="i">🎓</span><span><b>ҰБТ математика</b><small>16 тақырып + аралас сынақ</small></span></a>
-    <a class="c" href="../"><span class="i">🏔</span><span><b>Толық ҰБТ сынағы</b><small>5 пән, 120 сұрақ, 140 балл</small></span></a>
-    <a class="c" href="../tarau/"><span class="i">📝</span><span><b>Тарау тесттері</b><small>20 сұрақ, 45 минут · 5, 10, 11-сынып</small></span></a>
-    <a class="c" href="../testter/"><span class="i">🧪</span><span><b>Тақырыптық тесттер</b><small>31 тақырып · «Жартысы — шекара»</small></span></a>
-    <a class="c" href="../lenta/"><span class="i">⚡</span><span><b>Білім лентасы</b><small>сырғыт — шеш — өс · ұпай мен серия</small></span></a>
-    <a class="c" href="../kitap/"><span class="i">📚</span><span><b>Кітап оқитын ұлт</b><small>оқы — тест тапсыр — «Оқырман» белгісі</small></span></a>
-    <a class="c" href="../menin-zholym/"><span class="i">🚦</span><span><b>Менің жолым</b><small>«бағдаршам», өсімім, 4 апталық жоспар</small></span></a>
-    <a class="c" href="../sabaqtar/"><span class="i">▶️</span><span><b>Бейнесабақтар</b><small>ҰБТ мен ББЖМ · SAURAN BOOK LIFE</small></span></a>
-    <a class="c" href="../mumkindikter/"><span class="i">🌟</span><span><b>Ауыл баласына мүмкіндіктер</b><small>олимпиада, НЗМ, грант, квота</small></span></a>
+    <a data-g="1-11" class="c" href="../app/"><span class="i">⛰️</span><span><b>Бір бағдарлама</b><small>ББЖМ 5–9-сынып, ҰБТ, лента, кітап, нәтижелерім</small></span></a>
+    <a data-g="5-9" class="c" href="../app/#bbzhm"><span class="i">📘</span><span><b>ББЖМ-ға дайындық</b><small>61 параграф · қате кетсе — оқулықтың сол беті</small></span></a>
+    <a data-g="10-11" class="c" href="../app/#ubt"><span class="i">🎓</span><span><b>ҰБТ математика</b><small>16 тақырып + аралас сынақ</small></span></a>
+    <a data-g="10-11" class="c" href="../"><span class="i">🏔</span><span><b>Толық ҰБТ сынағы</b><small>5 пән, 120 сұрақ, 140 балл</small></span></a>
+    <a data-g="5,10,11" class="c" href="../tarau/"><span class="i">📝</span><span><b>Тарау тесттері</b><small>20 сұрақ, 45 минут · 5, 10, 11-сынып</small></span></a>
+    <a data-g="9-11" class="c" href="../testter/"><span class="i">🧪</span><span><b>Тақырыптық тесттер</b><small>31 тақырып · «Жартысы — шекара»</small></span></a>
+    <a data-g="5-11" class="c" href="../lenta/"><span class="i">⚡</span><span><b>Білім лентасы</b><small>сырғыт — шеш — өс · ұпай мен серия</small></span></a>
+    <a data-g="1-11" class="c" href="../kitap/"><span class="i">📚</span><span><b>Кітап оқитын ұлт</b><small>оқы — тест тапсыр — «Оқырман» белгісі</small></span></a>
+    <a data-g="5-11" class="c" href="../menin-zholym/"><span class="i">🚦</span><span><b>Менің жолым</b><small>«бағдаршам», өсімім, 4 апталық жоспар</small></span></a>
+    <a data-g="7-11" class="c" href="../sabaqtar/"><span class="i">▶️</span><span><b>Бейнесабақтар</b><small>ҰБТ мен ББЖМ · SAURAN BOOK LIFE</small></span></a>
+    <a data-g="1-11" class="c" href="../baqylau/"><span class="i">📋</span><span><b>Бақылау тесті</b><small>мұғалім берген тест · аты-жөнімен кір</small></span></a>
+    <a data-g="5-11" class="c" href="../mumkindikter/"><span class="i">🌟</span><span><b>Ауыл баласына мүмкіндіктер</b><small>олимпиада, НЗМ, грант, квота</small></span></a>
   </div>
 
   <h2>🎮 Ойындар <small>сыныпта, интерактивті тақтада</small></h2>
   <div class="grid">
-    <a class="c" href="../oiyndar/"><span class="i">🏆</span><span><b>Білім Арена ойындары</b><small>Жылдам жарыс, Жануарлар бәйгесі, Арқан тартыс, Жұбын тап</small></span></a>
-    <a class="c" href="../telefon/"><span class="i">📱</span><span><b>Телефон жарысы</b><small>QR арқылы кір · тірі бәйге · жеңімпаздар</small></span></a>
-    <a class="c" href="../offline/"><span class="i">📴</span><span><b>Интернетсіз ойындар</b><small>жүктеп алып, кез келген компьютерде</small></span></a>
-    <a class="c" href="../songy-cifr/"><span class="i">🔢</span><span><b>Санның соңғы цифры</b><small>11-сынып · дәреже</small></span></a>
+    <a data-g="1-11" class="c" href="../oiyndar/"><span class="i">🏆</span><span><b>Білім Арена ойындары</b><small>Жылдам жарыс, Жануарлар бәйгесі, Арқан тартыс, Жұбын тап</small></span></a>
+    <a data-g="4-11" class="c" href="../telefon/"><span class="i">📱</span><span><b>Телефон жарысы</b><small>QR арқылы кір · тірі бәйге · жеңімпаздар</small></span></a>
+    <a data-g="1-11" class="c" href="../offline/"><span class="i">📴</span><span><b>Интернетсіз ойындар</b><small>жүктеп алып, кез келген компьютерде</small></span></a>
+    <a data-g="11" class="c" href="../songy-cifr/"><span class="i">🔢</span><span><b>Санның соңғы цифры</b><small>11-сынып · дәреже</small></span></a>
   </div>
 
   <h2>💚 Жаңалықтар <small>республикалық кезеңге</small></h2>
   <div class="grid">
-    <a class="c new" href="../app/"><span class="i">💚</span><span><b>Денсаулық сақшысы</b><small>20 мин — көзге демалыс · 40 мин — сергіту жаттығуы · 90 мин — «далаға шық»</small></span></a>
-    <a class="c new" href="../app/#res"><span class="i">🖨</span><span><b>Қатемен жұмыс дәптері (PDF)</b><small>қате есептер + ұқсас есептер + жауаптар · басып шығаруға дайын</small></span></a>
+    <a data-g="1-11" class="c new" href="../app/"><span class="i">💚</span><span><b>Денсаулық сақшысы</b><small>20 мин — көзге демалыс · 40 мин — сергіту жаттығуы · 90 мин — «далаға шық»</small></span></a>
+    <a data-g="1-11" class="c new" href="../app/#res"><span class="i">🖨</span><span><b>Қатемен жұмыс дәптері (PDF)</b><small>қате есептер + ұқсас есептер + жауаптар · басып шығаруға дайын</small></span></a>
   </div>
 
   <h2>👩‍🏫 Мұғалімге</h2>
   <div class="grid">
-    <a class="c" href="../baqylau/"><span class="i">📋</span><span><b>Бақылау тесті</b><small>аты-жөнімен кіреді · сайттан шықса — өшеді</small></span></a>
-    <a class="c" href="../baqylau/mugalim.html"><span class="i">📊</span><span><b>Мұғалім панелі</b><small>тірі нәтиже, Excel, апта үздіктері</small></span></a>
-    <a class="c" href="../traektoriya/"><span class="i">🧭</span><span><b>Траектория құрастырушы</b><small>«бағдаршам» картасы, 4 апталық жоспар</small></span></a>
-    <a class="c" href="../osim/"><span class="i">📈</span><span><b>Өсім өлшеуіші</b><small>бастапқы → қайта тексеру, ⟨g⟩</small></span></a>
-    <a class="c" href="../kelisim/"><span class="i">✍️</span><span><b>Ата-ана келісімі</b><small>онлайн, қазақша / ўзбекча</small></span></a>
-    <a class="c" href="../mugalim/"><span class="i">📖</span><span><b>Мұғалімге нұсқаулық</b><small>3 қадаммен бастау, 45 мин сабақ үлгісі</small></span></a>
+    <a data-g="t" class="c" href="../baqylau/mugalim.html"><span class="i">📊</span><span><b>Мұғалім панелі</b><small>тірі нәтиже, Excel, апта үздіктері</small></span></a>
+    <a data-g="t" class="c" href="../traektoriya/"><span class="i">🧭</span><span><b>Траектория құрастырушы</b><small>«бағдаршам» картасы, 4 апталық жоспар</small></span></a>
+    <a data-g="t" class="c" href="../osim/"><span class="i">📈</span><span><b>Өсім өлшеуіші</b><small>бастапқы → қайта тексеру, ⟨g⟩</small></span></a>
+    <a data-g="t" class="c" href="../kelisim/"><span class="i">✍️</span><span><b>Ата-ана келісімі</b><small>онлайн, қазақша / ўзбекча</small></span></a>
+    <a data-g="t" class="c" href="../mugalim/"><span class="i">📖</span><span><b>Мұғалімге нұсқаулық</b><small>3 қадаммен бастау, 45 мин сабақ үлгісі</small></span></a>
   </div>
 
   <div class="author">
@@ -103,6 +110,24 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
   </div>
   <div class="foot">Бір сілтеме: mahsat836-svg.github.io/shyn140/arena · © Шың 140 · Білім Арена</div>
 </main>
+<script>
+(function(){
+  var K="shyn140_app",A={};try{A=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
+  var pick=document.getElementById("gpick"),msg=document.getElementById("gmsg");
+  function ok(spec,g){return spec.split(",").some(function(p){var r=p.split("-");return g>=+r[0]&&g<=+(r[1]||r[0]);});}
+  function apply(g){
+    pick.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",String(b.dataset.v)===String(g));});
+    document.querySelectorAll("[data-g]").forEach(function(c){c.classList.toggle("off",g!=="all"&&!ok(c.dataset.g,+g));});
+    document.querySelectorAll("main h2").forEach(function(h){var gr=h.nextElementSibling;if(!gr||!gr.classList.contains("grid"))return;var any=[].some.call(gr.children,function(c){return !c.classList.contains("off");});h.style.display=gr.style.display=any?"":"none";});
+    var t=document.getElementById("teacherH");
+    msg.innerHTML=g==="all"?"👩‍🏫 Барлық бөлім көрсетілген.":"🔓 <b>"+g+"-сынып</b>: саған "+(+g===1?"1-сынып":"1–"+g+"-сынып")+" тапсырмалары мен өз сыныбыңа керек бөлімдер ашық"+(+g>=10?", ҰБТ бөлімі де":+g===9?", ББЖМ бөлімі де":"")+".";
+  }
+  for(var g=1;g<=11;g++){var b=document.createElement("button");b.textContent=g;b.dataset.v=g;pick.appendChild(b);}
+  var all=document.createElement("button");all.textContent="Бәрі";all.dataset.v="all";pick.appendChild(all);
+  pick.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=b.dataset.v;if(v!=="all"){A.cls=v;try{localStorage.setItem(K,JSON.stringify(A));}catch(_){}}apply(v);});
+  apply(A.cls?String(A.cls):"all");
+})();
+</script>
 <script src="../assets/densaulyq.js"></script>
 </body>
 </html>
