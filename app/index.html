@@ -197,7 +197,7 @@ nav.tabs .on{color:var(--blue)}
     <div class="card hcard" id="hCard">
       <div class="row" style="justify-content:space-between"><b>💚 Денсаулық сақшысы</b><small style="color:#065f46;font-weight:800">бүгін</small></div>
       <div class="hrow"><div><b id="hzA">0 мин</b><span>экран уақыты</span></div><div><b id="hzE">0</b><span>👀 көз демалысы</span></div><div><b id="hzM">0</b><span>🤸 сергіту</span></div></div>
-      <div style="font-size:13px;color:var(--mut)" id="hzNext">Әр 20 минутта — көзге демалыс, әр 40 минутта — 2 минуттық сергіту жаттығуы өзі шығады.</div>
+      <div style="font-size:13px;color:var(--mut)" id="hzInfo">Әр 20 минутта — көзге демалыс, әр 40 минутта — 2 минуттық сергіту жаттығуы өзі шығады.</div>
       <div class="row" style="margin-top:10px"><button class="btn sm gr" id="hzGo">🤸 Қазір сергіту</button><button class="btn sm" id="hzEye">👀 Көзді демалдыру</button></div>
       <div class="tip" id="hzTip"></div>
     </div>
@@ -327,7 +327,7 @@ HZ.onDone=function(xp){addXP(xp);};
 HZ.onTick=healthCard;
 var tipI=Math.floor(Math.random()*6);
 function healthCard(st){st=st||HZ.stats();if(!st||!$("hzA"))return;$("hzA").textContent=st.fmt(st.active);$("hzE").textContent=st.eye;$("hzM").textContent=st.move;
-  $("hzNext").textContent="Келесі көз демалысы ~"+Math.ceil(st.nextEye/60)+" мин, сергіту ~"+Math.ceil(st.nextMove/60)+" минуттан соң."+(st.active>=5400?" Бүгін көп отырдың — далаға шығып демал!":"");
+  $("hzInfo").textContent="Келесі көз демалысы ~"+Math.ceil(st.nextEye/60)+" мин, сергіту ~"+Math.ceil(st.nextMove/60)+" минуттан соң."+(st.active>=5400?" Бүгін көп отырдың — далаға шығып демал!":"");
   $("hzTip").textContent=st.tips[tipI%st.tips.length];}
 $("hzGo").onclick=function(){HZ.show("move");};
 $("hzEye").onclick=function(){HZ.show("eye");};
