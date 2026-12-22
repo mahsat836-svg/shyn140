@@ -47,7 +47,7 @@ input.t:focus,select.t:focus{outline:none;border-color:var(--acc)}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
 .opt{background:#0f1730;border:2px solid var(--line);border-radius:14px;padding:16px;font-size:20px;text-align:left;display:flex;gap:12px;align-items:center}
 .opt:hover{border-color:var(--acc)}
-.opt span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--panel);font-weight:800;flex:none}
+.opt>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--panel);font-weight:800;flex:none}
 .center{text-align:center}
 .grade{font-size:120px;font-weight:900;line-height:1;margin:10px 0}
 .g5{color:var(--ok)}.g4{color:#8fd3ff}.g3{color:var(--gold)}.g2{color:var(--bad)}
@@ -141,7 +141,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=5"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=4"></script>
+<script src="fixed.js?v=5"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
