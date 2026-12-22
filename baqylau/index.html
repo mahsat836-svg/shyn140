@@ -59,6 +59,12 @@ input.t:focus,select.t:focus{outline:none;border-color:var(--acc)}
 sup{font-size:.62em}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.85em;line-height:1.15}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.q .fig{display:block;width:min(300px,76vw);margin:14px auto 0}
+.rev{text-align:left;margin-top:20px}
+.rev h3{margin:0 0 10px}
+.rev .it{background:#0f1730;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rev .fig{display:block;width:min(220px,70vw);margin:10px auto}
+.rev .no{color:#ffb3bd}.rev .yes{color:var(--ok);font-weight:700}
 .sub.fx{grid-column:1/-1;border-color:#c9a23a;background:#2a2410}
 .sub.fx small{display:block;color:var(--mute);font-size:13px}
 body.fxm .wrap{max-width:820px}
@@ -123,6 +129,7 @@ footer a{color:var(--mute)}
   <div class="grade" id="dGrade"></div>
   <div class="score" id="dScore"></div>
   <div class="sent" id="dSent"></div>
+  <div class="rev" id="dRev" hidden></div>
   <p style="color:var(--mute)">Компьютерді келесі оқушыға дайындау үшін мұғалімді шақыр.</p>
   <div class="pin"><input id="pin2" class="t" type="password" inputmode="numeric" placeholder="Мұғалім коды"><button data-pin="pin2">Ашу</button></div>
 </section>
@@ -141,7 +148,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=5"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=5"></script>
+<script src="fixed.js?v=6"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -224,7 +231,7 @@ check();
 /* ---- тест ---- */
 let T = null;
 function makeQs(s, lv) {
-  if (isFx(s)) { const all = fxOf(s).qs; return [...shuffle(all.filter(q => !q.h)), ...shuffle(all.filter(q => q.h))].map(q => ({ q: q.q, a: q.a, opts: shuffle([q.a, ...q.o]), t: (q.h ? '⭐ ' : '') + q.t })); }
+  if (isFx(s)) { const all = fxOf(s).qs; return [...shuffle(all.filter(q => !q.h)), ...shuffle(all.filter(q => q.h))].map(q => ({ q: q.q, a: q.a, opts: shuffle([q.a, ...q.o]), t: (q.h ? '⭐ ' : '') + q.t, e: q.e })); }
   const gens = GEN[s].filter(g => g[0] === lv), out = [], seen = new Set();
   for (let tries = 0; out.length < N && tries < 400; tries++) {
     const q = pick(gens)[1]();
@@ -271,6 +278,7 @@ function answer(o) {
   if (!T || T.over) return;
   const ok = o === T.qs[T.i].a; if (ok) T.score++;
   T.marks.push((T.i + 1) + (ok ? '+' : '−') + (T.fx && !ok ? '(' + T.qs[T.i].t + ')' : ''));
+  if (!ok) (T.wrong = T.wrong || []).push({ ...T.qs[T.i], my: o });
   T.i++;
   if (T.i >= T.qs.length) finish(); else render();
 }
@@ -280,10 +288,19 @@ function finish() {
   const total = T.qs.length, g = grade(T.score, total, T.fx ? 'p56' : T.lv), sec = Math.round((Date.now() - T.t0) / 1000);
   const d = { ...base(), status: 'Аяқталды', score: T.score, total, grade: g, sec, detail: T.marks.join(' ') };
   setLock({ kind: 'done', name: T.name, score: T.score, total, g });
-  show('done'); showDone(T.name, T.score, total, g);
+  show('done'); showDone(T.name, T.score, total, g); review();
   $('#dSent').textContent = URLX ? 'Нәтиже жіберілуде…' : 'Нәтиже мұғалімге жіберілмеді (байланыс бапталмаған).';
   send(d).then(ok => { if (URLX) $('#dSent').textContent = ok ? '✓ Нәтиже мұғалімге жіберілді' : 'Интернет жоқ — нәтиже сақталды, байланыс болғанда жіберіледі.'; });
   T = null;
+}
+// Қатемен жұмыс: тек шешуі (e) бар тесттерде. Жартысынан азы дұрыс болса, жауап көрсетілмейді — қайта тапсырады.
+function review() {
+  const box = $('#dRev'); box.hidden = true;
+  if (!T.qs.some(q => q.e)) return;
+  const w = T.wrong || []; box.hidden = false;
+  if (T.score * 2 < T.qs.length) box.innerHTML = '<div class="it">Дұрыс жауап жартысынан аз. Тақырыпты қайталап, тестті қайта тапсыр.</div>';
+  else if (!w.length) box.innerHTML = T.i >= T.qs.length ? '<div class="it yes">Барлық жауабың дұрыс!</div>' : '';
+  else box.innerHTML = '<h3>Қатемен жұмыс</h3>' + w.map(q => `<div class="it"><b>${q.q}</b><div class="no">Сенің жауабың: ${q.my}</div><div class="yes">Дұрыс жауабы: ${q.a}</div><div>${q.e || ''}</div></div>`).join('');
 }
 function annul(reason, viaBeacon) {
   if (!T || T.over || !T.armed) return; stop();
