@@ -44,18 +44,21 @@ let calDone=()=>{};
 async function calibrate(then){try{if(!mic){await openMic(det);mic=true}}catch(e){msg('Микрофонға рұқсат керек. Браузер баптауынан рұқсат беріп, бетті жаңарт.');return false}
  cal=[];det.startCal();$('cal').textContent='0 / 3';show(2);mode='cal';calDone=then;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}return true}
 const lobby=(h,p)=>{show(3);$('lh').textContent=h||'Дайынсың!';$('lp').textContent=p||'Мұғалім жарысты бастағанша күт. Бетті жаппа.'};
-let loop=false,done=0;
+let loop=false,done=0,watch=0,crowd=1;
 async function join(){const name=$('nm').value.trim();if(!name){msg('Алдымен атыңды жаз.');$('nm').focus();return}try{localStorage.shyrsha_nm=name}catch(e){}
- $('join').disabled=true;await calibrate(async()=>{lobby('Кіріп жатырсың…','');let r;for(let i=0;i<5;i++){try{r=await call({a:'jjoin',name});if(r.ok||!r.retry)break}catch(e){r=null}await zz(700+Math.random()*1500)}
+ $('join').disabled=true;await calibrate(async()=>{lobby('Кіріп жатырсың…','');let r;for(let i=0;i<12;i++){try{r=await call({a:'jjoin',name});if(r.ok||!r.retry)break}catch(e){r=null}await zz(700+Math.random()*2500)}
  if(!r||!r.ok){show(1);msg(r?r.error:'Интернетті тексеріп, қайта бас.');return}done=r.st.g;lobby();if(!loop){loop=true;poll()}});$('join').disabled=false}
 $('join').onclick=join;$('re').onclick=()=>calibrate(()=>lobby());
 async function poll(){while(loop){if(race){await zz(300);continue}try{const r=await call({a:'jst'});
  if(!r.in){loop=false;show(1);msg('Жаңа топ жиналып жатыр. Қайта кіре аласың.');return}
- if(r.st.ph==='run'&&r.st.g!==done&&now()<r.st.at+4000)run(r.st);}catch(e){}await zz(2300+Math.random()*700)}}
+ crowd=r.k||1;
+ if(r.st.ph==='run'&&r.st.g!==done&&r.st.ids&&r.st.ids.length&&!r.st.ids.includes(id)){done=r.st.g;watch=done;lobby('Қазір басқа топ жарысады','Сен көрерменсің. Шапалақ ұрма, дауыстап қолда! Кезегің келгенде өзі басталады.')}
+ else if(watch&&(r.st.g!==watch||r.st.ph!=='run')){watch=0;lobby()}
+ if(r.st.ph==='run'&&r.st.g!==done&&now()<r.st.at+4000)run(r.st);}catch(e){}await zz(2000+crowd*30+Math.random()*700)}}
 async function run(st){race=st;done=st.g;n=fin=0;mode='';show(4);$('num').textContent='';$('pb').style.width=0;$('rp').textContent='Мәреге дейін '+st.goal+' шапалақ';
  while(now()<st.at){const s=Math.ceil((st.at-now())/1000);$('rh').textContent='Дайындал!';$('num').textContent=s;await zz(60)}
  mode='race';$('num').textContent=0;$('rh').textContent='Шапалақ ұр!';let end=null;
- while(!end){await push(r=>{if(r.st.g!==st.g||r.st.ph!=='run')end=r.st});if(now()>st.at+110000)break;if(!end)await zz(1100+Math.random()*400)}
+ while(!end){await push(r=>{if(r.st.g!==st.g||r.st.ph!=='run')end=r.st});if(now()>st.at+110000)break;if(!end)await zz(1000+((st.ids&&st.ids.length)||crowd)*32+Math.random()*400)}
  mode='';race=null;const k=end&&end.g===st.g&&end.res?end.res.indexOf(id):-1;lobby(k<0?'Жарыс аяқталды':k===0?'🏆 Сен жеңдің!':'Сен '+(k+1)+'-орын алдың','Келесі жарысты күт. Бетті жаппа.')}
 async function push(cb){if(!race)return;const o={a:'jp',g:race.g,n,f:fin};for(let i=0;i<(o.f?4:1);i++){try{const r=await call(o);if(r.ok){cb&&cb(r);return}}catch(e){}await zz(500)}}
 /* бір телефонда */

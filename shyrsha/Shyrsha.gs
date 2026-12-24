@@ -56,16 +56,16 @@ function add_(d) {
   const name = clean_(d.name, 24), cls = clean_(d.cls, 12), ph = String(d.photo || ''), cid = clean_(d.cid, 40);
   if (!name) return { ok: false, error: 'Атыңды жаз' };
   if (!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(ph) || ph.length > 49000) return { ok: false, error: 'Сурет жарамсыз' };
-  return locked_(() => {
-    const c = CacheService.getScriptCache();
-    if (cid && c.get('c' + cid)) return { ok: true, dup: true };   // қайта жіберілген сұрау
-    const sh = sheet_();
-    if (sh.getLastRow() > SH_MAX) return { ok: false, error: 'Шыршада орын қалмады' };
-    sh.appendRow([new Date(), name, cls, 'ілулі', ph, cid]);
-    if (cid) c.put('c' + cid, '1', 21600);
-    c.put('n', String(sh.getLastRow() - 1), 21600);
-    return { ok: true };
-  });
+  // Құлыпсыз: appendRow өзі қатар жазуға төзімді, сондықтан 50 селфи кезек күтпейді
+  const c = CacheService.getScriptCache();
+  if (cid && c.get('c' + cid)) return { ok: true, dup: true };   // қайта жіберілген сұрау
+  const sh = sheet_();
+  if (sh.getLastRow() > SH_MAX) return { ok: false, error: 'Шыршада орын қалмады' };
+  if (cid) c.put('c' + cid, '1', 21600);
+  try { sh.appendRow([new Date(), name, cls, 'ілулі', ph, cid]); SpreadsheetApp.flush(); }
+  catch (e) { if (cid) c.remove('c' + cid); throw e; }
+  c.remove('n');
+  return { ok: true };
 }
 function list_(since) {
   const c = CacheService.getScriptCache(), dels = JSON.parse(props_().getProperty('DEL') || '[]');
@@ -73,7 +73,7 @@ function list_(since) {
   const open = props_().getProperty('CLOSED') !== '1', n0 = c.get('n');
   if (n0 !== null && Number(n0) <= since) return { ok: true, rows: [], last: Number(n0), dels: dels, open: open, ep: ep };
   const sh = sheet_(), last = Math.max(0, sh.getLastRow() - 1);
-  c.put('n', String(last), 21600);
+  c.put('n', String(last), 3);
   if (last <= since) return { ok: true, rows: [], last: last, dels: dels, open: open, ep: ep };
   const k = Math.min(10, last - since);
   const rows = sh.getRange(since + 2, 1, k, 5).getValues().map((r, i) => ({ id: since + 1 + i, name: String(r[1]), cls: String(r[2]), photo: r[3] === 'ілулі' ? String(r[4]) : '' }));
@@ -92,13 +92,13 @@ function clear_() {
   if (n > 1) sh.getRange(2, 1, n - 1, SH_HEAD.length).clearContent();
   props_().setProperty('DEL', '[]');
   props_().setProperty('EPOCH', String(Date.now()));
-  CacheService.getScriptCache().put('n', '0', 21600);
+  CacheService.getScriptCache().put('n', '0', 3);
   return { ok: true };
 }
 
 /* ================= ШАПАЛАҚ БӘЙГЕСІ =================
  * Барлығы уақытша жадта (CacheService, 6 сағат), кестеге ештеңе жазылмайды. */
-const J_MAX = 20, J_TTL = 21600;
+const J_MAX = 60, J_TTL = 21600;
 function jc_() { return CacheService.getScriptCache(); }
 function jState_() { return JSON.parse(jc_().get('js') || '{"g":0,"ph":"lobby"}'); }
 function jRoster_() { return JSON.parse(jc_().get('jr') || '[]'); }
@@ -115,7 +115,7 @@ function jPlay_(d) {
       if (me) me.n = name;
       else {
         if (jState_().ph === 'run') return { ok: false, error: 'Жарыс жүріп жатыр. Аяқталған соң қайта бас.' };
-        if (r.length >= J_MAX) return { ok: false, error: 'Бұл жарыста орын толды. Келесі топты күт.' };
+        if (r.length >= J_MAX) return { ok: false, error: 'Орын толды. Мұғалімге айт.' };
         r.push({ id: id, n: name });
       }
       jc_().put('jr', JSON.stringify(r), J_TTL);
@@ -124,13 +124,13 @@ function jPlay_(d) {
   }
   if (d.a === 'jp') jc_().put('jp_' + id, JSON.stringify([Number(d.g) || 0, Math.min(999, Number(d.n) || 0), Number(d.f) || 0]), J_TTL);
   const o = { ok: true, now: Date.now(), st: jState_() };
-  if (d.a === 'jst') o.in = jRoster_().some(x => x.id === id);
+  if (d.a === 'jst') { const r = jRoster_(); o.in = r.some(x => x.id === id); o.k = r.length; }
   return o;
 }
 function jHost_(d) {
   if (d.a === 'jgo') {
-    const s = jState_();
-    jSet_({ g: s.g + 1, ph: 'run', at: Date.now() + 10000, goal: Math.max(10, Math.min(200, Number(d.goal) || 50)) });
+    const s = jState_(), ids = (Array.isArray(d.ids) ? d.ids : []).map(String).slice(0, J_MAX);
+    jSet_({ g: s.g + 1, ph: 'run', at: Date.now() + 12000, ids: ids, goal: Math.max(10, Math.min(200, Number(d.goal) || 50)) });
   }
   if (d.a === 'jend') { const s = jState_(); s.ph = 'end'; s.res = (d.res || []).map(String).slice(0, J_MAX); jSet_(s); }
   if (d.a === 'jkick') jLock_(() => jc_().put('jr', JSON.stringify(jRoster_().filter(x => x.id !== d.id)), J_TTL));
