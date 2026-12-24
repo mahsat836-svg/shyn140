@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3b1420"><title>Шапалақ бәйгесі</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap');
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#3b1420;color:#fff6ea;font:500 17px/1.45 Montserrat,system-ui,sans-serif;display:flex;justify-content:center;-webkit-user-select:none;user-select:none}
+main{width:100%;max-width:440px;padding:28px 20px 40px}h1{font-size:31px;line-height:1.1;font-weight:800;margin:0 0 8px}p{margin:0 0 18px;color:#ecd0c4}
+label{display:block;font-weight:700;margin:16px 0 8px}
+input,textarea{width:100%;font:700 19px Montserrat,system-ui,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid #a5626a;background:#260b14;color:#fff;-webkit-user-select:text;user-select:text}
+button{display:block;width:100%;font:800 19px Montserrat,system-ui,sans-serif;padding:17px;border-radius:16px;border:0;background:#ffb52e;color:#35101a;margin-top:14px}
+button.s{background:none;color:#fff6ea;border:2px solid #a5626a;font-size:16px;padding:13px}button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c{text-align:center}#num,#sn{font-size:128px;font-weight:800;line-height:1;color:#ffb52e;font-variant-numeric:tabular-nums}
+#ring{width:210px;height:210px;border-radius:50%;margin:22px auto;background:#5a2230;border:8px solid #a5626a;display:grid;place-items:center;font-size:88px}
+.hit{animation:h .16s}@keyframes h{0%{transform:scale(1.12);filter:brightness(1.6)}}
+.bar{height:20px;border-radius:10px;background:#260b14;overflow:hidden;margin:18px 0}.bar i{display:block;height:100%;width:0;background:#ffb52e}
+#msg{min-height:26px;margin-top:14px;font-weight:700;color:#ffd7a0;text-align:center}ol{font-size:21px;font-weight:700;padding-left:34px}li{margin:8px 0}
+@media (prefers-reduced-motion:reduce){.hit{animation:none}}
+</style></head><body><main>
+<section id="s1"><h1>Шапалақ бәйгесі</h1><p>Телефон микрофонына шапалақ ұр. Әр шапалақ атыңды алға жылжытады.</p>
+<label for="nm">Атың</label><input id="nm" maxlength="18" placeholder="Мысалы: Ерасыл" autocomplete="given-name"><button id="join">Жарысқа кіру</button><button class="s" id="solo">Бір телефонда кезекпен ойнау</button>
+<p style="font-size:14px;margin-top:18px">Телефон микрофонға рұқсат сұрайды. Дыбыс жазылмайды, тек шапалақ саналады.</p></section>
+<section id="s2" class="c" hidden><h1>Микрофонды баптау</h1><p>Телефонды үстелге қой немесе досың ұстап тұрсын. Микрофонға жақын жерден 3 рет шапалақ ұр.</p><div id="ring">👏</div><h1 id="cal">0 / 3</h1></section>
+<section id="s3" class="c" hidden><h1 id="lh">Дайынсың!</h1><p id="lp">Мұғалім жарысты бастағанша күт. Бетті жаппа.</p><div style="font-size:90px">🐎</div><button class="s" id="re">Микрофонды қайта баптау</button></section>
+<section id="s4" class="c" hidden><h1 id="rh"></h1><div id="num">0</div><div class="bar"><i id="pb"></i></div><p id="rp"></p></section>
+<section id="s5" hidden><h1>Бір телефонда</h1><p>Әр ойыншы 10 секунд шапалақ ұрады. Кім көп ұрса, сол жеңеді.</p><label for="ns">Ойыншылар (әр жолға бір ат)</label><textarea id="ns" rows="5" placeholder="Айдана&#10;Нұрлан"></textarea><button id="sgo">Бастау</button><button class="s" id="sbk">Артқа</button></section>
+<section id="s6" class="c" hidden><h1 id="sw"></h1><p id="sp"></p><div id="sn">0</div><button id="snx">Бастау</button></section>
+<section id="s7" hidden><h1>Нәтиже</h1><ol id="sr"></ol><button id="sag">Қайта ойнау</button></section>
+<div id="msg" role="status"></div></main>
+<script src="../shyrsha/config.js?v=2"></script><script src="clap.js"></script><script>
+const $=i=>document.getElementById(i),LOCAL=/^(localhost|127\.)/.test(location.hostname),API=LOCAL?'/api':'https://script.google.com/macros/s/'+window.SHYRSHA_ID+'/exec';
+const show=n=>{for(let i=1;i<8;i++)$('s'+i).hidden=i!==n;msg('')},msg=t=>$('msg').textContent=t,zz=ms=>new Promise(r=>setTimeout(r,ms));
+let id='';try{id=sessionStorage.shap_id||'';$('nm').value=localStorage.shyrsha_nm||''}catch(e){}
+if(!id){id=Math.random().toString(36).slice(2,10).padEnd(8,'0')+Date.now().toString(36).slice(-6);try{sessionStorage.shap_id=id}catch(e){}}
+async function call(o){const ac=new AbortController(),k=setTimeout(()=>ac.abort(),25000),t0=Date.now();try{const r=await(await fetch(API,{method:'POST',credentials:'omit',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,id})})).json();if(r.now){const rt=Date.now()-t0;if(rt<best*1.15){best=Math.min(best,rt);off=r.now-(t0+rt/2)}}return r}finally{clearTimeout(k)}}
+let best=1e9,off=0,mode='',cal=[],n=0,race=null,fin=0,mic=false;const now=()=>Date.now()+off;
+const det=ClapDetector(p=>{
+ if(mode==='cal'){cal.push(p);$('cal').textContent=Math.min(3,cal.length)+' / 3';pulse($('ring'));if(cal.length===3){det.endCal(cal);mode='';setTimeout(calDone,500)}}
+ else if(mode==='race'&&!fin){n++;$('num').textContent=n;$('pb').style.width=Math.min(100,n/race.goal*100)+'%';pulse($('num'));if(n>=race.goal){fin=Math.round(now()-race.at);$('rh').textContent='Мәреге жеттің!';$('rp').textContent=(fin/1000).toFixed(1)+' секунд. Экранға қара.';push()}}
+ else if(mode==='solo'){sn++;$('sn').textContent=sn;pulse($('sn'))}});
+const pulse=e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')};
+let calDone=()=>{};
+async function calibrate(then){try{if(!mic){await openMic(det);mic=true}}catch(e){msg('Микрофонға рұқсат керек. Браузер баптауынан рұқсат беріп, бетті жаңарт.');return false}
+ cal=[];det.startCal();$('cal').textContent='0 / 3';show(2);mode='cal';calDone=then;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}return true}
+const lobby=(h,p)=>{show(3);$('lh').textContent=h||'Дайынсың!';$('lp').textContent=p||'Мұғалім жарысты бастағанша күт. Бетті жаппа.'};
+let loop=false,done=0;
+async function join(){const name=$('nm').value.trim();if(!name){msg('Алдымен атыңды жаз.');$('nm').focus();return}try{localStorage.shyrsha_nm=name}catch(e){}
+ $('join').disabled=true;await calibrate(async()=>{lobby('Кіріп жатырсың…','');let r;for(let i=0;i<5;i++){try{r=await call({a:'jjoin',name});if(r.ok||!r.retry)break}catch(e){r=null}await zz(700+Math.random()*1500)}
+ if(!r||!r.ok){show(1);msg(r?r.error:'Интернетті тексеріп, қайта бас.');return}done=r.st.g;lobby();if(!loop){loop=true;poll()}});$('join').disabled=false}
+$('join').onclick=join;$('re').onclick=()=>calibrate(()=>lobby());
+async function poll(){while(loop){if(race){await zz(300);continue}try{const r=await call({a:'jst'});
+ if(!r.in){loop=false;show(1);msg('Жаңа топ жиналып жатыр. Қайта кіре аласың.');return}
+ if(r.st.ph==='run'&&r.st.g!==done&&now()<r.st.at+4000)run(r.st);}catch(e){}await zz(2300+Math.random()*700)}}
+async function run(st){race=st;done=st.g;n=fin=0;mode='';show(4);$('num').textContent='';$('pb').style.width=0;$('rp').textContent='Мәреге дейін '+st.goal+' шапалақ';
+ while(now()<st.at){const s=Math.ceil((st.at-now())/1000);$('rh').textContent='Дайындал!';$('num').textContent=s;await zz(60)}
+ mode='race';$('num').textContent=0;$('rh').textContent='Шапалақ ұр!';let end=null;
+ while(!end){await push(r=>{if(r.st.g!==st.g||r.st.ph!=='run')end=r.st});if(now()>st.at+110000)break;if(!end)await zz(1100+Math.random()*400)}
+ mode='';race=null;const k=end&&end.g===st.g&&end.res?end.res.indexOf(id):-1;lobby(k<0?'Жарыс аяқталды':k===0?'🏆 Сен жеңдің!':'Сен '+(k+1)+'-орын алдың','Келесі жарысты күт. Бетті жаппа.')}
+async function push(cb){if(!race)return;const o={a:'jp',g:race.g,n,f:fin};for(let i=0;i<(o.f?4:1);i++){try{const r=await call(o);if(r.ok){cb&&cb(r);return}}catch(e){}await zz(500)}}
+/* бір телефонда */
+let sn=0,ps=[],pi=0;$('solo').onclick=()=>show(5);$('sbk').onclick=()=>show(1);
+$('sgo').onclick=()=>{ps=$('ns').value.split(/[\n,]+/).map(x=>x.trim().slice(0,18)).filter(Boolean).slice(0,30).map(x=>({x,c:0}));if(ps.length<2)return msg('Кемінде екі ат жаз.');calibrate(()=>{pi=0;turn()})};
+function turn(){show(6);$('sw').textContent=ps[pi].x;$('sp').textContent='Дайын болсаң, баста.';$('sn').textContent=0;$('snx').hidden=false;$('snx').textContent='Бастау'}
+$('snx').onclick=async()=>{$('snx').hidden=true;for(let i=3;i;i--){$('sp').textContent='Дайындал…';$('sn').textContent=i;await zz(1000)}sn=0;$('sn').textContent=0;mode='solo';const e=Date.now()+10000;while(Date.now()<e){$('sp').textContent='Шапалақ ұр! '+Math.ceil((e-Date.now())/1000)+' с';await zz(60)}mode='';ps[pi].c=sn;$('sp').textContent='Уақыт бітті!';await zz(2200);if(++pi<ps.length)turn();else{show(7);$('sr').replaceChildren(...[...ps].sort((a,b)=>b.c-a.c).map(p=>{const l=document.createElement('li');l.textContent=p.x+': '+p.c+' шапалақ';return l}))}};
+$('sag').onclick=()=>{pi=0;turn()};
+</script></body></html>

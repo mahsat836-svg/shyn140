@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Шапалақ бәйгесі — үлкен экран</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap');
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#3b1420;color:#fff6ea;font:500 16px/1.4 Montserrat,system-ui,sans-serif}
+button{font:700 16px Montserrat,system-ui,sans-serif;color:#fff6ea;background:#5a2230;border:1px solid #a5626a;border-radius:12px;padding:11px 16px;cursor:pointer}button:hover{background:#70303f}
+button.y{background:#ffb52e;border-color:#ffb52e;color:#35101a}button[aria-pressed=true]{background:#fff6ea;color:#35101a}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#lob{position:fixed;inset:0 0 70px;display:grid;grid-template-columns:min(34vw,58vh) 1fr;gap:4vw;padding:4vh 4vw 1vh;align-items:center}
+#qr{background:#fff;border-radius:20px;padding:6%;aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}
+h1{font-size:min(5.2vw,10vh);line-height:1.02;font-weight:800;margin:0 0 1.5vh}.lead{font-size:min(1.9vw,3.4vh);font-weight:700;margin:0 0 3vh;color:#ecd0c4}
+#ros{display:flex;flex-wrap:wrap;gap:1vh .8vw}#ros button{font-size:min(1.7vw,3vh);padding:.9vh 1.1vw}
+#cnt{font-size:min(2.2vw,4vh);font-weight:800;color:#ffb52e;margin-bottom:1.4vh}
+#bar{position:fixed;left:0;right:0;bottom:0;height:70px;padding:0 4vw;display:flex;gap:9px;align-items:center;justify-content:flex-end}#st{margin-right:auto;font-weight:700;font-size:14px;color:#ecd0c4}
+canvas{position:fixed;inset:0;width:100vw;height:100vh}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(38,11,20,.86);padding:20px}
+#cd{background:rgba(38,11,20,.55);font-size:46vh;font-weight:800;color:#ffb52e;line-height:1;pointer-events:none}
+.box{background:#5a2230;border-radius:20px;padding:28px;width:min(480px,94vw);text-align:left}.box h2{margin:0 0 12px;font-size:25px}.box input{width:100%;font:500 18px Montserrat,system-ui,sans-serif;padding:13px;border-radius:10px;border:2px solid #a5626a;background:#260b14;color:#fff;margin:6px 0 14px}
+.err{color:#ffd7a0;font-weight:700;min-height:24px}
+#pod{display:flex;align-items:flex-end;gap:1.4vw;margin:2vh 0}.p{width:21vw}.p b{display:block;font-size:min(2.9vw,5vh);font-weight:800;overflow-wrap:anywhere;line-height:1.1}.p span{font-size:min(1.6vw,2.8vh);font-weight:700;color:#ecd0c4}.p div{margin-top:1vh;border-radius:14px 14px 0 0;color:#35101a;font-size:min(6vw,11vh);font-weight:800;display:grid;place-items:center}
+#rest{font-size:min(1.6vw,2.8vh);font-weight:700;max-width:80vw}.r{display:flex;gap:10px;margin-top:2.5vh}
+</style></head><body>
+<div id="lob"><div id="qr"></div><div><h1>Шапалақ бәйгесі</h1><p class="lead">QR-ды сканерле, атыңды жаз, микрофонға шапалақ ұр. Мәреге кім бірінші жетеді?</p><div id="cnt"></div><div id="ros"></div></div></div>
+<canvas id="c" hidden></canvas>
+<div id="bar"><span id="st"></span><span id="gl" style="display:flex;gap:6px"><button data-g="30">30</button><button data-g="50">50</button><button data-g="80">80 шапалақ</button></span><button id="new">Жаңа топ</button><button id="full">Толық экран</button><button id="stop" hidden>Жарысты аяқтау</button><button id="go" class="y">Жарысты бастау</button></div>
+<div class="ov" id="cd" hidden></div>
+<div class="ov" id="win" hidden><h1>Жеңімпаздар</h1><div id="pod"></div><div id="rest"></div><div class="r"><button id="w2">Жаңа топ</button><button class="y" id="w1">Осы топпен қайта</button></div></div>
+<div class="ov" id="set" hidden><div class="box"><h2>Экранды қосу</h2><label for="p">PIN (шырша ойынындағы PIN)</label><input type="password" id="p" autocomplete="off"><div class="err" id="e" role="alert"></div><div class="r" style="margin:0"><button class="y" id="ok">Қосу</button><button id="demo">Демо жарыс</button></div></div></div>
+<script src="../shyrsha/qrcode.js"></script><script src="../shyrsha/config.js?v=2"></script><script>
+const $=i=>document.getElementById(i),LOCAL=/^(localhost|127\.)/.test(location.hostname),API=LOCAL?'/api':'https://script.google.com/macros/s/'+window.SHYRSHA_ID+'/exec',zz=ms=>new Promise(r=>setTimeout(r,ms));
+let pin='';try{pin=localStorage.shyrsha_pin||''}catch(e){}
+let best=1e9,off=0,S={g:0,ph:'lobby'},R=[],L=new Map(),goal=50,demo=null,phase='lobby',third=0,shownG=0,seq=0;const now=()=>Date.now()+off;
+async function call(o){if(demo)return demo(o);const ac=new AbortController(),k=setTimeout(()=>ac.abort(),25000),t0=Date.now();try{const r=await(await fetch(API,{method:'POST',credentials:'omit',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,pin})})).json();if(r.now){const rt=Date.now()-t0;if(rt<best*1.15){best=Math.min(best,rt);off=r.now-(t0+rt/2)}}return r}finally{clearTimeout(k)}}
+const COL=['#ffb52e','#58c4ff','#ff7a6b','#8fe07a','#d9a2ff','#ffe27a','#5fe0c4','#ff9fc6','#b9c8ff','#ffa24d'];
+function apply(r,my){if(my!==seq)return;S=r.st;R=r.r;R.forEach((p,i)=>{let l=L.get(p.id);if(!l||l.g!==S.g){l={g:S.g,x:0,col:COL[i%10]};L.set(p.id,l)}l.i=i});ros();
+ if(S.ph==='run'&&phase!=='run'&&S.g!==shownG)startRace()}
+function ros(){$('cnt').textContent=R.length?R.length+' шабандоз дайын':'Шабандоздарды күтіп тұрмыз';$('ros').replaceChildren(...R.map(p=>{const b=document.createElement('button');b.textContent='🐎 '+p.n;b.title='Тізімнен алу';b.onclick=()=>confirm(p.n+' тізімнен алынсын ба?')&&act({a:'jkick',id:p.id});return b}));$('go').disabled=!R.length}
+async function act(o){const my=++seq;try{const r=await call(o);if(r.ok){apply(r,my);return true}$('st').textContent=r.error}catch(e){$('st').textContent='Байланыс үзілді, қайта басыңыз'}return false}
+let polling=false;async function poll(){if(polling)return;polling=true;for(;;){const my=seq;try{const r=await call({a:'jhost'});if(r.ok){$('st').textContent=demo?'Демо жарыс':'Байланыс бар';apply(r,my)}else if(r.pin){polling=false;$('set').hidden=false;$('e').textContent=r.error;return}}catch(e){$('st').textContent='Байланыс үзілді, қайта қосылуда…'}await zz(phase==='run'?450:2000)}}
+async function connect(){$('e').textContent='Қосылуда…';try{const r=await call({a:'hello'});if(!r.ok){$('set').hidden=false;$('e').textContent=r.error;return}try{localStorage.shyrsha_pin=pin}catch(e){}$('set').hidden=true;poll()}catch(e){$('set').hidden=false;$('e').textContent='Серверге қосылмады. Интернетті тексеріңіз.'}}
+$('ok').onclick=()=>{pin=$('p').value;pin.length<6?$('e').textContent='PIN кемінде 6 таңба.':connect()};$('p').onkeydown=e=>e.key==='Enter'&&$('ok').click();
+[...$('gl').children].forEach(b=>{const f=()=>[...$('gl').children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.g===goal));b.onclick=()=>{goal=+b.dataset.g;f()};f()});
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+const lobby=()=>{phase='lobby';$('win').hidden=$('c').hidden=$('stop').hidden=true;['lob','go','new','gl'].forEach(i=>$(i).hidden=false);$('gl').style.display='flex'};
+$('new').onclick=async()=>{if(!R.length||confirm('Тізім тазарып, жаңа топ кіреді. Жалғастырамыз ба?')){await act({a:'jclear'})}};$('w2').onclick=async()=>{if(await act({a:'jclear'}))lobby()};$('w1').onclick=lobby;
+$('go').onclick=async()=>{snd();$('go').disabled=true;await act({a:'jgo',goal});$('go').disabled=!R.length};$('stop').onclick=()=>finish();
+let ac;const snd=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}};addEventListener('pointerdown',snd);
+function note(f,d,l=.3,v=.18){if(!ac||ac.state!=='running')return;const o=ac.createOscillator(),k=ac.createGain(),t=ac.currentTime+d;o.type='triangle';o.frequency.value=f;k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(k).connect(ac.destination);o.start(t);o.stop(t+l)}
+async function startRace(){phase='run';shownG=S.g;third=0;$('win').hidden=true;['lob','go','new'].forEach(i=>$(i).hidden=true);$('gl').style.display='none';$('c').hidden=$('stop').hidden=false;const at=S.at,g=S.g;$('cd').hidden=false;let l=0;
+ while(now()<at&&phase==='run'){const s=Math.ceil((at-now())/1000);if(s!==l){l=s;$('cd').textContent=s;note(s>3?392:523,0)}await zz(40)}
+ $('cd').textContent='👏';note(880,0,.7);await zz(800);$('cd').hidden=true;
+ while(phase==='run'&&S.g===g){const f=R.filter(p=>p.f).length;if(f>=Math.min(3,R.length)&&!third)third=Date.now();if(R.length&&f===R.length||third&&Date.now()-third>12000||now()>at+75000){await zz(2200);if(phase==='run')finish();break}await zz(200)}}
+const rank=()=>[...R].sort((a,b)=>(a.f||1e9)-(b.f||1e9)||b.c-a.c);
+async function finish(){if(phase!=='run')return;phase='end';$('cd').hidden=true;$('stop').hidden=true;const k=rank();act({a:'jend',res:k.map(p=>p.id)}).then(ok=>{if(!ok)act({a:'jend',res:k.map(p=>p.id)})});
+ const info=p=>p.f?(p.f/1000).toFixed(1)+' с':p.c+' шапалақ',H=[30,21,14],C=['#ffb52e','#dfe3ea','#e0935a'];
+ $('pod').replaceChildren(...[1,0,2].filter(i=>k[i]).map(i=>{const d=document.createElement('div');d.className='p';const b=document.createElement('b');b.textContent=k[i].n;const s=document.createElement('span');s.textContent=info(k[i]);const v=document.createElement('div');v.textContent=i+1;v.style.cssText=`height:${H[i]}vh;background:${C[i]}`;d.append(b,s,v);return d}));
+ $('rest').textContent=k.slice(3).map((p,i)=>`${i+4}. ${p.n} (${info(p)})`).join('  ·  ');$('win').hidden=false;[523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.14,.6))}
+/* сахна */
+const C=$('c'),g=C.getContext('2d');let last=0;
+function horse(x,y,s,col,ph,run){g.save();g.translate(x,y-(run?Math.abs(Math.sin(ph))*s*.09:0));g.rotate(run?Math.sin(ph)*.06:0);g.fillStyle=g.strokeStyle=col;g.lineCap=g.lineJoin='round';
+ g.beginPath();g.ellipse(0,-s*.46,s*.36,s*.17,0,0,7);g.fill();g.lineWidth=s*.17;g.beginPath();g.moveTo(s*.27,-s*.5);g.lineTo(s*.47,-s*.8);g.stroke();g.lineWidth=s*.13;g.beginPath();g.moveTo(s*.47,-s*.82);g.lineTo(s*.66,-s*.7);g.stroke();g.lineWidth=s*.05;g.beginPath();g.moveTo(s*.45,-s*.85);g.lineTo(s*.45,-s*.97);g.stroke();
+ g.lineWidth=s*.075;[[-.26,0],[-.2,2.1],[.22,3.4],[.28,1.2]].forEach(([lx,o])=>{const a=run?Math.sin(ph+o)*.75:0;const kx=s*lx+Math.sin(a)*s*.2,ky=-s*.36+Math.cos(a)*s*.17;g.beginPath();g.moveTo(s*lx,-s*.38);g.lineTo(kx,ky);g.lineTo(kx+Math.sin(a-.45*(run?1:0))*s*.2,ky+s*.18);g.stroke()});
+ g.strokeStyle='#35101a';g.lineWidth=s*.07;g.beginPath();g.moveTo(-s*.34,-s*.52);g.quadraticCurveTo(-s*.56,-s*.5,-s*.56,-s*.24-(run?s*.1:0));g.stroke();g.beginPath();g.moveTo(s*.2,-s*.62);g.lineTo(s*.4,-s*.88);g.stroke();
+ g.fillStyle='#fff6ea';g.beginPath();g.ellipse(-s*.02,-s*.6,s*.15,s*.07,0,0,7);g.fill();g.restore()}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(60,t-last)/1000;last=t;if(C.hidden)return;const D=Math.min(devicePixelRatio||1,1.5),W=innerWidth,H=innerHeight;if(C.width!==Math.round(W*D)||C.height!==Math.round(H*D)){C.width=Math.round(W*D);C.height=Math.round(H*D)}g.setTransform(D,0,0,D,0,0);
+ const G=S.goal||goal,top=H*.13,bot=H-74,N=Math.max(R.length,4),lh=(bot-top)/N,s=Math.min(lh*.92,H*.13),x0=W*.045+s*.6,x1=W*.9;
+ g.fillStyle='#3b1420';g.fillRect(0,0,W,H);g.fillStyle='#6d2f2c';g.beginPath();g.moveTo(0,top);for(let x=0;x<=W+20;x+=20)g.lineTo(x,top-H*.035-Math.sin(x/W*9)*H*.02-Math.sin(x/W*21)*H*.008);g.lineTo(W,top);g.fill();
+ const sec=Math.max(0,(now()-(S.at||0))/1000);g.fillStyle='#fff6ea';g.textAlign='left';g.textBaseline='middle';g.font=`800 ${H*.045}px Montserrat,sans-serif`;g.fillText('Шапалақ бәйгесі',W*.03,H*.045);g.textAlign='right';g.fillStyle='#ffb52e';g.fillText(phase==='run'?sec.toFixed(1)+' с':'',W*.97,H*.045);
+ for(let i=0;i<N;i++){g.fillStyle=i%2?'#c98a4b':'#d6995a';g.fillRect(0,top+i*lh,W,lh+1)}
+ g.fillStyle='rgba(255,246,234,.85)';g.fillRect(x0,top,3,bot-top);const q=lh/4<14?lh/2:lh/4;for(let y=top,i=0;y<bot-1;y+=q,i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#35101a':'#fff6ea';g.fillRect(x1+j*q,y,q,Math.min(q,bot-y))}
+ const rk=rank();R.forEach((p,i)=>{const l=L.get(p.id);if(!l)return;const v=Math.max(0,p.c-l.x)/1.1,run=v>.4&&p.c-l.x>.05;l.x=Math.min(p.c,l.x+Math.max(v,p.f?G/12:0)*dt);l.ph=(l.ph||i)+dt*(run?13:0);const y=top+(i+.93)*lh,x=x0+(x1-x0)*Math.min(1,l.x/G),fz=Math.min(lh*.42,H*.038);
+  g.font=`800 ${fz}px Montserrat,sans-serif`;g.fillStyle='#35101a';const tw=g.measureText(p.n).width,left=x-s*.75-tw>W*.01;g.textAlign=left?'right':'left';g.fillText(p.n,left?x-s*.68:x+s*.8,y-lh*.45);
+  horse(x,y,s,l.col,l.ph,run);g.textAlign='left';if(p.f&&l.x>=G-.3){g.fillStyle='#35101a';g.font=`800 ${fz*1.15}px Montserrat,sans-serif`;g.fillText(rk.indexOf(p)+1+'-орын',x1+q*2+W*.006>W*.94?W*.93:x1+q*2+W*.004,y-lh*.8,W*.065)}})}
+requestAnimationFrame(frame);
+/* демо: серверсіз */
+$('demo').onclick=()=>{const ns=['Айдана','Нұрлан','Мадина','Ерасыл','Аружан','Бекзат','Дилноза','Санжар'],pl=ns.map((n,i)=>({id:'d'+i,n,v:2.6+Math.random()*2.2}));let st={g:1,ph:'lobby'};off=0;demo=async o=>{if(o.a==='jgo')st={g:st.g+1,ph:'run',at:Date.now()+4000,goal:o.goal};if(o.a==='jend')st={...st,ph:'end'};if(o.a==='jclear')st={g:st.g+1,ph:'lobby'};const e=st.at?Math.max(0,Date.now()-st.at)/1000:0;return{ok:true,now:Date.now(),st:{...st},r:pl.map(p=>{const c=Math.min(st.goal||0,Math.floor(e*p.v));return{id:p.id,n:p.n,c:st.ph==='lobby'?0:c,f:st.goal&&st.ph!=='lobby'&&c>=st.goal?Math.round(st.goal/p.v*1000):0}})}};$('set').hidden=true;poll()};
+{const u=location.href.replace(/[^/]*([?#].*)?$/,''),q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+ros();if(pin)connect();else $('set').hidden=false;
+</script></body></html>

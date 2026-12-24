@@ -31,6 +31,7 @@ function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.a === 'add') return out_(add_(d));
+    if (/^j(join|st|p)$/.test(d.a)) return out_(jPlay_(d));      // Шапалақ бәйгесі: оқушы
     const p = props_(), pin = String(d.pin || '');
     if (d.a === 'hello' && !p.getProperty('PIN')) {          // бірінші қосылған экран PIN-ді бекітеді
       if (pin.length < 6) return out_({ ok: false, error: 'PIN кемінде 6 таңба болсын' });
@@ -40,6 +41,7 @@ function doPost(e) {
     if (d.a === 'hello') return out_({ ok: true, open: p.getProperty('CLOSED') !== '1' });
     if (d.a === 'list') return out_(list_(Number(d.since) || 0));
     if (d.a === 'del') return out_(locked_(() => del_(Number(d.id))));
+    if (/^j(host|go|end|kick|clear)$/.test(d.a)) return out_(jHost_(d));   // Шапалақ бәйгесі: экран
     if (d.a === 'open') { p.setProperty('CLOSED', d.v ? '0' : '1'); return out_({ ok: true, open: !!d.v }); }
     if (d.a === 'clear') return out_(locked_(clear_));
     return out_({ ok: false, error: 'Белгісіз сұрау' });
@@ -92,4 +94,50 @@ function clear_() {
   props_().setProperty('EPOCH', String(Date.now()));
   CacheService.getScriptCache().put('n', '0', 21600);
   return { ok: true };
+}
+
+/* ================= ШАПАЛАҚ БӘЙГЕСІ =================
+ * Барлығы уақытша жадта (CacheService, 6 сағат), кестеге ештеңе жазылмайды. */
+const J_MAX = 20, J_TTL = 21600;
+function jc_() { return CacheService.getScriptCache(); }
+function jState_() { return JSON.parse(jc_().get('js') || '{"g":0,"ph":"lobby"}'); }
+function jRoster_() { return JSON.parse(jc_().get('jr') || '[]'); }
+function jSet_(o) { jc_().put('js', JSON.stringify(o), J_TTL); return o; }
+function jLock_(f) { const l = LockService.getScriptLock(); l.waitLock(20000); try { return f(); } finally { l.releaseLock(); } }
+function jPlay_(d) {
+  const id = String(d.id || '');
+  if (!/^[a-z0-9]{8,24}$/.test(id)) return { ok: false, error: 'Қате сұрау' };
+  if (d.a === 'jjoin') {
+    const name = clean_(d.name, 18);
+    if (!name) return { ok: false, error: 'Атыңды жаз' };
+    return jLock_(() => {
+      const r = jRoster_(), me = r.find(x => x.id === id);
+      if (me) me.n = name;
+      else {
+        if (jState_().ph === 'run') return { ok: false, error: 'Жарыс жүріп жатыр. Аяқталған соң қайта бас.' };
+        if (r.length >= J_MAX) return { ok: false, error: 'Бұл жарыста орын толды. Келесі топты күт.' };
+        r.push({ id: id, n: name });
+      }
+      jc_().put('jr', JSON.stringify(r), J_TTL);
+      return { ok: true, now: Date.now(), st: jState_() };
+    });
+  }
+  if (d.a === 'jp') jc_().put('jp_' + id, JSON.stringify([Number(d.g) || 0, Math.min(999, Number(d.n) || 0), Number(d.f) || 0]), J_TTL);
+  const o = { ok: true, now: Date.now(), st: jState_() };
+  if (d.a === 'jst') o.in = jRoster_().some(x => x.id === id);
+  return o;
+}
+function jHost_(d) {
+  if (d.a === 'jgo') {
+    const s = jState_();
+    jSet_({ g: s.g + 1, ph: 'run', at: Date.now() + 10000, goal: Math.max(10, Math.min(200, Number(d.goal) || 50)) });
+  }
+  if (d.a === 'jend') { const s = jState_(); s.ph = 'end'; s.res = (d.res || []).map(String).slice(0, J_MAX); jSet_(s); }
+  if (d.a === 'jkick') jLock_(() => jc_().put('jr', JSON.stringify(jRoster_().filter(x => x.id !== d.id)), J_TTL));
+  if (d.a === 'jclear') jLock_(() => { jc_().put('jr', '[]', J_TTL); jSet_({ g: jState_().g + 1, ph: 'lobby' }); });
+  const r = jRoster_(), st = jState_(), all = r.length ? jc_().getAll(r.map(x => 'jp_' + x.id)) : {};
+  return { ok: true, now: Date.now(), st: st, r: r.map(x => {
+    const p = JSON.parse(all['jp_' + x.id] || '[-1,0,0]'), k = p[0] === st.g;
+    return { id: x.id, n: x.n, c: k ? p[1] : 0, f: k ? p[2] : 0 };
+  }) };
 }
