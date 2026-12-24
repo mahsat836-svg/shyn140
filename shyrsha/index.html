@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b1f3a">
+<title>Біздің шырша — селфи жібер</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap');
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(#0b1f3a,#12365a 70%,#1c4a70);color:#f4f8fc;font:500 17px/1.45 Montserrat,system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:26px 20px 40px}
+h1{font-size:30px;line-height:1.1;font-weight:800;margin:0 0 6px}p{margin:0 0 18px;color:#c4d6e8}
+label.t{display:block;font-weight:700;margin:18px 0 8px}
+input[type=text]{width:100%;font:700 19px Montserrat,system-ui,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid #4c7398;background:#0a1a31;color:#fff}
+input:focus-visible,button:focus-visible,.btn:focus-within{outline:3px solid #ffd166;outline-offset:2px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch button{font:700 16px Montserrat,system-ui,sans-serif;padding:13px 2px;border-radius:12px;border:2px solid #4c7398;background:none;color:#fff}
+.ch button[aria-pressed=true]{background:#ffd166;border-color:#ffd166;color:#14243a}
+.btn{display:block;width:100%;text-align:center;font:800 19px Montserrat,system-ui,sans-serif;padding:17px;border-radius:16px;border:0;background:#ffd166;color:#14243a;margin-top:14px;cursor:pointer;position:relative}
+.btn.s{background:none;color:#fff;border:2px solid #4c7398;font-size:16px;padding:13px}
+.btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.btn:disabled{opacity:.6}
+canvas{display:block;width:min(74vw,290px);aspect-ratio:1;border-radius:50%;margin:6px auto 10px;border:9px solid #d6483f;touch-action:none;background:#0a1a31}
+input[type=range]{width:100%;accent-color:#ffd166;height:34px}
+#msg{min-height:26px;margin-top:14px;font-weight:700;color:#ffd9a0;text-align:center}
+.av{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.av button{font-size:36px;padding:10px 0;border-radius:16px;border:2px solid #4c7398;background:#0a1a31}
+small{display:block;margin-top:20px;color:#a9c0d6;font-size:14px}
+.ok{text-align:center;padding-top:8vh}.ok b{font-size:70px;display:block;line-height:1.2}
+</style></head><body><main>
+<section id="s1"><h1>Шыршаға ілін!</h1><p>Атыңды жазып, селфи түсір. Суретің үлкен экрандағы шыршада ойыншық болып пайда болады.</p>
+<label class="t" for="nm">Атың</label><input type="text" id="nm" maxlength="24" autocomplete="given-name" placeholder="Мысалы: Айдана">
+<label class="t">Сыныбың</label><div class="ch" id="ch"><button>9</button><button>10</button><button>11</button><button>Ұстаз</button></div>
+<div style="height:14px"></div>
+<div class="btn">📸 Селфи түсіру<input type="file" id="f1" accept="image/*" capture="user" aria-label="Селфи түсіру"></div>
+<div class="btn s">Галереядан таңдау<input type="file" id="f2" accept="image/*" aria-label="Галереядан таңдау"></div>
+<button class="btn s" id="noph">Суретсіз қатысу</button>
+<small>Сурет тек залдағы экранға шығады және мұғалімнің кестесінде сақталады. Өшіргің келсе, мұғалімге айт.</small></section>
+<section id="s3" hidden><h1>Бейнеңді таңда</h1><p>Суреттің орнына осы белгі ілінеді.</p><div class="av" id="av"></div><button class="btn s back">Артқа</button></section>
+<section id="s2" hidden><h1>Дайын ба?</h1><p id="hint">Саусақпен жылжытып, бетіңді ортаға келтір.</p><canvas id="cv" width="360" height="360"></canvas>
+<input type="range" id="zm" min="1" max="3" step=".01" value="1" aria-label="Үлкейту">
+<button class="btn" id="send">🎄 Шыршаға ілу</button><button class="btn s back" id="bk">Қайта түсіру</button></section>
+<section id="s4" class="ok" hidden><b>🎄</b><h1>Экранға қара!</h1><p id="done"></p><button class="btn s" id="more">Досымды да қосу</button></section>
+<div id="msg" role="status"></div></main>
+<script src="config.js"></script><script>
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('s')||'';
+const LOCAL=/^(localhost|127\.)/.test(location.hostname),ID=/^[A-Za-z0-9_-]{20,120}$/.test(q)?q:window.SHYRSHA_ID;
+const API=LOCAL?'/api':ID?'https://script.google.com/macros/s/'+ID+'/exec':'';
+const cv=$('cv'),g=cv.getContext('2d');let cls='',img=null,emo='',z=1,ox=0,oy=0,cid='';
+const show=n=>{for(let i=1;i<5;i++)$('s'+i).hidden=i!==n;msg('');scrollTo(0,0)},msg=t=>$('msg').textContent=t;
+if(!API)msg('Сілтеме толық емес. Экрандағы QR-кодты қайта сканерле.');
+try{$('nm').value=localStorage.shyrsha_nm||''}catch(e){}
+[...$('ch').children].forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{cls=b.textContent;[...$('ch').children].forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+const ready=()=>{if(!$('nm').value.trim()){msg('Алдымен атыңды жаз.');$('nm').focus();return false}if(!cls){msg('Сыныбыңды таңда.');return false}return true};
+['f1','f2'].forEach(k=>{$(k).onclick=e=>{if(!ready())e.preventDefault()};$(k).onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg('Сурет ашылуда…');const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{img=im;emo='';go()};im.onerror=()=>msg('Бұл сурет ашылмады. Басқасын көр.');im.src=u}});
+const EM=['🦊','🐼','🦁','🐯','🦉','🐺','🐰','🦄','⛄','🎅','⭐','🚀'];
+EM.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{emo=x;img=null;go()};$('av').append(b)});
+$('noph').onclick=()=>ready()&&show(3);document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show(1));
+function go(){z=1;ox=oy=0;if(img)oy=Math.max(0,(img.naturalHeight/img.naturalWidth-1))*360*.12;$('zm').value=1;$('zm').hidden=!img;$('hint').hidden=!img;$('bk').textContent=img?'Қайта түсіру':'Артқа';cid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);show(2);draw()}
+function draw(){g.fillStyle='#1d5b86';g.fillRect(0,0,360,360);if(emo){g.font='210px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(emo,180,194);return}
+const w=img.naturalWidth,h=img.naturalHeight,s=360/Math.min(w,h)*z,W=w*s,H=h*s,mx=(W-360)/2,my=(H-360)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));g.drawImage(img,180-W/2+ox,180-H/2+oy,W,H)}
+$('zm').oninput=e=>{z=+e.target.value;draw()};let d=null;
+cv.onpointerdown=e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>d=null;
+cv.onpointermove=e=>{if(!d||!img)return;const k=360/cv.clientWidth;ox+=(e.clientX-d[0])*k;oy+=(e.clientY-d[1])*k;d=[e.clientX,e.clientY];draw()};
+$('send').onclick=async()=>{if(!API)return msg('Экрандағы QR-кодты қайта сканерле.');
+const b=$('send'),name=$('nm').value.trim();b.disabled=$('bk').disabled=true;let Q=.8,p;do{p=cv.toDataURL('image/jpeg',Q);Q-=.1}while(p.length>46000&&Q>.15);
+try{localStorage.shyrsha_nm=name}catch(e){}
+let err='';for(let i=0;i<7;i++){msg(i?'Кезекте тұрсың, қайта жіберіп жатырмын…':'Жіберілуде…');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),40000);
+try{const r=await(await fetch(API,{method:'POST',credentials:'omit',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'add',name,cls,photo:p,cid})})).json();
+if(r.ok){err='';$('done').textContent=name+', қазір шыршаға ілінесің. Өз ойыншығыңды тап!';show(4);break}err=r.error;if(!r.retry)break}catch(e){err='Интернетті тексеріп, қайта бас.'}finally{clearTimeout(to)}
+await new Promise(r=>setTimeout(r,900*(i+1)+Math.random()*1800))}
+b.disabled=$('bk').disabled=false;if(err)msg(err)};
+$('more').onclick=()=>{$('nm').value='';show(1)};
+</script></body></html>

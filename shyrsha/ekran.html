@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Біздің шырша — үлкен экран</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap');
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1f3a;color:#f4f8fc;font:500 16px/1.45 Montserrat,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100vw;height:100vh}
+button{font:700 15px Montserrat,system-ui,sans-serif;color:#fff;background:#12365a;border:1px solid #4c7398;border-radius:12px;padding:10px 14px;cursor:pointer}
+button:hover{background:#1c4a70}button.y{background:#ffd166;border-color:#ffd166;color:#14243a}button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#side{position:fixed;right:3vw;top:0;bottom:64px;width:min(27vw,46vh);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:1.8vh}
+#side h1{margin:0;font-size:min(3.5vw,6vh);line-height:1.05;font-weight:800}
+#qr{background:#fff;border-radius:18px;padding:5%;width:100%;aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}
+#side p{margin:0;font-size:min(1.55vw,2.9vh);line-height:1.35;font-weight:700}
+#cnt{position:fixed;left:3vw;top:3vh;font-size:min(6vw,10vh);font-weight:800;line-height:1;color:#ffd166}#cnt span{display:block;font-size:min(1.5vw,2.7vh);color:#f4f8fc;margin-top:.5vh}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 3vw;display:flex;gap:8px;align-items:center;justify-content:flex-end;transition:opacity .4s}
+#st{margin-right:auto;font-weight:700;font-size:14px;color:#12365a}body.idle #bar{opacity:0}body.idle{cursor:none}
+.ov{position:fixed;inset:0;background:rgba(5,14,28,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;z-index:3}
+.box{background:#12365a;border-radius:20px;padding:28px 30px;max-width:640px;width:100%;text-align:left;max-height:94vh;overflow:auto}
+.box h2{margin:0 0 10px;font-size:25px;font-weight:800}.box ol{padding-left:22px;margin:0 0 14px}.box li{margin:7px 0}.box label{display:block;font-weight:700;margin:12px 0 5px}
+.box input{width:100%;font:500 16px Montserrat,system-ui,sans-serif;padding:12px;border-radius:10px;border:2px solid #4c7398;background:#0a1a31;color:#fff}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.err{color:#ffc9a3;font-weight:700;min-height:24px;margin-top:8px}
+.big{width:min(50vh,46vw);aspect-ratio:1;border-radius:50%;border:1.4vh solid #ffd166;object-fit:cover;background:#1d5b86}
+.nm{font-size:min(6vw,9vh);font-weight:800;line-height:1.15;margin-top:2vh}.sub{font-size:min(2.4vw,4vh);font-weight:700;color:#ffd166}
+#num{font-size:52vh;font-weight:800;line-height:1;color:#ffd166}#cd{background:rgba(5,14,28,.45)}#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="cnt"><b id="n">0</b><span>шыршада</span></div>
+<div id="side"><h1>Біздің<br>шырша</h1><div id="qr"></div><p>Камераны QR-ға бағытта,<br>селфи түсір, шыршаға ілін!</p></div>
+<div id="bar"><span id="st"></span><button id="bAdd">Фото қосу</button><button id="bPic">Жалпы сурет</button><button id="bOpen">Қабылдауды жабу</button><button id="bSet">Баптау</button><button id="bFull">Толық экран</button><button id="bFin">🎆 Финал</button><button id="bDraw" class="y">🎁 Сыйлық иесі</button></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="ov" id="set" hidden><div class="box"><h2>Google кестеге қосу</h2>
+<ol><li><button id="copy">Сервер кодын көшіру</button></li><li><a href="https://script.new" target="_blank" rel="noopener" style="color:#ffd166">script.new</a> ашып, ондағы жазуды өшіріп, кодты қойыңыз, сақтаңыз (Ctrl+S).</li>
+<li>«Начать развертывание» → «Новое развертывание» → ⚙ «Веб-приложение». «Запуск от имени»: Я. «У кого есть доступ»: <b>«Все»</b> («Все пользователи с аккаунтом Google» емес). Рұқсат беріңіз.</li><li>Шыққан …/exec сілтемесін төменге қойыңыз.</li></ol>
+<label for="u">Веб-қосымша сілтемесі</label><input id="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<label for="p">Экран PIN-і (өзіңіз ойлап табыңыз, кемінде 6 таңба)</label><input id="p" type="password" autocomplete="off">
+<div class="err" id="e" role="alert"></div><div class="r"><button class="y" id="go">Қосу</button><button id="demo">Демо көру</button><button id="wipe">Барлық суретті өшіру</button><button id="x">Жабу</button></div></div></div>
+<div class="ov" id="pop" hidden><img class="big" id="pi" alt=""><div class="nm" id="pn"></div><div class="sub" id="pc"></div><div class="r"><button id="pd">Шыршадан алу</button><button class="y" id="px">Жабу</button></div></div>
+<div class="ov" id="dr" hidden><div class="sub" id="dt"></div><img class="big" id="di" alt="" style="margin-top:2vh"><div class="nm" id="dn"></div><div class="sub" id="dc"></div><div class="r" id="db"><button id="d2">Тағы біреу</button><button class="y" id="dx">Жабу</button></div></div>
+<div class="ov" id="cd" hidden><div id="num"></div></div><canvas id="fx"></canvas>
+<script src="qrcode.js"></script><script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),LOCAL=/^(localhost|127\.)/.test(location.hostname),T0=performance.now();
+const store={get(k){try{return localStorage['shyrsha_'+k]||''}catch(e){return''}},set(k,v){try{localStorage['shyrsha_'+k]=v}catch(e){}}};
+let sid=store.get('id')||window.SHYRSHA_ID||'',pin=store.get('pin'),on=false,demo=false,open_=true,since=0,ep=null,ppl=[],queue=[],hero=null,loc=0;
+const api=()=>LOCAL?'/api':'https://script.google.com/macros/s/'+sid+'/exec';
+async function call(o){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),40000);try{return await(await fetch(api(),{method:'POST',credentials:'omit',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,pin})})).json()}finally{clearTimeout(t)}}
+
+/* ---------- сахна ---------- */
+const C=$('c'),g=C.getContext('2d');let W,H,D,bg,tree,TX,TT,TB,TW,bulbs=[],snow=[];
+const rnd=(s=>()=>(s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296))(77);
+const TIER=[[0,.30,.40],[.14,.48,.58],[.30,.66,.75],[.47,.83,.89],[.63,1,1]];
+const hw=t=>{let m=0;for(const[a,b,w]of TIER)if(t>=a&&t<=b)m=Math.max(m,w*(t-a)/(b-a));return m*TW};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;C.width=W*D;C.height=H*D;$('fx').width=W;$('fx').height=H;TX=W*.37;TT=H*.115;TB=H*.87;TW=Math.min(W*.30,H*.47);scene();layout(true)}
+function scene(){bg=mk(C.width,C.height);let b=bg.getContext('2d');b.scale(D,D);let l=b.createLinearGradient(0,0,0,H);l.addColorStop(0,'#08172e');l.addColorStop(.6,'#133a60');l.addColorStop(1,'#2b6488');b.fillStyle=l;b.fillRect(0,0,W,H);
+for(let i=0;i<150;i++){b.fillStyle=`rgba(255,255,255,${.2+rnd()*.6})`;b.beginPath();b.arc(rnd()*W,rnd()*H*.6,rnd()*1.4+.3,0,7);b.fill()}
+const hill=(y,a,f,c)=>{b.fillStyle=c;b.beginPath();b.moveTo(0,H);for(let x=0;x<=W+8;x+=8)b.lineTo(x,y+Math.sin(x/W*f+a)*H*.03+Math.sin(x/W*f*2.3+a)*H*.012);b.lineTo(W+8,H);b.fill()};
+hill(H*.74,1,6,'#2a5d83');hill(H*.81,3,5,'#5e90b3');
+// киіз үйлер
+[[.07,.80,.06],[.66,.805,.045]].forEach(([x,y,s])=>{const X=W*x,Y=H*y,r=H*s*1.25;b.fillStyle='#dfeaf3';b.fillRect(X-r,Y-r*.62,2*r,r*.7);b.beginPath();b.moveTo(X-r*1.06,Y-r*.6);b.quadraticCurveTo(X-r*.6,Y-r*1.25,X,Y-r*1.32);b.quadraticCurveTo(X+r*.6,Y-r*1.25,X+r*1.06,Y-r*.6);b.fill();b.fillStyle='#d6483f';b.fillRect(X-r,Y-r*.6,2*r,r*.1);b.fillStyle='#ffd166';b.fillRect(X-r*.2,Y-r*.42,r*.4,r*.5)});
+hill(H*.875,.4,4,'#dbe8f2');b.fillStyle='rgba(20,60,95,.28)';b.beginPath();b.ellipse(TX,TB+H*.035,TW*.95,H*.022,0,0,7);b.fill();
+tree=mk(C.width,C.height);b=tree.getContext('2d');b.scale(D,D);const TH=TB-TT;b.fillStyle='#5a3a26';b.fillRect(TX-TW*.055,TB-H*.04,TW*.11,H*.075);
+bulbs=[];for(let k=4;k>=0;k--){const[a,e,w]=TIER[k],y0=TT+a*TH,y1=TT+e*TH,N=2600;b.lineCap='round';
+b.fillStyle='#0c3b2c';b.beginPath();b.moveTo(TX,y0);const n=9;for(let i=0;i<=n;i++){const u=1-2*i/n,x=TX+u*w*TW,y=y1-(1-u*u)*-H*.012;b.lineTo(x,y);if(i<n)b.lineTo(TX+(u-1/n)*w*TW*.97,y-H*.022)}b.fill();
+for(let i=0;i<N;i++){const t=Math.sqrt(i/N),u=(rnd()+rnd()*.6-.3)*2-1;if(Math.abs(u)>1)continue;const x=TX+u*w*TW*t,y=y0+(y1-y0)*t,L=H*.02*(.6+rnd()*.7),an=Math.PI/2-u*.95+(rnd()-.5)*.6;const lt=16+t*20+rnd()*9;b.strokeStyle=`hsl(${152+rnd()*14},${46+rnd()*14}%,${lt}%)`;b.lineWidth=1.5;b.beginPath();b.moveTo(x,y-L*.6);b.lineTo(x+Math.cos(an)*L,y-L*.6+Math.sin(an)*L);b.stroke()}
+const m=Math.round(8+k*5);for(let i=0;i<=m;i++){const u=i/m*2-1;bulbs.push({x:TX+u*w*TW*.93,y:y1-H*.03+(1-u*u)*H*.022-(u*.5+.5)*H*.02,c:['#ffd166','#ff6b5e','#6fd3ff','#fff3d0'][(i+k)%4],p:rnd()*6})}}
+snow=[...Array(110)].map(()=>({x:rnd()*W,y:rnd()*H,r:rnd()*2.2+.7,v:rnd()*.7+.3,p:rnd()*6}))}
+function pack(r){const o=[],TH=TB-TT;let row=0;for(let y=TB-r*1.25;y>TT+r*2.1+H*.02;y-=r*2.02,row++){const w=Math.min(hw((y+r*.35-TT)/TH),hw((y-r*.3-TT)/TH)*1.12)-r*.78;if(w<0)continue;const st=r*2.3,k=Math.floor(w*2/st)+1;for(let i=0;i<k;i++)o.push({x:TX+(i-(k-1)/2)*st,y})}return o}
+let R=40,slots=[],lvl=0;
+function layout(force){const need=[14,26,45,75,120,190,300,420].find(v=>v>=ppl.length)||ppl.length+20;if(need===lvl&&!force)return;lvl=need;R=H*.075;while(R>5&&(slots=pack(R)).length<need)R*=.97;
+// шашыратып толтыру: әр келесі орын — ілінгендерден ең алысы
+const a=slots,o=[a.splice(Math.floor(a.length*.55),1)[0]],dd=a.map(()=>1e9),jt=a.map((_,i)=>.8+(i*7919%97)/97*.4);while(a.length){const l=o[o.length-1];let bi=0;for(let i=0;i<a.length;i++){dd[i]=Math.min(dd[i],Math.hypot(a[i].x-l.x,a[i].y-l.y)*jt[i]);if(dd[i]>dd[bi]+.01)bi=i}o.push(a.splice(bi,1)[0]);dd.splice(bi,1);jt.splice(bi,1)}slots=o;place()}
+function place(){ppl.forEach((p,i)=>{const s=slots[i%slots.length];p.tx=s.x;p.ty=s.y;if(p.x===undefined){p.x=s.x;p.y=s.y}})}
+const RING={9:'#6fd3ff',10:'#ff6b5e',11:'#ffd166'},cl=c=>/^\d+$/.test(c)?c+'-сынып':c;
+function sprite(im,cls){const c=mk(240,276),b=c.getContext('2d');b.fillStyle='#e9c25a';b.fillRect(98,14,44,30);b.strokeStyle='#e9c25a';b.lineWidth=6;b.beginPath();b.arc(120,12,9,0,7);b.stroke();b.fillStyle=RING[cls]||'#fff';b.beginPath();b.arc(120,156,118,0,7);b.fill();b.save();b.beginPath();b.arc(120,156,103,0,7);b.clip();b.drawImage(im,17,53,206,206);b.restore();b.strokeStyle='rgba(255,255,255,.55)';b.lineWidth=7;b.lineCap='round';b.beginPath();b.arc(120,156,92,3.6,4.4);b.stroke();return c}
+const ball=(p,x,y,r,sw)=>{const k=r/118;g.save();g.translate(x,y-r*1.2);g.rotate(sw||0);g.drawImage(p.sp,-120*k,-14*k,240*k,276*k);g.restore()};
+const back=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+let spark=[],glow=0,last=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(50,now-last);last=now;const t=now/1000;g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.drawImage(tree,0,0);g.setTransform(D,0,0,D,0,0);
+for(const b of bulbs){const a=glow?1:.45+.55*Math.sin(t*2.2+b.p);g.fillStyle=b.c;g.globalAlpha=.22*Math.max(0,a);g.beginPath();g.arc(b.x,b.y,H*.013,0,7);g.fill();g.globalAlpha=.35+.65*Math.max(0,a);g.beginPath();g.arc(b.x,b.y,H*.0048,0,7);g.fill()}g.globalAlpha=1;
+const sr=H*.05*(1+.05*Math.sin(t*3)),sg=g.createRadialGradient(TX,TT,0,TX,TT,sr*3);sg.addColorStop(0,'rgba(255,220,120,.6)');sg.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=sg;g.fillRect(TX-sr*3,TT-sr*3,sr*6,sr*6);g.fillStyle='#ffd166';g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,q=i%2?sr*.52:i%4?sr*.8:sr;g.lineTo(TX+Math.cos(a)*q,TT+Math.sin(a)*q)}g.fill();
+const f=1-Math.pow(.004,dt/1000);for(const p of ppl){if(hero&&hero.p===p)continue;if(p.wait)continue;p.x+=(p.tx-p.x)*f;p.y+=(p.ty-p.y)*f;ball(p,p.x,p.y,R,Math.sin(t*1.3+p.x)*.05)}
+if(hero){hero.t+=dt;const q=queue.length,hold=q>12?500:q>5?1100:q>1?1900:2800,p=hero.p,cx=TX,cy=H*.43,BR=H*.25,a=hero.t;
+if(a<550)ball(p,cx,cy,Math.max(1,BR*back(a/550)));else if(a<550+hold)ball(p,cx,cy,BR,Math.sin(t*2)*.03);else{const e=Math.min(1,(a-550-hold)/700),k=ease(e);ball(p,cx+(p.tx-cx)*k,cy+(p.ty-cy)*k,BR+(R-BR)*k);if(e>=1){p.x=p.tx;p.y=p.ty;for(let i=0;i<26;i++)spark.push({x:p.x,y:p.y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:1});hero=null}}
+if(hero&&a>250&&a<550+hold){g.textAlign='center';g.lineJoin='round';const tx=(s,y,z,c)=>{g.font=`800 ${z}px Montserrat,system-ui,sans-serif`;g.lineWidth=z*.22;g.strokeStyle='#08172e';g.strokeText(s,cx,y,W*.62);g.fillStyle=c;g.fillText(s,cx,y,W*.62)};tx(p.name,H*.79,H*.085,'#ffd166');tx(cl(p.cls)+' · енді шыршада!',H*.85,H*.036,'#fff')}}
+else if(queue.length&&$('dr').hidden&&$('cd').hidden){const p=queue.shift();p.wait=0;hero={p,t:0};chime()}
+spark=spark.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.vy+=.09;s.l-=.02;g.globalAlpha=Math.max(0,s.l);g.fillStyle='#ffe6a0';g.beginPath();g.arc(s.x,s.y,3,0,7);g.fill();return s.l>0});g.globalAlpha=1;
+g.fillStyle='rgba(255,255,255,.85)';g.beginPath();for(const s of snow){s.y+=s.v*dt*.05;s.x+=Math.sin(t+s.p)*.25;if(s.y>H){s.y=-5;s.x=Math.random()*W}g.moveTo(s.x+s.r,s.y);g.arc(s.x,s.y,s.r,0,7)}g.fill();fxDraw()}
+
+/* ---------- дыбыс ---------- */
+let ac;const snd=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}};addEventListener('pointerdown',snd);addEventListener('keydown',snd);
+function note(f,d,v=.12,l=.9){if(!ac||ac.state!=='running')return;const o=ac.createOscillator(),k=ac.createGain(),n=ac.currentTime+d;o.type='triangle';o.frequency.value=f;k.gain.setValueAtTime(0,n);k.gain.linearRampToValueAtTime(v,n+.01);k.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(k).connect(ac.destination);o.start(n);o.stop(n+l)}
+const chime=()=>[784,988,1175,1568].forEach((f,i)=>note(f,i*.09)),fan=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i*.13,.18,1.2));
+
+/* ---------- оқушылар ---------- */
+function add(o,quiet){return new Promise(res=>{const im=new Image();im.onload=()=>{const p={...o,im,sp:sprite(im,o.cls)};ppl.push(p);layout();place();if(!quiet){p.wait=1;queue.push(p)}count();res(p)};im.onerror=()=>res();im.src=o.photo})}
+function count(){$('n').textContent=ppl.length}
+function drop(id){const n=ppl.length;ppl=ppl.filter(p=>p.id!==id);queue=queue.filter(p=>p.id!==id);if(hero&&hero.p.id===id)hero=null;if(n!==ppl.length){place();count()}}
+function reset(){ppl=[];queue=[];hero=null;since=0;lvl=0;won.clear();layout(true);count()}
+let first=true,gen=0;
+async function poll(my){while(my===gen){let wait=3000;try{const r=await call({a:'list',since});if(my!==gen)return;if(!r.ok)throw r;
+if(ep!==null&&r.ep!==ep){reset();ep=r.ep;first=false;continue}ep=r.ep;const seen=first&&r.last>since;
+for(const x of r.rows){since=Math.max(since,x.id);if(x.photo&&!r.dels.includes(x.id)&&!ppl.some(p=>p.id===x.id))await add(x,first)}
+r.dels.forEach(drop);setOpen(r.open);if(since<r.last)wait=60;else first=false;st('Байланыс бар')}catch(e){if(e&&e.pin){on=false;st('PIN қате');setup();return}st('Байланыс үзілді, қайта қосылуда…');wait=4000}await new Promise(r=>setTimeout(r,wait))}}
+const st=t=>$('st').textContent=t;
+function setOpen(v){open_=v;$('bOpen').textContent=v?'Қабылдауды жабу':'Қабылдауды ашу'}
+function qr(){const base=location.href.replace(/[^/]*([?#].*)?$/,''),u=base+(sid&&sid!==window.SHYRSHA_ID?'?s='+sid:'');const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+async function connect(){$('e').textContent='Қосылуда…';try{const r=await call({a:'hello'});if(!r.ok){$('e').textContent=r.error;setup(true);return}store.set('id',sid);store.set('pin',pin);on=true;if(demo){demo=false}reset();first=true;ep=null;setOpen(r.open);qr();$('set').hidden=true;$('e').textContent='';poll(++gen)}catch(e){setup(true);$('e').textContent='Серверге қосылмады. Сілтемені және «Доступ: Все» таңдалғанын тексеріңіз.'}}
+function setup(keep){$('set').hidden=false;if(!keep)$('e').textContent='';if(sid&&!$('u').value)$('u').value='https://script.google.com/macros/s/'+sid+'/exec';$('wipe').hidden=!on;$('x').hidden=!on&&!demo}
+$('go').onclick=()=>{const m=$('u').value.match(/\/s\/([A-Za-z0-9_-]{20,120})\/exec/);if(!m&&!LOCAL)return $('e').textContent='Сілтеме …/exec деп аяқталуы керек.';if($('p').value.length<6)return $('e').textContent='PIN кемінде 6 таңба болсын.';sid=m?m[1]:'LOCALTESTLOCALTESTLOCAL';pin=$('p').value;connect()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(await(await fetch('Shyrsha.gs')).text());$('copy').textContent='Көшірілді ✓'}catch(e){window.open('Shyrsha.gs')}};
+$('x').onclick=()=>$('set').hidden=true;$('bSet').onclick=()=>setup();
+$('wipe').onclick=async()=>{if(!confirm('Шыршадағы және Google кестедегі барлық сурет өшеді. Қайтару мүмкін емес. Өшіреміз бе?'))return;try{const r=await call({a:'clear'});$('e').textContent=r.ok?'Барлығы өшірілді.':r.error}catch(e){$('e').textContent='Өшірілмеді: байланыс жоқ.'}};
+const DN=['Айдана','Нұрлан','Мадина','Ерасыл','Аружан','Бекзат','Дилноза','Санжар','Томирис','Алихан','Гүлназ','Рустам'],DE=['🦊','🐼','🦁','🐯','🦉','🐺','🐰','🦄','⛄','🎅','⭐','🚀'];
+const face=i=>{const c=mk(300,300),b=c.getContext('2d');b.fillStyle=`hsl(${i*47%360},45%,42%)`;b.fillRect(0,0,300,300);b.font='170px sans-serif';b.textAlign='center';b.textBaseline='middle';b.fillText(DE[i%12],150,162);return c.toDataURL('image/jpeg',.8)};
+$('demo').onclick=async()=>{gen++;on=false;demo=true;reset();$('set').hidden=true;st('Демо: сервер қосылмаған');const k=+new URLSearchParams(location.search).get('n')||30;for(let i=0;i<k;i++)await add({id:'d'+i,name:DN[i%12],cls:String(9+i%3),photo:face(i)},i<k-3)};
+$('bAdd').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){const name=prompt('Аты:',f.name.replace(/\.[^.]+$/,'').slice(0,24));if(!name)continue;const cls=prompt('Сыныбы (9, 10, 11 немесе Ұстаз):','')||'Қонақ';const im=new Image();im.src=URL.createObjectURL(f);try{await im.decode()}catch(x){alert('Бұл сурет ашылмады.');continue}
+const c=mk(360,360),s=Math.min(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)*.3,s,s,0,0,360,360);let Q=.8,ph;do{ph=c.toDataURL('image/jpeg',Q);Q-=.1}while(ph.length>46000&&Q>.15);
+let ok=false;if(on)try{ok=(await call({a:'add',name,cls,photo:ph,cid:'s'+Date.now()})).ok}catch(x){}if(!ok)add({id:'L'+(++loc),name,cls,photo:ph})}};
+$('bOpen').onclick=async()=>{if(!on)return;try{const r=await call({a:'open',v:!open_});if(r.ok)setOpen(r.open)}catch(e){st('Байланыс үзілді')}};
+$('bFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('bPic').onclick=()=>{const c=mk(C.width,C.height),b=c.getContext('2d');b.drawImage(C,0,0);b.scale(D,D);b.textAlign='center';b.fillStyle='#ffd166';b.font=`800 ${H*.09}px Montserrat,sans-serif`;b.fillText('Біздің шырша',W*.83,H*.4,W*.3);b.fillStyle='#fff';b.font=`700 ${H*.045}px Montserrat,sans-serif`;b.fillText(ppl.length+' адам · 2027',W*.83,H*.48);c.toBlob(x=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download='bizdin-shyrsha.png';a.click()})};
+/* ойыншықты басу */
+let cur;const hit=e=>ppl.find(p=>!p.wait&&Math.hypot(p.x-e.clientX,p.y-e.clientY)<R);
+C.onclick=e=>{const p=hit(e);if(!p)return;cur=p;$('pi').src=p.photo;$('pn').textContent=p.name;$('pc').textContent=cl(p.cls);$('pop').hidden=false};
+$('px').onclick=()=>$('pop').hidden=true;$('pd').onclick=async()=>{const id=cur.id;$('pop').hidden=true;if(typeof id==='number'&&on)try{const r=await call({a:'del',id});if(!r.ok)throw 0}catch(e){return st('Өшірілмеді, қайта көріңіз')}drop(id)};
+/* сыйлық */
+const won=new Set();let rolling=false;
+async function draw(){if(rolling)return;let pool=ppl.filter(p=>!won.has(p.id)&&!p.wait);if(!pool.length){st(ppl.length?'Барлығы сыйлық алды':'Шыршада әлі ешкім жоқ');$('dr').hidden=true;return}rolling=true;$('dr').hidden=false;$('db').style.visibility='hidden';$('dt').textContent='Сыйлық кімге бұйырады?';const u=new Uint32Array(1);crypto.getRandomValues(u);const w=pool[u[0]%pool.length];let l=null;const face=p=>{$('di').src=p.photo;$('dn').textContent=p.name;$('dc').textContent=cl(p.cls)};
+for(let i=0,ms=60;i<34;i++,ms*=i>20?1.17:1){let p;do p=pool[Math.random()*pool.length|0];while(pool.length>1&&p===l);l=p;face(p);note(500+i*12,0,.06,.1);await new Promise(r=>setTimeout(r,ms))}
+face(w);won.add(w.id);$('dt').textContent='🎁 Сыйлық иесі!';$('db').style.visibility='visible';fan();boom(innerWidth/2,innerHeight*.35,140);rolling=false}
+$('bDraw').onclick=$('d2').onclick=draw;$('dx').onclick=()=>$('dr').hidden=true;
+/* отшашу мен финал */
+let fx=[];const X=$('fx').getContext('2d'),PC=['#ffd166','#ff6b5e','#6fd3ff','#fff','#8fe3a8'];
+function boom(x,y,n=90){const c=PC[Math.random()*5|0];for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*9+1;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.7?c:PC[Math.random()*5|0]})}}
+let dirty=false;function fxDraw(){if(!fx.length&&!dirty)return;X.clearRect(0,0,W,H);dirty=fx.length>0;fx=fx.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.vx*=.98;s.vy=s.vy*.98+.07;s.l-=.011;X.globalAlpha=Math.max(0,s.l);X.fillStyle=s.c;X.beginPath();X.arc(s.x,s.y,3.4,0,7);X.fill();return s.l>0});X.globalAlpha=1}
+let fin=false;$('bFin').onclick=async()=>{if(fin)return;fin=true;$('cd').hidden=false;$('num').style.fontSize='';for(let i=10;i;i--){$('num').textContent=i;note(i>3?440:660,0,.2,.35);await new Promise(r=>setTimeout(r,1000))}
+glow=1;$('num').style.fontSize='11vh';$('num').innerHTML='Жаңа жыл<br>құтты болсын!';$('cd').style.background='none';$('num').style.textShadow='0 0 24px #08172e,0 4px 0 #08172e';fan();for(let i=0;i<22;i++){boom(W*(.08+Math.random()*.84),H*(.1+Math.random()*.45));note(120+Math.random()*60,0,.14,.5);await new Promise(r=>setTimeout(r,430))}
+$('cd').hidden=true;$('cd').style.background='';$('num').style.textShadow='';glow=0;fin=false};
+let it;const wake=()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),5000)};['pointermove','keydown','pointerdown'].forEach(e=>addEventListener(e,wake));wake();
+addEventListener('resize',size);addEventListener('keydown',e=>{if(e.key==='Escape')['pop','dr'].forEach(i=>{if(!rolling)$(i).hidden=true})});
+try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+size();qr();requestAnimationFrame(frame);if((sid||LOCAL)&&pin)connect();else setup();
+</script></body></html>
