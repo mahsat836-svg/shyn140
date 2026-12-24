@@ -38,7 +38,7 @@ button:hover{background:#1c4a70}button.y{background:#ffd166;border-color:#ffd166
 <div class="ov" id="pop" hidden><img class="big" id="pi" alt=""><div class="nm" id="pn"></div><div class="sub" id="pc"></div><div class="r"><button id="pd">Шыршадан алу</button><button class="y" id="px">Жабу</button></div></div>
 <div class="ov" id="dr" hidden><div class="sub" id="dt"></div><img class="big" id="di" alt="" style="margin-top:2vh"><div class="nm" id="dn"></div><div class="sub" id="dc"></div><div class="r" id="db"><button id="d2">Тағы біреу</button><button class="y" id="dx">Жабу</button></div></div>
 <div class="ov" id="cd" hidden><div id="num"></div></div><canvas id="fx"></canvas>
-<script src="qrcode.js"></script><script src="config.js"></script>
+<script src="qrcode.js"></script><script src="config.js?v=2"></script>
 <script>
 const $=i=>document.getElementById(i),LOCAL=/^(localhost|127\.)/.test(location.hostname),T0=performance.now();
 const store={get(k){try{return localStorage['shyrsha_'+k]||''}catch(e){return''}},set(k,v){try{localStorage['shyrsha_'+k]=v}catch(e){}}};
@@ -142,5 +142,6 @@ $('cd').hidden=true;$('cd').style.background='';$('num').style.textShadow='';glo
 let it;const wake=()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),5000)};['pointermove','keydown','pointerdown'].forEach(e=>addEventListener(e,wake));wake();
 addEventListener('resize',size);addEventListener('keydown',e=>{if(e.key==='Escape')['pop','dr'].forEach(i=>{if(!rolling)$(i).hidden=true})});
 try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+if(window.SHYRSHA_ID){document.querySelector('.box ol').hidden=true;document.querySelector('label[for=u]').hidden=$('u').hidden=true;document.querySelector('.box h2').textContent='Экранды қосу'}
 size();qr();requestAnimationFrame(frame);if((sid||LOCAL)&&pin)connect();else setup();
 </script></body></html>

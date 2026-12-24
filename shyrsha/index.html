@@ -40,7 +40,7 @@ small{display:block;margin-top:20px;color:#a9c0d6;font-size:14px}
 <button class="btn" id="send">🎄 Шыршаға ілу</button><button class="btn s back" id="bk">Қайта түсіру</button></section>
 <section id="s4" class="ok" hidden><b>🎄</b><h1>Экранға қара!</h1><p id="done"></p><button class="btn s" id="more">Досымды да қосу</button></section>
 <div id="msg" role="status"></div></main>
-<script src="config.js"></script><script>
+<script src="config.js?v=2"></script><script>
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('s')||'';
 const LOCAL=/^(localhost|127\.)/.test(location.hostname),ID=/^[A-Za-z0-9_-]{20,120}$/.test(q)?q:window.SHYRSHA_ID;
 const API=LOCAL?'/api':ID?'https://script.google.com/macros/s/'+ID+'/exec':'';
