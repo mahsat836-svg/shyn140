@@ -26,7 +26,7 @@ button:hover{background:#1c4a70}button.y{background:#ffd166;border-color:#ffd166
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="cnt"><b id="n">0</b><span>шыршада</span></div>
-<div id="side"><h1>Біздің<br>шырша</h1><div id="qr"></div><p>Камераны QR-ға бағытта,<br>селфи түсір, шыршаға ілін!</p></div>
+<div id="side"><h1>Біздің<br>шырша</h1><div id="qr"></div><p id="hint">Камераны QR-ға бағытта,<br>селфи түсір, шыршаға ілін!</p></div>
 <div id="bar"><span id="st"></span><button id="bAdd">Фото қосу</button><button id="bPic">Жалпы сурет</button><button id="bOpen">Қабылдауды жабу</button><button id="bSet">Баптау</button><button id="bFull">Толық экран</button><button id="bFin">🎆 Финал</button><button id="bDraw" class="y">🎁 Сыйлық иесі</button></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <div class="ov" id="set" hidden><div class="box"><h2>Google кестеге қосу</h2>
@@ -104,7 +104,7 @@ if(ep!==null&&r.ep!==ep){reset();ep=r.ep;first=false;continue}ep=r.ep;const seen
 for(const x of r.rows){since=Math.max(since,x.id);if(x.photo&&!r.dels.includes(x.id)&&!ppl.some(p=>p.id===x.id))await add(x,first)}
 r.dels.forEach(drop);setOpen(r.open);if(since<r.last)wait=60;else first=false;st('Байланыс бар')}catch(e){if(e&&e.pin){on=false;st('PIN қате');setup();return}st('Байланыс үзілді, қайта қосылуда…');wait=4000}await new Promise(r=>setTimeout(r,wait))}}
 const st=t=>$('st').textContent=t;
-function setOpen(v){open_=v;$('bOpen').textContent=v?'Қабылдауды жабу':'Қабылдауды ашу'}
+function setOpen(v){open_=v;$('bOpen').textContent=v?'Қабылдауды жабу':'Қабылдауды ашу';$('bOpen').className=v?'':'y';$('qr').style.opacity=v?1:.12;$('hint').innerHTML=v?'Камераны QR-ға бағытта,<br>селфи түсір, шыршаға ілін!':'Сурет қабылдау жабық'}
 function qr(){const base=location.href.replace(/[^/]*([?#].*)?$/,''),u=base+(sid&&sid!==window.SHYRSHA_ID?'?s='+sid:'');const q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
 async function connect(){$('e').textContent='Қосылуда…';try{const r=await call({a:'hello'});if(!r.ok){$('e').textContent=r.error;setup(true);return}store.set('id',sid);store.set('pin',pin);on=true;if(demo){demo=false}reset();first=true;ep=null;setOpen(r.open);qr();$('set').hidden=true;$('e').textContent='';poll(++gen)}catch(e){setup(true);$('e').textContent='Серверге қосылмады. Сілтемені және «Доступ: Все» таңдалғанын тексеріңіз.'}}
 function setup(keep){$('set').hidden=false;if(!keep)$('e').textContent='';if(sid&&!$('u').value)$('u').value='https://script.google.com/macros/s/'+sid+'/exec';$('wipe').hidden=!on;$('x').hidden=!on&&!demo}
