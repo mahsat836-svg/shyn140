@@ -80,6 +80,23 @@ body.fxm .wrap{max-width:820px}
 .qtag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#7c3aed33;color:#d9c4ff;border:1px solid #7c3aed66}
 body.fxm .q{margin-top:12px}
 body.fxm .opt{font-size:22px;min-height:68px}
+/* math: 1 — формулалары ірі тесттер */
+.nw{white-space:nowrap}
+.rt{display:inline-flex;align-items:stretch;vertical-align:baseline;margin:0 2px;line-height:1.2}
+.rt>svg{width:.55em;flex:none;overflow:visible}
+.rt>svg path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.rt>span{align-self:baseline;border-top:2px solid currentColor;padding:1px 3px 0 2px;margin-top:.06em}
+.cnk{display:inline-flex;align-items:center;font-style:italic}
+.cnk>span{display:inline-flex;flex-direction:column;font-size:.65em;line-height:1.1;font-style:normal;margin-left:1px}
+.nz{display:block;font-size:.65em;font-weight:500;color:var(--mute);margin-top:8px}
+body.mx .q{font-size:clamp(23px,3.4vw,32px);font-weight:600;line-height:1.7}
+body.mx .opt{font-size:23px;min-height:84px;padding:12px 14px}
+body.mx .fr{font-size:.95em;line-height:1.25}
+body.mx .q sup,body.mx .opt sup,body.mx .rev sup{font-size:.7em;line-height:0}
+body.mx sub{font-size:.65em;line-height:0}
+body.mx .q i,body.mx .opt i,body.mx .rev i{font-family:Cambria,"Times New Roman",serif;font-size:1.08em}
+body.mx .rev .it{line-height:1.9}
+@media(max-width:640px){body.mx .opt{font-size:18px;padding:10px 12px;gap:10px}}
 footer{margin-top:22px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute)}
 </style>
@@ -148,7 +165,7 @@ footer a{color:var(--mute)}
 
 <script src="config.js?v=5"></script>
 <script src="gen.js?v=4"></script>
-<script src="fixed.js?v=6"></script>
+<script src="fixed.js?v=7"></script>
 <script>
 const URLX = (() => {
   const u = new URLSearchParams(location.search).get('u');
@@ -220,7 +237,7 @@ $('#nm').oninput = check; $('#cn').onchange = check;
   if (b) { b.click(); const f = FX[t];
     // Тек осы тест: пән таңдау жасырылады
     subsEl.hidden = true; $('#subsLbl').hidden = true; $('#clsRow').hidden = true;
-    document.body.classList.add('fxm'); document.querySelector('header').hidden = true;
+    document.body.classList.add('fxm'); if (f.math) document.body.classList.add('mx'); document.querySelector('header').hidden = true;
     $('#login').insertAdjacentHTML('afterbegin', `<div class="fxhero"><div class="ic">${f.ic || '📐'}</div><h1>${f.title}</h1><p>${f.period || ''}</p><div class="fxmeta"><span>📝 ${f.qs.length} сұрақ</span><span>⏱ ${f.m} минут</span><span>🏆 Апта үздігі анықталады</span></div></div>`);
     if (f.topics) { $('#fxHead').hidden = false; $('#fxHead').innerHTML = `<label class="f">Тақырыптар</label><div class="tchips">${f.topics.map(x => `<span>${x}</span>`).join('')}</div>`; }
     $('#nm').placeholder = 'Тегі мен атың, мысалы: Әлиев Нұрсұлтан';
