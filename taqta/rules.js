@@ -1,0 +1,77 @@
+/* Шың 140 — «Тақта жарысы»: дойбы ережесі (орысша дойбы, 8×8), шахматқа ортақ интерфейс және турнир жұптауы.
+ * Жүріс жазуы: шахмат — "e2e4", "e7e8q"; дойбы — "c3-d4", алу тізбегі "c3-e5-g7". */
+(function(root){
+"use strict";
+var F="abcdefgh";
+function nm(r,c){return F[c]+(r+1);}
+function rc(s){return[+s[1]-1,F.indexOf(s[0])];}
+/* ---------- ДОЙБЫ ---------- */
+function Doiby(){var b=[],r,c;for(r=0;r<8;r++){b.push([]);for(c=0;c<8;c++)b[r].push((r+c)%2===0&&r<3?"w":(r+c)%2===0&&r>4?"b":"");}
+  this.b=b;this.t="w";this.quiet=0;this.seen={};this.rep=false;this.note();}
+var DD=[[1,1],[1,-1],[-1,1],[-1,-1]];
+Doiby.prototype={
+  key:function(){return this.t+this.b.map(function(r){return r.map(function(x){return x||".";}).join("");}).join("");},
+  note:function(){var k=this.key();this.seen[k]=(this.seen[k]||0)+1;if(this.seen[k]>=3)this.rep=true;},
+  at:function(r,c){return r<0||c<0||r>7||c>7?null:this.b[r][c];},
+  /* Бір тастың барлық алу тізбегі. Алынған тас тізбек біткенше тақтада тұрады, екі рет аттауға болмайды. */
+  caps:function(r0,c0){var S=this,me=S.t,out=[],p0=S.b[r0][c0];S.b[r0][c0]="";
+    function hops(r,c,king,got){var h=[];DD.forEach(function(d){var y=r+d[0],x=c+d[1];
+        if(king)while(S.at(y,x)==="") {y+=d[0];x+=d[1];}
+        var v=S.at(y,x);if(!v||v.toLowerCase()===me||got.indexOf(y*8+x)>=0)return;
+        var hit=y*8+x,L=[];y+=d[0];x+=d[1];while(S.at(y,x)===""){L.push([y,x]);if(!king)break;y+=d[0];x+=d[1];}
+        if(L.length)h.push({hit:hit,L:L});});return h;}
+    (function go(r,c,king,path,got){var h=hops(r,c,king,got);
+      if(!h.length){if(got.length)out.push({p:path,x:got});return;}
+      h.forEach(function(e){var g2=got.concat(e.hit),land=e.L.map(function(q){var k=king||q[0]===(me==="w"?7:0);return{q:q,k:k,more:hops(q[0],q[1],k,g2).length>0};});
+        var any=land.some(function(l){return l.more;});
+        land.forEach(function(l){if(any&&!l.more)return;go(l.q[0],l.q[1],l.k,path.concat(nm(l.q[0],l.q[1])),g2);});});
+    })(r0,c0,p0!==me,[nm(r0,c0)],[]);
+    S.b[r0][c0]=p0;return out;},
+  gen:function(){var S=this,C=[],M=[],r,c;for(r=0;r<8;r++)for(c=0;c<8;c++){var v=S.b[r][c];if(!v||v.toLowerCase()!==S.t)continue;C=C.concat(S.caps(r,c));
+      if(!C.length){var king=v!==S.t;DD.forEach(function(d){if(!king&&d[0]!==(S.t==="w"?1:-1))return;var y=r+d[0],x=c+d[1];while(S.at(y,x)===""){M.push({p:[nm(r,c),nm(y,x)],x:[]});if(!king)break;y+=d[0];x+=d[1];}});}}
+    return C.length?C:M;},
+  moves:function(){return this.over()?[]:this.gen().map(function(m){return m.p.join("-");}).filter(function(m,i,a){return a.indexOf(m)===i;});},
+  play:function(s){if(this.over())return false;var m=this.gen().filter(function(q){return q.p.join("-")===s;})[0];if(!m)return false;
+    var a=rc(m.p[0]),z=rc(m.p[m.p.length-1]),v=this.b[a[0]][a[1]],me=this.t,man=v===me;this.b[a[0]][a[1]]="";
+    m.x.forEach(function(i){this.b[i>>3][i&7]="";},this);
+    if(man&&m.p.slice(1).some(function(q){return rc(q)[0]===(me==="w"?7:0);}))v=me.toUpperCase();
+    this.b[z[0]][z[1]]=v;this.quiet=man||m.x.length?0:this.quiet+1;if(!this.quiet)this.seen={};
+    this.t=me==="w"?"b":"w";this.note();return true;},
+  /* null — ойын жүріп жатыр; {r:"1"|"0"|"=", w:себебі} */
+  over:function(){if(!this.gen().length)return{r:this.t==="w"?"0":"1",w:"Қарсыласта жүріс қалмады"};
+    if(this.rep)return{r:"=",w:"Орналасу 3 рет қайталанды"};if(this.quiet>=30)return{r:"=",w:"15 жүріс бойы тек дамка жүрді"};return null;},
+  piece:function(s){var q=rc(s),v=this.b[q[0]][q[1]];return v?{c:v.toLowerCase(),k:v===v.toLowerCase()?"m":"d"}:null;},
+  turn:function(){return this.t;},check:function(){return null;}
+};
+/* ---------- ШАХМАТ (chess.js үстінен) ---------- */
+function Shah(){this.g=new root.Chess();}
+Shah.prototype={
+  moves:function(){return this.g.isGameOver()?[]:this.g.moves({verbose:true}).map(function(m){return m.from+m.to+(m.promotion||"");});},
+  play:function(s){if(typeof s!=="string"||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(s)||this.g.isGameOver())return false;try{return!!this.g.move({from:s.slice(0,2),to:s.slice(2,4),promotion:s[4]});}catch(e){return false;}},
+  over:function(){var g=this.g;if(g.isCheckmate())return{r:g.turn()==="w"?"0":"1",w:"Мат"};if(g.isStalemate())return{r:"=",w:"Пат"};
+    if(g.isInsufficientMaterial())return{r:"=",w:"Мат қоюға фигура жетпейді"};if(g.isThreefoldRepetition())return{r:"=",w:"Орналасу 3 рет қайталанды"};if(g.isDraw())return{r:"=",w:"50 жүріс ережесі"};return null;},
+  piece:function(s){var p=this.g.get(s);return p?{c:p.color,k:p.type}:null;},
+  turn:function(){return this.g.turn();},
+  check:function(){if(!this.g.isCheck())return null;var t=this.g.turn(),r=null;this.g.board().forEach(function(l){l.forEach(function(p){if(p&&p.type==="k"&&p.color===t)r=p.square;});});return r;}
+};
+/* ---------- ТУРНИР ----------
+ * P: ойыншылар саны; out: шыққандар; R: турлар, әр тур — [[ақ, қара, нәтиже], …], демалыс — [i, -1, "1"] */
+function table(n,R){var T=[];for(var i=0;i<n;i++)T.push({i:i,pt:0,win:0,n:0,w:0,b:0,bye:0,op:[],bh:0});
+  R.forEach(function(r){r.forEach(function(g){var a=T[g[0]],z=T[g[1]],s=g[2];if(g[1]<0){a.bye++;a.pt+=1;return;}a.op.push(g[1]);z.op.push(g[0]);a.w++;z.b++;if(!s)return;a.n++;z.n++;
+    if(s==="="){a.pt+=.5;z.pt+=.5;}else if(s==="1"){a.pt++;a.win++;}else if(s==="0"){z.pt++;z.win++;}});});
+  T.forEach(function(p){p.bh=p.op.reduce(function(s,o){return s+T[o].pt;},0);});return T;}
+function rank(T){return T.slice().sort(function(a,b){return b.pt-a.pt||b.bh-a.bh||b.win-a.win||a.i-b.i;});}
+function col(a,b){var x=(a.w-a.b)-(b.w-b.b);return x<0||x===0&&Math.random()<.5?[a.i,b.i]:[b.i,a.i];}
+function swiss(n,out,R){var L=rank(table(n,R)).filter(function(p){return out.indexOf(p.i)<0;}),bye=null,res=[];
+  if(!R.length)for(var k=L.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=L[k];L[k]=L[j];L[j]=t;}
+  if(L.length%2){var q=L.slice().reverse(),m=Math.min.apply(null,q.map(function(p){return p.bye;}));bye=q.filter(function(p){return p.bye===m;})[0];L=L.filter(function(p){return p!==bye;});}
+  var lim=20000;function go(l){if(!l.length)return[];if(--lim<0)return null;var a=l[0];for(var i=1;i<l.length;i++){if(a.op.indexOf(l[i].i)>=0)continue;var r=go(l.filter(function(_,x){return x&&x!==i;}));if(r)return[[a,l[i]]].concat(r);}return null;}
+  var pr=go(L);if(!pr){pr=[];for(var i=0;i<L.length;i+=2)pr.push([L[i],L[i+1]]);}
+  res=pr.map(function(p){return col(p[0],p[1]).concat("");});if(bye)res.push([bye.i,-1,"1"]);return res;}
+/* Айналма: әркім әркіммен бір рет. r — 0-ден басталатын тур нөмірі. Шыққан ойыншының қарсыласы демалады. */
+function robin(n,out,r){var m=n+n%2,a=[],i;for(i=0;i<m;i++)a.push(i<n?i:-1);var fix=a.pop(),k=m-1,L=[];
+  function put(x,y){if(x<0||out.indexOf(x)>=0){x=y;y=-1;}if(y>=0&&out.indexOf(y)>=0)y=-1;if(x<0||out.indexOf(x)>=0)return;L.push(y<0?[x,-1,"1"]:[x,y,""]);}
+  var o=a.map(function(_,i){return a[(i+r)%k];});r%2?put(fix,o[0]):put(o[0],fix);for(i=1;i<m/2;i++)i%2?put(o[i],o[k-i]):put(o[k-i],o[i]);return L;}
+root.TAQTA={make:function(k){return k==="d"?new Doiby():new Shah();},replay:function(k,ms){var g=this.make(k);for(var i=0;i<ms.length;i++)if(!g.play(ms[i]))return null;return g;},
+  table:table,rank:rank,swiss:swiss,robin:robin};
+})(typeof window!=="undefined"?window:globalThis);

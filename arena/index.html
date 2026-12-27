@@ -55,7 +55,8 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
     <p>ББЖМ · ҰБТ · ойындар · тесттер · кітап · денсаулық — <b>бәрі бір сілтемеде</b>. 1–11-сынып.</p>
     <div class="gpick" id="gpick"><span>Сыныбың:</span></div>
     <div class="main">
-      <a href="../app/">⛰️ Оқуды бастау</a>
+      <a href="../sayahat/" id="go1">🧗 Шыңға саяхат</a>
+      <a class="alt" href="../app/">⛰️ Оқуды бастау</a>
       <a class="alt" href="../oiyndar/">🎮 Ойындар</a>
       <a class="alt" href="../">📝 ҰБТ сынағы (140 балл)</a>
     </div>
@@ -66,6 +67,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
   <div class="gmsg" id="gmsg">🔓 Сыныбыңды таңда — саған керек бөлімдер ғана ашылады. Мұғалімге — «Бәрі».</div>
   <h2>🎓 Оқушыға <small>телефоннан да, компьютерден де</small></h2>
   <div class="grid">
+    <a data-g="1-11" class="c new" href="../sayahat/"><span class="i">🧗</span><span><b>Шыңға саяхат</b><small>аялдамада 5 есеп · қызық білім карточкасы · күн жұмбағы</small></span></a>
     <a data-g="1-11" class="c" href="../app/"><span class="i">⛰️</span><span><b>Бір бағдарлама</b><small>ББЖМ 5–9-сынып, ҰБТ, лента, кітап, нәтижелерім</small></span></a>
     <a data-g="5-9" class="c" href="../app/#bbzhm"><span class="i">📘</span><span><b>ББЖМ-ға дайындық</b><small>61 параграф · қате кетсе — оқулықтың сол беті</small></span></a>
     <a data-g="10-11" class="c" href="../app/#ubt"><span class="i">🎓</span><span><b>ҰБТ математика</b><small>16 тақырып + аралас сынақ</small></span></a>
@@ -83,6 +85,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
   <h2>🎮 Ойындар <small>сыныпта, интерактивті тақтада</small></h2>
   <div class="grid">
     <a data-g="1-11" class="c" href="../oiyndar/"><span class="i">🏆</span><span><b>Білім Арена ойындары</b><small>Жылдам жарыс, Жануарлар бәйгесі, Арқан тартыс, Жұбын тап</small></span></a>
+    <a data-g="1-11" class="c new" href="../taqta/"><span class="i">♟️</span><span><b>Шахмат пен дойбы</b><small>досыңмен бір экранда, екі телефоннан немесе турнирде</small></span></a>
     <a data-g="4-11" class="c" href="../telefon/"><span class="i">📱</span><span><b>Телефон жарысы</b><small>QR арқылы кір · тірі бәйге · жеңімпаздар</small></span></a>
     <a data-g="9-11" class="c" href="../shyrsha/ekran.html"><span class="i">🎄</span><span><b>Біздің шырша</b><small>QR арқылы селфи · үлкен экран · сыйлық иесі</small></span></a>
     <a data-g="4-11" class="c" href="../shapalaq/ekran.html"><span class="i">👏</span><span><b>Шапалақ бәйгесі</b><small>Микрофонға шапалақ ұр · атың шабады · жеңімпаздар</small></span></a>
@@ -99,6 +102,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
   <h2>👩‍🏫 Мұғалімге</h2>
   <div class="grid">
     <a data-g="t" class="c" href="../baqylau/mugalim.html"><span class="i">📊</span><span><b>Мұғалім панелі</b><small>тірі нәтиже, Excel, апта үздіктері</small></span></a>
+    <a data-g="t" class="c new" href="../taqta/ekran.html"><span class="i">🏆</span><span><b>Шахмат-дойбы турнирі</b><small>QR тіркеу, автоматты жұптау, тірі тақталар, кесте</small></span></a>
     <a data-g="t" class="c" href="../traektoriya/"><span class="i">🧭</span><span><b>Траектория құрастырушы</b><small>«бағдаршам» картасы, 4 апталық жоспар</small></span></a>
     <a data-g="t" class="c" href="../osim/"><span class="i">📈</span><span><b>Өсім өлшеуіші</b><small>бастапқы → қайта тексеру, ⟨g⟩</small></span></a>
     <a data-g="t" class="c" href="../kelisim/"><span class="i">✍️</span><span><b>Ата-ана келісімі</b><small>онлайн, қазақша / ўзбекча</small></span></a>
@@ -128,6 +132,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
   var all=document.createElement("button");all.textContent="Бәрі";all.dataset.v="all";pick.appendChild(all);
   pick.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=b.dataset.v;if(v!=="all"){A.cls=v;try{localStorage.setItem(K,JSON.stringify(A));}catch(_){}}apply(v);});
   apply(A.cls?String(A.cls):"all");
+  try{if(Object.keys((JSON.parse(localStorage.getItem("shyn140_sayahat"))||{}).st||{}).length)document.getElementById("go1").textContent="🧗 Саяхатты жалғастыру";}catch(e){}
 })();
 </script>
 <script src="../assets/densaulyq.js"></script>

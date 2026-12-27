@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<title>Шыңға саяхат — математика жолы, 1–11-сынып · Білім Арена</title>
+<link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/sayahat/">
+<meta name="author" content="Юлдашев Кадыржан Фазылович">
+<meta name="description" content="Шыңға саяхат: 1–11-сынып математикасы тау соқпағымен. Әр аялдамада 5 есеп, шешу жолы, қызық білім карточкасы және күн жұмбағы.">
+<style>
+:root{--navy:#0b1530;--ink:#0f1b3d;--mut:#5b6a88;--line:#dfe5f0;--gold:#f5b841;--grn:#157f4b;--red:#c22f38}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fc;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:620px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.top .w{display:flex;align-items:center;gap:10px}
+.top a{color:#fff;text-decoration:none;font-weight:700;padding:8px 4px}
+.top b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top select{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 10px;background:#24345f;color:#fff}
+.today{padding:16px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.today h1{font-size:22px;margin:0 0 2px}
+.today p{margin:0 0 12px;color:var(--mut)}
+.mh{font-size:17px;margin:18px 0 8px}
+.today .btn{margin-top:0}
+.ms{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ms button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:#f3f6fc;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-weight:600}
+.ms i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #aab6cf;display:grid;place-items:center;font-weight:900;font-size:14px}
+.ms .d{background:#eaf7f0;border-color:#b5dfc8}.ms .d i{background:var(--grn);border-color:var(--grn);color:#fff}
+.ms span{flex:1}.ms em{font-style:normal;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.tq{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px;border-radius:14px;background:#f0dfbd;color:#2a1c12;text-decoration:none}.tq span{font-size:32px;line-height:1}.tq small{display:block;font-weight:500;font-size:14px}
+.wk{display:flex;justify-content:space-between;margin-top:14px}
+.wk div{text-align:center;font-size:12px;color:var(--mut)}
+.wk u{display:block;text-decoration:none;width:30px;height:30px;border-radius:50%;background:#e8edf6;margin:0 auto 3px;line-height:30px}
+.wk .on u{background:var(--gold)}.wk .now{color:var(--ink);font-weight:800}
+/* тау */
+.mt{position:relative;overflow:hidden;background:linear-gradient(#0d1838 0,#27488d 22%,#7aa7dc 46%,#cfe3ee 62%,#a9cf9c 74%,#4f8f5c 100%)}
+.mt svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.path{position:relative;max-width:480px;margin:0 auto}
+.path svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#e7ecf6;color:#50607f;font-weight:900;font-size:22px;padding:0;box-shadow:0 5px 0 rgba(11,21,48,.28)}
+.st.ok{background:var(--gold);color:#14213d}
+.st.cur{background:#fff;color:var(--ink);border-color:var(--gold);width:78px;height:78px;font-size:34px}
+.st.asu{border-radius:20px}
+.st:active{transform:translate(-50%,-45%);box-shadow:0 2px 0 rgba(11,21,48,.28)}
+.lb{position:absolute;transform:translate(0,-50%);width:max-content;max-width:min(150px,36vw);font-size:14px;font-weight:700;line-height:1.25;background:#ffffffeb;border-radius:10px;padding:7px 9px;color:var(--ink)}
+.lb.l{transform:translate(-100%,-50%);text-align:right}
+.lb small{display:block;color:#8a5b00;font-size:14px;letter-spacing:1px}
+.sum{position:absolute;left:50%;top:26px;transform:translateX(-50%);text-align:center;color:#fff;width:90%}
+.sum b{display:block;font-size:21px}.sum span{font-size:44px;line-height:1.1}
+.cards{padding:20px 14px 90px}
+.cards h2{margin:0 0 2px;font-size:20px}.cards p{margin:0 0 12px;color:var(--mut)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.cg button{aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:32px;padding:0}
+.cg button:disabled{background:#e8edf6;color:#8793ad;font-size:20px;font-weight:800;cursor:default}
+/* есеп экраны */
+.ov{position:fixed;inset:0;z-index:50;background:#f3f6fc;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+.qh{display:flex;align-items:center;gap:12px}
+.x{border:0;background:#e3e9f4;border-radius:12px;width:44px;height:44px;font-size:20px;flex:none}
+.bar{flex:1;height:14px;background:#dde4f0;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.tp{color:var(--mut);font-weight:600;margin:18px 0 6px;font-size:15px}
+.q{font-size:clamp(21px,5.6vw,28px);font-weight:800;line-height:1.3;margin:0 0 18px;overflow-wrap:anywhere}
+.op{display:grid;gap:10px}
+.op button{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:14px 16px;font-size:19px;font-weight:700;text-align:left;min-height:56px;overflow-wrap:anywhere}
+.op button.y{background:#e2f5ea;border-color:var(--grn)}.op button.n{background:#fdeaeb;border-color:var(--red)}
+.op button:disabled{cursor:default;color:var(--ink);opacity:1}.op button.out{opacity:.35}
+.ex{margin-top:16px;border-radius:14px;padding:14px;background:#e2f5ea}.ex.bad{background:#fff1d6}
+.ex b{display:block;font-size:18px;margin-bottom:4px}.ex p{margin:0;font-size:17px;overflow-wrap:anywhere}
+.btn{border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:18px;width:100%;margin-top:12px;background:var(--gold);color:#14213d}
+.btn.s{background:#e3e9f4}.lnk{border:0;background:none;color:#2457b8;font-weight:700;padding:14px 0;text-decoration:underline}
+.end{text-align:center;padding-top:7vh}.end .s3{font-size:52px;letter-spacing:6px}.end h2{font-size:27px;margin:8px 0}.end p{font-size:17px;margin:6px 0}
+.off{filter:grayscale(1);opacity:.3}
+.fact{background:var(--navy);color:#fff;border-radius:20px;padding:22px 18px;margin:18px 0 6px;text-align:left}
+.fact span{font-size:48px;line-height:1}.fact h3{margin:8px 0 6px;font-size:21px;color:#ffd781}.fact p{margin:0;font-size:17px}
+.start{display:grid;place-items:center;min-height:100%;text-align:center}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.gr button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 0;font-size:22px;font-weight:900}
+.cf{position:fixed;top:-14px;width:10px;height:14px;z-index:70;pointer-events:none;animation:cf 2.2s linear forwards}@keyframes cf{to{transform:translateY(108vh) rotate(620deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a href="../arena/">← Білім Арена</a><b id="hud"></b><select id="gs" aria-label="Сынып"></select></div></header>
+<main id="home">
+  <section class="today"><div class="w"><h1 id="hi"></h1><p id="sub"></p><button class="btn" id="cta"></button><h2 class="mh">Бүгінгі 3 қадам</h2><ul class="ms" id="ms"></ul><div class="wk" id="wk"></div><a class="tq" href="../taqta/"><span>♟️</span><b>Шахмат пен дойбы<small>Есептен соң досыңмен бір партия ойна</small></b></a></div></section>
+  <section class="mt" id="mt"></section>
+  <section class="cards"><div class="w"><h2>Қызық білім жинағы</h2><p id="cc"></p><div class="cg" id="cg"></div></div></section>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" hidden><div class="w" id="bx"></div></div>
+<script src="../oiyndar/mat-topics.js"></script>
+<script src="data.js"></script>
+<script src="../assets/densaulyq.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);},MT=window.MT,D=window.SAYAHAT,HZ=window.SHYN_HEALTH||{busy:function(){}};
+var SK="shyn140_sayahat",AK="shyn140_app",LK="shyn140_lenta";
+function rd(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function today(){return key(new Date());}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var S=rd(SK,{}),A=rd(AK,{});S.st=S.st||{};S.cards=S.cards||[];S.days=S.days||{};
+function day(){var t=today();return S.days[t]=S.days[t]||{ok:0,st:0,pz:0};}
+function saveS(){wr(SK,S);}
+/* Ортақ деректер: сынып, ұпай, қатемен жұмыс дәптері, тақырып нәтижесі — басқа бөлімдермен бірге жүреді */
+function app(f){A=rd(AK,{});["hist","queue","err"].forEach(function(k){A[k]=A[k]||[];});["par","ubt"].forEach(function(k){A[k]=A[k]||{};});A.name=A.name||"";A.cls=A.cls||"";f(A);wr(AK,A);}
+function xp(n){var l=rd(LK,{v:1,xp:0,streak:0,last:"",days:{},topics:{},liked:[],saved:[],mode:"ubt",grade:"",name:"",seen:0,best:0,combo:0,onb:true}),t=today();
+  if(l.last!==t){var y=new Date();y.setDate(y.getDate()-1);l.streak=l.last===key(y)?(l.streak||0)+1:1;l.last=t;}
+  l.xp=(l.xp||0)+n;l.days=l.days||{};l.days[t]=l.days[t]||{xp:0,ok:0,n:0};l.days[t].xp+=n;wr(LK,l);}
+var g=+A.cls||0,stops=[];
+/* Аялдамалар: әр тақырып — аялдама, әр 4 тақырыптан соң — асу (аралас), соңында — шың */
+function build(){stops=[];var ts=MT.TOPICS.filter(function(t){return t.g===g;}),buf=[];
+  ts.forEach(function(t,i){stops.push({id:t.id,n:t.n,ts:[t],k:5});buf.push(t);
+    if(buf.length===4&&ts.length-i>3){stops.push({id:g+"-asu-"+i,n:"Асу: аралас 6 есеп",ts:buf,k:6,asu:1});buf=[];}});
+  stops.push({id:g+"-shyn",n:"Шың: 8 есеп",ts:ts,k:8,top:1});}
+function stars(s){return S.st[s.id]||0;}
+function cur(){for(var i=0;i<stops.length;i++)if(!stars(stops[i]))return i;return -1;}
+
+function home(){
+  HZ.busy(false);$("ov").hidden=true;document.body.style.overflow="";
+  if(!g){pickGrade();return;}
+  build();var d=day(),c=cur(),done=stops.filter(stars).length;
+  $("hud").textContent="⭐ "+stops.reduce(function(s,x){return s+stars(x);},0)+" / "+stops.length*3;
+  $("gs").value=g;
+  $("hi").textContent=c<0?g+"-сынып шыңы бағындырылды!":done?"Саяхатыңды жалғастыр":"Шыңға жол осы жерден басталады";
+  $("sub").textContent=c<0?"Енді әр аялдамада 3 жұлдызға жетіп көр.":g+"-сынып шыңына дейін "+(stops.length-done)+" аялдама қалды.";
+  var L=[["Бір аялдамадан өт",d.st?1:0,1,function(){play(stops[c<0?weak():c]);}],["10 есепті дұрыс шығар",Math.min(10,d.ok),10,function(){play(stops[c<0?weak():c]);}],["Күн жұмбағын шеш",d.pz?1:0,1,puzzle]];
+  var go=stops[c<0?weak():c];$("cta").textContent=(done?"Жалғастыру: ":"Бастау: ")+go.n;$("cta").onclick=function(){play(go);};
+  $("ms").textContent="";
+  L.forEach(function(m){var li=el("li"),b=el("button",m[1]>=m[2]?"d":"");b.appendChild(el("i","",m[1]>=m[2]?"✓":""));b.appendChild(el("span","",m[0]));b.appendChild(el("em","",m[1]+" / "+m[2]));b.onclick=m[3];li.appendChild(b);$("ms").appendChild(li);});
+  var w=$("wk"),n=new Date(),dw=(n.getDay()+6)%7;w.textContent="";
+  ["Дс","Сс","Ср","Бс","Жм","Сн","Жс"].forEach(function(x,i){var q=new Date(n);q.setDate(n.getDate()-dw+i);var v=S.days[key(q)],on=v&&(v.ok||v.pz),e=el("div",(on?"on ":"")+(i===dw?"now":""));e.appendChild(el("u","",on?"✓":""));e.appendChild(document.createTextNode(x));w.appendChild(e);});
+  mountain(c);cards();
+}
+function weak(){var b=0;stops.forEach(function(s,i){if(stars(s)<stars(stops[b]))b=i;});return b;}
+function mountain(c){
+  var N=stops.length,ST=112,TOP=190,H=TOP+N*ST+20,m=$("mt");m.textContent="";m.style.height=H+"px";
+  var X=[30,56,70,44],pt=stops.map(function(s,i){return{x:s.top?50:X[i%4],y:H-80-i*ST};});
+  var r=7,bg='<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+  for(var i=0;i<40;i++){r=(r*137+31)%997;bg+='<ellipse cx="'+(r%100)+'" cy="'+(r%17)+'" rx=".28" ry="'+(110/H).toFixed(3)+'" fill="#fff" opacity=".7"/>';}
+  bg+='<path d="M0 52 12 44 20 47 34 33 41 36 50 '+(17000/H).toFixed(1)+' 60 33 66 31 82 45 90 42 100 50V100H0Z" fill="#46699f" opacity=".55"/><path d="M0 70 26 63 48 68 74 60 100 67V100H0Z" fill="#5f9a78" opacity=".75"/><path d="M0 86 30 81 62 85 100 80V100H0Z" fill="#3a7449"/></svg>';
+  m.innerHTML=bg;
+  var p=el("div","path");p.style.height=H+"px";
+  var dd="M"+pt.map(function(q,i){if(!i)return q.x+" "+q.y;var a=pt[i-1];return "C"+a.x+" "+(a.y-ST/2)+" "+q.x+" "+(q.y+ST/2)+" "+q.x+" "+q.y;}).join(" ").replace(/^M?/,"");
+  p.innerHTML='<svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+dd+'" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="3 13" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/></svg>';
+  var sm=el("div","sum");sm.appendChild(el("span","",c<0?"🏆":"🚩"));sm.appendChild(el("b","",g+"-сынып шыңы"));p.appendChild(sm);
+  stops.forEach(function(s,i){var q=pt[i],k=stars(s),b=el("button","st"+(k?" ok":"")+(i===c?" cur":"")+(s.asu||s.top?" asu":""),i===c?"🧗":s.top?"🚩":s.asu?"⛺":String(i+1-stops.slice(0,i).filter(function(z){return z.asu;}).length));
+    b.style.left=q.x+"%";b.style.top=q.y+"px";b.setAttribute("aria-label",s.n+", "+k+" жұлдыз");b.onclick=function(){(k||i===c||c<0)?play(s):ahead(s,stops[c]);};p.appendChild(b);
+    var l=el("div","lb"+(q.x>50?" l":""),s.n);if(k){l.appendChild(el("small","","★★★".slice(0,k)+"☆☆☆".slice(k)));}
+    l.style.top=q.y+"px";l.style.left="calc("+q.x+"% "+(q.x>50?"- 46px":"+ 46px")+")";p.appendChild(l);});
+  m.appendChild(p);
+}
+function cards(){$("cc").textContent=S.cards.length+" / "+D.CARDS.length+" карточка. Әр өткен аялдама жаңасын ашады.";var c=$("cg");c.textContent="";
+  D.CARDS.forEach(function(x,i){var h=S.cards.indexOf(i)>=0,b=el("button","",h?x[0]:"?");b.disabled=!h;b.setAttribute("aria-label",h?x[1]:"Ашылмаған карточка");b.onclick=function(){var o=open();o.appendChild(fact(i));o.appendChild(btn("Жабу",home));};c.appendChild(b);});}
+function fact(i){var x=D.CARDS[i],f=el("div","fact");f.appendChild(el("span","",x[0]));f.appendChild(el("h3","",x[1]));f.appendChild(el("p","",x[2]));return f;}
+function open(){$("ov").hidden=false;$("ov").scrollTop=0;document.body.style.overflow="hidden";$("bx").textContent="";return $("bx");}
+function btn(t,f,s){var b=el("button","btn"+(s?" s":""),t);b.onclick=f;return b;}
+function pickGrade(){var o=open(),e=el("div","end");e.appendChild(el("div","s3","🏔️"));e.appendChild(el("h2","","Шыңға саяхат"));e.appendChild(el("p","","Нешінші сыныпта оқисың?"));var r=el("div","gr");
+  for(var i=1;i<=11;i++)(function(i){var b=el("button","",i);b.onclick=function(){setG(i);};r.appendChild(b);})(i);e.appendChild(r);o.appendChild(e);}
+function setG(v){g=+v;app(function(a){a.cls=String(g);});home();window.scrollTo(0,0);}
+function ahead(s,c){var o=open(),e=el("div","end");e.appendChild(el("div","s3","⛰️"));e.appendChild(el("h2","",s.n));e.appendChild(el("p","","Бұл аялдама әлі алда. Тақырыпты білсең, бірден бастай бер."));e.appendChild(btn("Кезегіммен: "+c.n,function(){play(c);}));e.appendChild(btn("Осыны бастау",function(){play(s);},1));e.appendChild(btn("Картаға қайту",home,1));o.appendChild(e);}
+
+/* ---------- аялдама: 5 есеп, қате кетсе соңында ұқсас есеп ---------- */
+var T;
+function mk(t,seen){for(var i=0;i<25;i++){var q=MT.make(t);if(q&&!seen[q.q]){seen[q.q]=1;return{t:t,q:q.q,a:q.a,o:sh([q.a].concat(q.o.slice(0,3))),e:q.e||""};}}return null;}
+function play(s){HZ.busy(true);var seen={},Q=[],o=sh(s.ts);for(var i=0;i<s.k;i++){var q=mk(o[i%o.length],seen);if(q)Q.push(q);}T={s:s,Q:Q,n:Q.length,i:0,ok:0,fix:0,bad:0,seen:seen,err:[]};ask();}
+function ask(){var q=T.Q[T.i],o=open(),h=el("div","qh"),x=el("button","x","✕");x.setAttribute("aria-label","Картаға қайту");x.onclick=function(){if(T.err.length)notes();home();};h.appendChild(x);var b=el("div","bar"),f=el("i");f.style.width=T.i/T.Q.length*100+"%";b.appendChild(f);h.appendChild(b);o.appendChild(h);
+  o.appendChild(el("div","tp",(q.re?"Ұқсас есеп: қатеңді түзет. ":"")+q.t.n));o.appendChild(el("p","q",q.q));
+  var g0=el("div","op");q.o.forEach(function(v){var z=el("button","",v);z.dataset.v=v;z.onclick=function(){answer(q,v,g0);};g0.appendChild(z);});o.appendChild(g0);
+  if(q.o.length>3){var hb=el("button","lnk","Кеңес: екі қате нұсқаны алып таста");hb.id="hb";hb.onclick=function(){sh([].filter.call(g0.children,function(z){return z.dataset.v!==q.a;})).slice(0,2).forEach(function(z){z.disabled=true;z.className="out";});q.h=1;hb.remove();};o.appendChild(hb);}}
+function answer(q,v,g0){var ok=v===q.a;[].forEach.call(g0.children,function(z){z.disabled=true;if(z.dataset.v===q.a)z.className="y";else if(z.dataset.v===v)z.className="n";});if($("hb"))$("hb").remove();
+  var e=el("div","ex"+(ok?"":" bad"));
+  if(ok){day().ok++;if(q.re)T.fix++;else{T.ok++;if(q.h)T.hint=1;}saveS();xp(q.h||q.re?5:10);}
+  else{if(!q.re){T.err.push({q:q,v:v});}var r=T.bad<3&&mk(q.t,T.seen);if(r){r.re=1;T.Q.push(r);}T.bad++;}
+  e.appendChild(el("b","",ok?(q.re?"Түзеттің!":["Дұрыс!","Жарайсың!","Дәл таптың!"][T.i%3]):"Дұрыс жауабы: "+q.a));e.appendChild(el("p","",q.e));e.setAttribute("role","status");
+  $("bx").appendChild(e);var n=btn("Әрі қарай",function(){T.i++;T.i<T.Q.length?ask():finish();});$("bx").appendChild(n);n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"});}
+function notes(){var t=Date.now();app(function(a){T.err.forEach(function(x){if(a.err.some(function(e){return e.q===x.q.q;}))return;a.err.unshift({t:t,test:"Шыңға саяхат: "+T.s.n,q:x.q.q,o:x.q.o,a:x.q.a,s:x.q.e,your:x.v,pass:true,src:{kind:"par",g:x.q.t.g,b:x.q.t.b,n:x.q.t.n}});});a.err=a.err.slice(0,400);});T.err=[];}
+function finish(){
+  var s=T.s,l=T.n-T.ok,k=l===0?(T.hint?2:3):l===1?2:l===2||T.ok+T.fix>=T.n?1:0,first=!stars(s),c0=null;
+  notes();
+  if(!s.asu&&!s.top)app(function(a){var t=s.ts[0],kk=t.g+"|"+t.b+"|"+t.n,p=a.par[kk]||{best:0,n:0},pc=Math.round(T.ok/T.n*100);p.best=Math.max(p.best,pc);p.last=pc;p.n++;a.par[kk]=p;});
+  if(k){S.st[s.id]=Math.max(stars(s),k);day().st++;if(first){var left=D.CARDS.map(function(_,i){return i;}).filter(function(i){return S.cards.indexOf(i)<0;});if(left.length){c0=left[0];S.cards.push(c0);}}saveS();}
+  var o=open(),e=el("div","end");
+  if(k){var r=el("div","s3");for(var i=0;i<3;i++)r.appendChild(el("span",i<k?"":"off","⭐"));e.appendChild(r);}else e.appendChild(el("div","s3","🧗"));
+  e.appendChild(el("h2","",s.top&&k?g+"-сынып шыңы сенікі!":k===3?"Мінсіз өттің!":k?"Аялдамадан өттің!":"Сәл қалды, тағы бір көр"));
+  e.appendChild(el("p","","Бірден дұрыс: "+T.ok+" / "+T.n+(T.fix?". Түзетілген қате: "+T.fix:"")));
+  if(l)e.appendChild(el("p","","Қате есептер «Қатемен жұмыс дәптеріңе» түсті."));
+  if(c0!=null){e.appendChild(fact(c0));}
+  var c=cur(),nx=c>=0?stops[c]:null;
+  if(!k)e.appendChild(btn("Қайта көру",function(){play(s);}));
+  else if(nx)e.appendChild(btn("Келесі: "+nx.n,function(){HZ.busy(false);play(nx);}));
+  if(k&&k<3)e.appendChild(btn("3 жұлдызға қайталау",function(){play(s);},1));
+  if(s.top&&k)e.appendChild(btn("Достарыма айту (WhatsApp)",function(){window.open("https://wa.me/?text="+encodeURIComponent("Мен Білім Аренада "+g+"-сынып шыңына шықтым! 🏔️ Сен де шығып көр: https://mahsat836-svg.github.io/shyn140/sayahat/"),"_blank");},1));
+  e.appendChild(btn("Картаға қайту",function(){home();toCur();},1));o.appendChild(e);if(k>1||s.top&&k)conf();HZ.busy(false);}
+function toCur(){var b=document.querySelector(".st.cur");if(b)b.scrollIntoView({block:"center"});}
+/* ---------- күн жұмбағы ---------- */
+function puzzle(){var L=D.PUZ.filter(function(p){return g>4||p.k;}),n=new Date(),dn=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),p=L[dn%L.length],o=open();
+  var h=el("div","qh"),x=el("button","x","✕");x.setAttribute("aria-label","Картаға қайту");x.onclick=home;h.appendChild(x);h.appendChild(el("b","","Күн жұмбағы"));o.appendChild(h);
+  var q=el("p","q",p.q);q.style.marginTop="22px";o.appendChild(q);var g0=el("div","op"),was=day().pz;
+  function fin(v){[].forEach.call(g0.children,function(z){z.disabled=true;if(z.dataset.v===p.a)z.className="y";});var e=el("div","ex");e.appendChild(el("b","",was?"Бүгінгі жұмбақ шешілген":"Таптың!"));e.appendChild(el("p","",p.e));o.appendChild(e);o.appendChild(el("p","tp","Ертең жаңа жұмбақ шығады."));o.appendChild(btn("Картаға қайту",home));}
+  sh(p.o).forEach(function(v){var z=el("button","",v);z.dataset.v=v;z.onclick=function(){if(v===p.a){day().pz=1;saveS();xp(15);conf();fin(v);}else{z.disabled=true;z.className="n";if(!$("pzh")){var t=el("p","tp","Бұл емес. Шартын баяу қайта оқып, тағы ойлан.");t.id="pzh";t.setAttribute("role","status");o.appendChild(t);}}};g0.appendChild(z);});
+  o.appendChild(g0);if(was)fin();}
+function conf(){for(var i=0;i<24;i++){var c=el("div","cf");c.style.left=Math.random()*100+"vw";c.style.background=["#f5b841","#1fa463","#2f6fdb","#e5484d"][i%4];c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);(function(c){setTimeout(function(){c.remove();},3200);})(c);}}
+for(var i=1;i<=11;i++){var op=el("option","",i+"-сынып");op.value=i;$("gs").appendChild(op);}
+$("gs").onchange=function(){setG(this.value);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ov").hidden&&g){if(T&&T.err.length)notes();home();}});
+home();
+})();
+</script>
+</body>
+</html>
