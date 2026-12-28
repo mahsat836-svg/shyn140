@@ -33,7 +33,7 @@ let ALL=[],T={h:0,done:[],fin:[],isF:false},heat=true,cur=null;try{T=JSON.parse(
 let best=1e9,off=0,S={g:0,ph:'lobby'},R=[],L=new Map(),goal=50,demo=null,phase='lobby',third=0,shownG=0,seq=0;const now=()=>Date.now()+off;
 async function call(o){if(demo)return demo(o);const ac=new AbortController(),k=setTimeout(()=>ac.abort(),25000),t0=Date.now();try{const r=await(await fetch(API,{method:'POST',credentials:'omit',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,pin})})).json();if(r.now){const rt=Date.now()-t0;if(rt<best*1.15){best=Math.min(best,rt);off=r.now-(t0+rt/2)}}return r}finally{clearTimeout(k)}}
 const COL=['#ffb52e','#58c4ff','#ff7a6b','#8fe07a','#d9a2ff','#ffe27a','#5fe0c4','#ff9fc6','#b9c8ff','#ffa24d'];
-function apply(r,my){if(my!==seq)return;S=r.st;ALL=r.r;R=S.ids&&S.ids.length?ALL.filter(p=>S.ids.includes(p.id)):ALL;R.forEach((p,i)=>{let l=L.get(p.id);if(!l||l.g!==S.g){l={g:S.g,x:0,col:COL[i%10]};L.set(p.id,l)}l.i=i});ros();
+function apply(r,my){if(my!==seq)return;S=r.st;ALL=r.r.filter(p=>!/^aiqai/.test(p.id));R=S.ids&&S.ids.length?ALL.filter(p=>S.ids.includes(p.id)):ALL;R.forEach((p,i)=>{let l=L.get(p.id);if(!l||l.g!==S.g){l={g:S.g,x:0,col:COL[i%10]};L.set(p.id,l)}l.i=i});ros();
  if(S.ph==='run'&&phase!=='run'&&S.g!==shownG)startRace()}
 const save=()=>{try{sessionStorage.shap_t=JSON.stringify(T)}catch(e){}},resetT=()=>{T={h:0,done:[],fin:[],isF:false};save()};
 // келесі кім жарысады: 10-нан топ, бәрі өткен соң — финал
