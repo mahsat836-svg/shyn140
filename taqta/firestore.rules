@@ -1,0 +1,74 @@
+rules_version = '2';
+// «Тақта жарысы» дерекқорының қауіпсіздік ережелері (Firebase → Firestore → Rules).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function inn() { return request.auth != null; }
+    function host() { return inn() && request.auth.token.email == 'mahsat836@gmail.com' && request.auth.token.email_verified == true; }
+
+    // Турнир: оқушы тек оқиды, мұғалім жазады
+    match /t/{id} {
+      allow get: if inn();
+      allow write: if host();
+    }
+    // Тіркелу: әркім тек өзін, тек тіркеу ашық кезде
+    match /p/{uid} {
+      allow get: if inn() && (request.auth.uid == uid || host());
+      allow list, delete: if host();
+      allow create, update: if inn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'c', 't', 'at'])
+        && request.resource.data.n is string && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 18
+        && request.resource.data.c is string && request.resource.data.c.size() <= 8
+        && request.resource.data.at == request.time
+        && get(/databases/$(db)/documents/t/cur).data.st == 'lobby'
+        && get(/databases/$(db)/documents/t/cur).data.id == request.resource.data.t;
+    }
+    // Партия
+    match /g/{g} {
+      function o() { return resource.data; }
+      function n() { return request.resource.data; }
+      function me() { return request.auth.uid; }
+      function seat() { return o().p[0] == me() ? 0 : o().p[1] == me() ? 1 : -1; }
+      function turn() { return o().m.size() % 2; }
+      function win(s) { return s == 0 ? '1' : '0'; }
+      function spent() { return math.max(0, request.time.toMillis() - o().at.toMillis()); }
+      function only(f) { return n().diff(o()).affectedKeys().hasOnly(f); }
+      function done() { return n().done == (n().r != '') && n().w is string && n().w.size() <= 60; }
+      function move(s) {
+        return s == turn() && only(['m', 't', 'at', 'r', 'w', 'o', 'done'])
+          && n().m.size() == o().m.size() + 1
+          && (o().m.size() == 0 || n().m[0:o().m.size()] == o().m)
+          && n().m[o().m.size()].matches('^[a-h1-8qrbn-]{4,40}$')
+          && n().at == request.time && n().t.size() == 2 && n().t[1 - s] == o().t[1 - s]
+          && n().t[s] is int && n().t[s] <= o().t[s] - spent() + 5500 && o().t[s] - spent() > -4000
+          && n().o == -1 && n().r in ['', '=', win(s)];
+      }
+      function finish(s) {
+        return only(['r', 'w', 'o', 'done'])
+          && (n().r == win(1 - s)
+            || (n().r == win(s) && turn() == 1 - s && spent() > o().t[1 - s])
+            || (n().r == '=' && o().o == 1 - s)
+            || (n().r == '' && (n().o == s || (n().o == -1 && o().o == 1 - s))));
+      }
+      function room() {
+        return g.matches('^[0-9]{4}$')
+          && n().keys().hasOnly(['k', 'p', 'n', 'm', 't', 'at', 'r', 'w', 'o', 'on', 'done', 'tr'])
+          && n().k in ['s', 'd'] && (n().p == [me(), ''] || n().p == ['', me()])
+          && n().n.size() == 2 && n().n[0].size() <= 18 && n().n[1].size() <= 18
+          && n().m == [] && n().t.size() == 2 && n().t[0] == n().t[1] && n().t[0] >= 60000 && n().t[0] <= 1800000
+          && n().at == request.time && n().r == '' && n().w == '' && n().o == -1 && n().on == false && n().done == false && n().tr == '';
+      }
+      function enter() {
+        return o().on == false && n().on == true && seat() == -1 && only(['p', 'n', 'at', 'on']) && n().at == request.time
+          && ((o().p[0] == '' && n().p == [me(), o().p[1]] && n().n[1] == o().n[1] && n().n[0].size() <= 18)
+            || (o().p[1] == '' && n().p == [o().p[0], me()] && n().n[0] == o().n[0] && n().n[1].size() <= 18));
+      }
+      allow get: if inn();
+      allow list, delete: if host();
+      allow create: if host() || (inn() && room());
+      allow update: if host()
+        || (inn() && o().r == '' && o().on && seat() >= 0 && done() && (move(seat()) || finish(seat())))
+        || (inn() && o().tr == '' && enter())
+        || (inn() && o().tr == '' && o().at < request.time - duration.value(6, 'h') && room());
+    }
+  }
+}
