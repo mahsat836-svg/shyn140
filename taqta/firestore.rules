@@ -30,7 +30,7 @@ service cloud.firestore {
       function seat() { return o().p[0] == me() ? 0 : o().p[1] == me() ? 1 : -1; }
       function turn() { return o().m.size() % 2; }
       function win(s) { return s == 0 ? '1' : '0'; }
-      function spent() { return math.max(0, request.time.toMillis() - o().at.toMillis()); }
+      function spent() { return request.time > o().at ? request.time.toMillis() - o().at.toMillis() : 0; }
       function only(f) { return n().diff(o()).affectedKeys().hasOnly(f); }
       function done() { return n().done == (n().r != '') && n().w is string && n().w.size() <= 60; }
       function move(s) {
