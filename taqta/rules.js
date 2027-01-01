@@ -72,6 +72,23 @@ function swiss(n,out,R){var L=rank(table(n,R)).filter(function(p){return out.ind
 function robin(n,out,r){var m=n+n%2,a=[],i;for(i=0;i<m;i++)a.push(i<n?i:-1);var fix=a.pop(),k=m-1,L=[];
   function put(x,y){if(x<0||out.indexOf(x)>=0){x=y;y=-1;}if(y>=0&&out.indexOf(y)>=0)y=-1;if(x<0||out.indexOf(x)>=0)return;L.push(y<0?[x,-1,"1"]:[x,y,""]);}
   var o=a.map(function(_,i){return a[(i+r)%k];});r%2?put(fix,o[0]):put(o[0],fix);for(i=1;i<m/2;i++)i%2?put(o[i],o[k-i]):put(o[k-i],o[i]);return L;}
-root.TAQTA={make:function(k){return k==="d"?new Doiby():new Shah();},replay:function(k,ms){var g=this.make(k);for(var i=0;i<ms.length;i++)if(!g.play(ms[i]))return null;return g;},
+/* Шығып қалу жүйесі: ұтылған ойыншы турнирден шығады, тең ойын болса сол екеуі қайта ойнайды.
+ * Серверде бөлек жүйе жоқ: sys "w" және tot 39 болса, осы жүйе (isKo). */
+function isKo(T){return T.sys==="w"&&T.tot===39;}
+function koState(n,out,R){var lost=[],st=[],stage=0,nm=[],i;for(i=0;i<n;i++)lost.push(0);
+  R.forEach(function(r,k){var pv=k?R[k-1]:[],re=k&&r.every(function(g){return pv.some(function(q){return q[2]==="="&&(q[0]===g[0]&&q[1]===g[1]||q[0]===g[1]&&q[1]===g[0]);});});
+    if(!re)stage++;st.push(stage);var e=r.reduce(function(s,g){return s+(g[1]<0?1:2);},0);nm.push(re?"Қайта ойын":e===2?"Финал":e<5?"Жартылай финал":stage+"-тур");
+    r.forEach(function(g){if(g[1]<0)return;if(g[2]==="1")lost[g[1]]=stage;if(g[2]==="0")lost[g[0]]=stage;});});
+  var alive=[];for(i=0;i<n;i++)if(!lost[i]&&out.indexOf(i)<0)alive.push(i);
+  var last=R[R.length-1]||[],re=last.filter(function(g){return g[2]==="="&&alive.indexOf(g[0])>=0&&alive.indexOf(g[1])>=0;});
+  var L=[];for(i=0;i<n;i++)L.push({i:i,lost:lost[i],lv:lost[i]||(out.indexOf(i)>=0?0:1e6)});
+  L.sort(function(a,b){return b.lv-a.lv||a.i-b.i;});L.forEach(function(p,k){p.pl=k&&L[k-1].lv===p.lv?L[k-1].pl:k+1;});
+  return{alive:alive,lost:lost,re:re,nm:nm,rank:L,done:alive.length<2};}
+function ko(n,out,R){var S=koState(n,out,R);if(S.re.length)return S.re.map(function(g){return[g[1],g[0],""];});
+  var T=table(n,R),L=S.alive.map(function(i){return T[i];}),k,j,t;for(k=L.length-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=L[k];L[k]=L[j];L[j]=t;}
+  L.sort(function(a,b){return a.bye-b.bye;});var p=1;while(p<L.length)p*=2;var by=L.splice(0,p-L.length),res=[];
+  for(k=L.length-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=L[k];L[k]=L[j];L[j]=t;}
+  for(k=0;k<L.length;k+=2)res.push(col(L[k],L[k+1]).concat(""));by.forEach(function(b){res.push([b.i,-1,"1"]);});return res;}
+root.TAQTA={isKo:isKo,koState:koState,ko:ko,make:function(k){return k==="d"?new Doiby():new Shah();},replay:function(k,ms){var g=this.make(k);for(var i=0;i<ms.length;i++)if(!g.play(ms[i]))return null;return g;},
   table:table,rank:rank,swiss:swiss,robin:robin};
 })(typeof window!=="undefined"?window:globalThis);

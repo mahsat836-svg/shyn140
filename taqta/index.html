@@ -11,7 +11,7 @@
 <body>
 <header class="top"><a href="../arena/" id="bk">← Білім Арена</a><button id="ex" hidden>✕ Шығу</button><b id="tt"></b></header>
 <main class="w" id="m"></main>
-<script src="chess.js"></script><script src="rules.js"></script><script src="board.js"></script><script src="config.js?v=2"></script>
+<script src="chess.js"></script><script src="rules.js?v=2"></script><script src="board.js"></script><script src="config.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -88,11 +88,11 @@ function seat(){page("Турнир",home);var my=run,sg="",box=add(m,"div"),nt=a
   function show(r){if(!r.ok){nt.textContent=r.error;return;}nt.textContent="";if(r.g){game(r.g,null,seat);return;}var s=JSON.stringify(r);if(s===sg)return;sg=s;
     if(r.st==="none"){box.textContent="";add(box,"h1","","Қазір турнир жоқ");add(box,"p","mut","Мұғалім турнир ашқанда бұл бет өзі жаңарады.");return;}
     if(r.i<0&&r.st==="lobby"){if(box.dataset.f===r.nm)return;box.dataset.f=r.nm;box.textContent="";add(box,"h1","",r.nm);add(box,"p","mut",KN[r.k]+" турнирі. Атыңды жазып, тіркел.");var n=field(box,"Атың",ls("n"),18),c=field(box,"Сыныбың",ls("c"),8),b=btn(box,"Тіркелу",async function(){if(!n.value.trim()){nt.textContent="Атыңды жаз";return;}ls("n",n.value.trim());ls("c",c.value.trim());b.disabled=true;joining=true;var q=await call({a:"join",n:n.value.trim(),c:c.value.trim()});joining=false;if(my!==run)return;b.disabled=false;if(q.ok)box.dataset.f="";show(q);});return;}
-    box.dataset.f="";box.textContent="";add(box,"h1","",r.nm);var me=r.i>=0?r.P[r.i]:null;
-    add(box,"p","msg g",r.st==="end"?"Турнир аяқталды.":r.st==="lobby"?"Тіркелдің! Мұғалім бастағанда партия өзі ашылады.":!me?"Турнир жүріп жатыр. Кестені бақыла.":me[2]?"Турнирден шықтың. Қайта кіру үшін мұғалімге айт.":r.bye?"Бұл турда жұп жетпеді: саған 1 ұпай беріледі, дем ал.":"Партияң аяқталды. Келесі тур басталғанда өзі ашылады.");
+    box.dataset.f="";box.textContent="";add(box,"h1","",r.nm);var me=r.i>=0?r.P[r.i]:null,K=X.isKo(r)?X.koState(r.P.length,r.P.map(function(p,i){return p[2]?i:-1;}).filter(function(i){return i>=0;}),r.R):null,mp=K&&me?K.rank.filter(function(p){return p.i===r.i;})[0]:null,re=K&&K.re.some(function(g){return g[0]===r.i||g[1]===r.i;});
+    add(box,"p","msg g",r.st==="end"?"Турнир аяқталды."+(mp&&mp.pl<4&&mp.lv?" Сен "+mp.pl+"-орын алдың, құттықтаймыз!":""):r.st==="lobby"?"Тіркелдің! Мұғалім бастағанда партия өзі ашылады.":!me?"Турнир жүріп жатыр. Кестені бақыла.":me[2]?"Турнирден шықтың. Қайта кіру үшін мұғалімге айт.":mp&&mp.lost?"Бұл жолы жеңілдің, турнирден шықтың. Ойыныңа рақмет! Қалғандарын осы беттен бақыла.":re?"Тең ойын болды. Қарсыласыңмен қайта ойнайсың, партия өзі ашылады.":K&&K.done?"Сен турнирді жеңдің! Құттықтаймыз!":K&&r.bye?"Бұл турда жұп жетпеді: келесі турға бірден өттің.":K?"Келесі турға өттің! Партия өзі ашылады, бетті жаппа.":r.bye?"Бұл турда жұп жетпеді: саған 1 ұпай беріледі, дем ал.":"Партияң аяқталды. Келесі тур басталғанда өзі ашылады.");
     if(r.st==="lobby"){add(box,"h2","","Тіркелгендер: "+r.P.length);var u=add(box,"ul");r.P.forEach(function(p){add(u,"li","",p[0]+(p[1]?", "+p[1]:""));});return;}
-    add(box,"h2","","Кесте · "+r.R.length+"-тур / "+r.tot);var t=add(box,"table"),h=add(t,"tr");[["Орын"],["Аты"],["Ойын","n"],["Ұпай","n"]].forEach(function(a){add(h,"th",a[1]||"",a[0]);});
-    X.rank(X.table(r.P.length,r.R)).forEach(function(p,i){var q=add(t,"tr",p.i===r.i?"me":r.P[p.i][2]?"x":"");add(q,"td","",i+1);add(q,"td","",r.P[p.i][0]+(r.P[p.i][1]?", "+r.P[p.i][1]:""));add(q,"td","n",p.n);add(q,"td","n",String(p.pt).replace(".",","));});}
+    add(box,"h2","","Кесте · "+(K?K.nm[K.nm.length-1]||"":r.R.length+"-тур / "+r.tot));var t=add(box,"table"),h=add(t,"tr");(K?[["Орын"],["Аты"],["Күйі"]]:[["Орын"],["Аты"],["Ойын","n"],["Ұпай","n"]]).forEach(function(a){add(h,"th",a[1]||"",a[0]);});
+    (K?K.rank:X.rank(X.table(r.P.length,r.R))).forEach(function(p,i){var q=add(t,"tr",p.i===r.i?"me":r.P[p.i][2]||K&&p.lost?"x":"");add(q,"td","",K?p.lost||K.done?p.pl:"":i+1);add(q,"td","",r.P[p.i][0]+(r.P[p.i][1]?", "+r.P[p.i][1]:""));if(K)add(q,"td","",p.lost?"Шықты":r.P[p.i][2]?"Шығарылды":K.done?"Жеңімпаз":"Ойында");else{add(q,"td","n",p.n);add(q,"td","n",String(p.pt).replace(".",","));}});}
   loop();}
 if(new URLSearchParams(location.search).get("t")!==null&&net)seat();else home();
 })();
