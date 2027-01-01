@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<title>Қысқы лига 9–11 · Білім Арена</title>
+<link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/jarys/">
+<meta name="author" content="Юлдашев Кадыржан Фазылович">
+<meta name="description" content="Қысқы демалыстағы математика жарысы: 9–11-сынып, 2–10 қаңтар, күніне 10 есеп, аты-жөнімен кіру, сыныптар сайысы.">
+<style>
+:root{--navy:#0b1530;--ink:#0f1b3d;--mut:#55627f;--line:#dfe5f0;--gold:#f5b841;--grn:#157f4b;--red:#c22f38}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fc}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 0 6px}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:12px}
+header a,header button{color:#fff;text-decoration:none;font-weight:700;background:none;border:0;padding:10px 0}
+.hero{background:linear-gradient(160deg,#0b1530,#27488d);color:#fff;padding:22px 0 26px}
+h1{margin:0;font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:900}h2{font-size:21px;margin:28px 0 10px}
+.hero p{margin:8px 0 0}
+.score{font-size:64px;font-weight:900;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:18px;background:var(--gold);color:#14213d;margin-top:14px;text-align:center;text-decoration:none}
+.btn.s{background:#e3e9f4}.btn:disabled{opacity:.55;cursor:default}
+label{display:block;font-weight:700;margin:14px 0 4px}
+.in{width:100%;min-height:50px;border:2px solid #b8c4da;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
+.days div{background:#fff;border:2px solid var(--line);border-radius:12px;text-align:center;padding:8px 2px;font-size:14px;color:var(--mut)}
+.days b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.days .on{background:#fff4d9;border-color:var(--gold)}.days .now{border-color:var(--ink)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.mut{color:var(--mut)}.err{color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0 0}
+.bar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar span{flex:1;height:12px;background:#dde4f0;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.low{color:var(--red)}
+.q{font-size:clamp(21px,5.6vw,28px);font-weight:800;line-height:1.3;margin:6px 0 18px;overflow-wrap:anywhere}
+.op{display:grid;gap:10px}.op button{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:14px 16px;font-size:19px;font-weight:700;text-align:left;min-height:56px;overflow-wrap:anywhere}
+.op button.sel{border-color:var(--ink);background:#fff4d9}
+.it{background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:12px;padding:12px 14px;margin-top:10px;overflow-wrap:anywhere}.it.n{border-left-color:var(--red)}
+.it p{margin:4px 0 0}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="../arena/" id="hl">← Білім Арена</a><button id="out" hidden>Шығу</button></div></header>
+<main id="app"></main>
+<script src="../baqylau/config.js"></script>
+<script src="../oiyndar/mat-topics.js"></script>
+<script src="league.js"></script>
+<script>
+(() => {
+'use strict';
+const L = window.LIGA, MT = window.MT, A = document.getElementById('app'), $ = i => document.getElementById(i);
+const SK = 'shyn140_liga', QK = 'shyn140_liga_q', URLX = (window.BQ_URL || '').trim();
+const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let S = rd(SK, { cur: '', p: {} }), tm = null;
+const me = () => S.p[S.cur], save = () => wr(SK, S), today = () => L.ymd(new Date());
+const html = h => { clearInterval(tm); A.innerHTML = h; scrollTo(0, 0); };
+
+/* ---- мұғалімнің кестесіне жіберу: интернет болмаса, кезекте тұрады ---- */
+async function post(d) { if (!URLX) return false; try { await fetch(URLX, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }); return true; } catch (e) { return false; } }
+let busy = false;
+async function flush() { if (busy) return; busy = true; try { for (let q = rd(QK, []); q.length; q = rd(QK, [])) { if (!(await post(q[0]))) return false; wr(QK, rd(QK, []).slice(1)); } return true; } finally { busy = false; } }
+function send(d) { wr(QK, [...rd(QK, []), d]); return flush(); }
+addEventListener('online', flush);
+const row = (p, day, x) => ({ id: 'lg-' + day + '-' + L.hash(L.key(p.name, p.cls)).toString(36), name: p.name, cls: p.cls, lv: 'Лига ' + day, subj: L.SUBJ, total: L.N, ...x });
+const stars = () => Object.values(rd('shyn140_dybys', {}).st || {}).reduce((a, b) => a + (+b || 0), 0);
+
+/* ---- 1. Кіру ---- */
+function login() {
+  $('out').hidden = true;
+  html(`<section class="hero"><div class="w"><h1>Қысқы лига 9–11</h1><p>${L.nice(L.START)} – ${L.nice(L.END)}. Күніне 10 есеп, ${L.MIN} минут. Өзің үшін де, сыныбың үшін де ұпай жина.</p></div></section>
+  <div class="w"><form class="box" id="f"><label for="sn">Тегің</label><input class="in" id="sn" maxlength="30" autocomplete="family-name" placeholder="Мысалы: Әлиев"><label for="fn">Атың</label><input class="in" id="fn" maxlength="30" autocomplete="given-name" placeholder="Мысалы: Нұрсұлтан">
+  <div class="two"><div><label for="g">Сыныбың</label><select class="in" id="g"><option value="">Таңда</option><option>9</option><option>10</option><option>11</option></select></div><div><label for="l">Литер</label><select class="in" id="l"><option value="">Таңда</option><option>А</option><option>Ә</option><option>Б</option><option>В</option><option>Г</option></select></div></div>
+  <p class="mut">Аты-жөніңді құжаттағыдай толық жаз. Нәтижең осы атпен мұғалімге барады, кейін өзгерте алмайсың.</p><p class="err" id="er" role="alert"></p><button class="btn">Лигаға кіру</button></form></div>`);
+  $('f').onsubmit = e => { e.preventDefault();
+    const cap = s => s.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()), sn = cap($('sn').value), fn = cap($('fn').value), g = $('g').value, l = $('l').value;
+    if (![sn, fn].every(s => /^[\p{L}][\p{L}' -]+$/u.test(s))) return $('er').textContent = 'Тегің мен атыңды әріппен толық жаз.';
+    if (!g || !l) return $('er').textContent = 'Сыныбың мен литеріңді таңда.';
+    const name = sn + ' ' + fn, cls = g + ' ' + l, k = L.key(name, cls);
+    S.p[k] = S.p[k] || { name, fn, cls, g: +g, r: {}, log: {} }; S.cur = k; save(); home(); };
+}
+
+/* ---- 2. Басты бет ---- */
+function home() {
+  const p = me(); if (!p) return login(); $('out').hidden = false;
+  if (p.live) return p.live.day === today() || p.live.end > Date.now() ? play() : finish();
+  const t = today(), st = stars(), T = L.total(p.r, st), on = L.DAYS.includes(t), did = p.r[t] != null;
+  if (on && st > (p.sb || 0)) { p.sb = st; save(); send(row(p, 'bonus', { lv: 'Лига бонус', score: st, total: 9, status: 'Аяқталды' })); }
+  html(`<section class="hero"><div class="w"><p>${esc(p.name)}, ${esc(p.cls)}</p><div class="score">${T.sum}</div><p>ұпай, ${T.n} раунд өттің</p>
+  ${on && !did ? `<button class="btn" id="go">Бүгінгі раундты бастау</button>` : `<button class="btn" disabled>${t < L.START ? 'Лига ' + L.nice(L.START) + ' күні басталады' : t > L.END ? 'Лига аяқталды' : t === L.END ? 'Соңғы раундты өттің' : 'Келесі раунд ертең ашылады'}</button>`}</div></section>
+  <div class="w"><h2>Раундтар</h2><div class="days">${L.DAYS.map(d => `<div class="${p.r[d] != null ? 'on' : ''} ${d === t ? 'now' : ''}"><b>${T.by[d] ?? '–'}</b>${+d.slice(8)} қаң</div>`).join('')}</div>
+  ${did ? '<button class="btn s" id="rv">Бүгінгі есептердің шешуі</button>' : ''}<button class="btn s" id="pr">Жаттығу раунды (ұпайсыз)</button>
+  <div class="box"><h2 style="margin-top:0">Бонус: «Дыбыс ізімен»</h2><p style="margin:0">Үш ситуациялық есептің әр жұлдызына 5 ұпай, ең көбі 45. Қазір: ${T.bonus} ұпай.</p><a class="btn s" href="../dybys/">Бонус тапсырмаға өту</a></div>
+  <div class="box"><h2 style="margin-top:0">Ереже</h2><ul><li>Әр дұрыс жауап 10 ұпай. 10-нан 10 болса, тағы 20 ұпай.</li><li>Күнді үзбей қатыссаң, әр келесі күнге 5 ұпай қосылады.</li><li>Күніне бір-ақ рет тапсырасың. Өтіп кеткен күнді қайтара алмайсың.</li><li>Сыныптастарыңмен тақырыбың бірдей, бірақ сандары бөлек. Жауап көшіру көмектеспейді.</li><li>Тест кезінде беттен шықсаң, мұғалімге көрінеді.</li><li>Сынып ұпайы: сыныптағы үздік 5 оқушының орташа ұпайы. Достарыңды шақыр!</li></ul></div>
+  <button class="btn s" id="wa">Сыныптастарымды шақыру (WhatsApp)</button><p class="mut" id="qs" role="status" style="padding-bottom:40px"></p></div>`);
+  if ($('go')) $('go').onclick = () => begin(t, false);
+  if ($('rv')) $('rv').onclick = () => review(p.log[t], t);
+  $('pr').onclick = () => begin(t, true);
+  $('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(`Мен «Қысқы лига 9–11» жарысындамын: ${T.sum} ұпай. ${p.cls} сыныбы үшін сен де қосыл!\nhttps://mahsat836-svg.github.io/shyn140/jarys/`), '_blank');
+  note();
+}
+async function note() { if (!rd(QK, []).length) return; await flush(); if ($('qs')) $('qs').textContent = rd(QK, []).length ? 'Интернет жоқ. Нәтижең сақталды, байланыс шыққанда осы бетті аш, сонда мұғалімге жіберіледі.' : 'Нәтижең мұғалімге жіберілді.'; }
+
+/* ---- 3. Раунд ---- */
+function begin(day, pr) {
+  const p = me(), now = Date.now();
+  p.live = { day, pr, seed: pr ? 'pr' + now : L.key(p.name, p.cls), t0: now, end: now + L.MIN * 60000, ans: [], out: 0 }; 
+  if (!save()) { p.live = null; A.querySelector('#qs').textContent = 'Браузер жадты жауып тұр. Жеке (инкогнито) режимнен шығып, қайта кір.'; return; }
+  if (!pr) send(row(p, day, { status: 'Басталды' }));
+  play();
+}
+const qsOf = (p, v) => L.round(MT, p.g, v.day, v.seed);
+function play() {
+  const p = me(), v = p.live, Q = qsOf(p, v), i = v.ans.length;
+  if (i >= Q.length || Date.now() >= v.end) return finish();
+  const q = Q[i]; $('out').hidden = true;
+  html(`<div class="w"><div class="bar"><b>${i + 1} / ${Q.length}</b><span><i style="width:${i / Q.length * 100}%"></i></span><b id="tm"></b></div><p class="mut" style="margin:0">${v.pr ? 'Жаттығу. ' : ''}${esc(q.t)}</p><p class="q">${esc(q.q)}</p><div class="op">${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div><button class="btn" id="nx" disabled>Жауап беру</button></div>`);
+  let sel = null; A.querySelectorAll('.op button').forEach(b => b.onclick = () => { sel = q.o[b.dataset.k]; A.querySelectorAll('.op button').forEach(x => x.classList.toggle('sel', x === b)); $('nx').disabled = false; });
+  $('nx').onclick = () => { if (sel == null) return; v.ans.push(sel); save(); play(); };
+  const tick = () => { const s = Math.max(0, Math.round((v.end - Date.now()) / 1000)); $('tm').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('tm').className = s < 60 ? 'low' : ''; if (!s) finish(); };
+  tick(); tm = setInterval(tick, 500);
+}
+document.addEventListener('visibilitychange', () => { const p = me(); if (document.hidden && p && p.live) { p.live.out++; save(); } });
+function finish() {
+  clearInterval(tm); const p = me(), v = p.live, Q = qsOf(p, v), ok = Q.filter((q, i) => v.ans[i] === q.a).length, sec = Math.round((Math.min(Date.now(), v.end) - v.t0) / 1000), log = { ans: v.ans, seed: v.seed, day: v.day };
+  p.live = null;
+  if (!v.pr && p.r[v.day] == null) { p.r[v.day] = ok; p.log[v.day] = log;
+    send(row(p, v.day, { status: 'Аяқталды', score: ok, sec, reason: v.out ? 'беттен шықты: ' + v.out : '', detail: Q.map((q, i) => (i + 1) + (v.ans[i] === q.a ? '+' : '−')).join(' ') })).then(() => note()); }
+  save(); review(log, v.day, ok, v.pr);
+}
+function review(log, day, ok, pr) {
+  const p = me(), Q = qsOf(p, log); ok = ok ?? p.r[day];
+  html(`<section class="hero"><div class="w"><div class="score">${ok} / ${Q.length}</div><p>${pr ? 'Жаттығу раунды, ұпай қосылмайды.' : `${L.nice(day)} раунды: ${L.total(p.r, 0).by[day]} ұпай.`}</p><button class="btn" id="hm">Басты бетке</button></div></section><div class="w"><p class="mut" id="qs" role="status"></p><h2>Шешулері</h2>${Q.map((q, i) => { const y = log.ans[i] === q.a; return `<div class="it ${y ? '' : 'n'}"><b>${i + 1}. ${esc(q.q)}</b><p>${y ? 'Дұрыс: ' + esc(q.a) : (log.ans[i] == null ? 'Жауап берілмеген' : 'Сенің жауабың: ' + esc(log.ans[i])) + '. Дұрысы: ' + esc(q.a)}</p><p class="mut">${esc(q.e)}</p></div>`; }).join('')}<div style="height:40px"></div></div>`);
+  $('out').hidden = false; $('hm').onclick = home;
+}
+$('out').onclick = () => { const p = me(); if (p && p.live) return; S.cur = ''; save(); login(); };
+home(); flush();
+})();
+</script>
+</body>
+</html>

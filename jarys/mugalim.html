@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Қысқы лига: рейтинг (мұғалімге) · Білім Арена</title>
+<style>
+:root{--ink:#0f1b3d;--mut:#55627f;--line:#dfe5f0;--gold:#f5b841;--red:#c22f38}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f3f6fc}
+header{background:#0b1530;color:#fff;padding:18px 0}.w{max-width:1100px;margin:0 auto;padding:0 16px}
+h1{margin:0;font-size:30px;line-height:1.1}h2{font-size:21px;margin:26px 0 10px}header p{margin:6px 0 0;color:#cfd8ee}
+button,select{font:inherit;min-height:44px;border-radius:10px;padding:8px 14px;border:1px solid #b8c4da;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+.p{background:var(--gold);border-color:var(--gold)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.cl{display:grid;gap:8px}.cl div{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700}
+.cl span{background:#dde4f0;border-radius:8px;overflow:hidden;height:26px}.cl i{display:block;height:100%;background:var(--gold)}
+.t{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}th:nth-child(2),td:nth-child(2),td:last-child,th:last-child{text-align:left}
+td b{font-size:18px}.mut{color:var(--mut)}.bad{color:var(--red);font-size:14px}
+textarea{width:100%;min-height:260px;font:inherit;border:1px solid #b8c4da;border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Қысқы лига: рейтинг</h1><p id="st" role="status">Жүктелуде…</p></div></header>
+<main class="w">
+<div class="row"><select id="fg" aria-label="Сынып"><option value="">9–11-сынып түгел</option><option value="9">9-сынып</option><option value="10">10-сынып</option><option value="11">11-сынып</option></select><button id="re">Жаңарту</button></div>
+<h2>Сыныптар сайысы</h2><p class="mut">Әр сыныптың үздік 5 оқушысының орташа ұпайы. Қатысқаны 5-ке жетпесе, жетпеген орынға 0 саналады.</p><div class="cl" id="cl"></div>
+<h2>Оқушылар</h2><div class="t"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<h2>WhatsApp-қа дайын хабарлама</h2><div class="row" style="margin:0 0 10px"><button class="p" id="cp">Көшіру</button><span id="cs" role="status"></span></div><textarea id="tx" aria-label="Хабарлама мәтіні"></textarea>
+<p class="mut" style="padding-bottom:30px">Ұпайға серверге бірінші түскен нәтиже ғана кіреді. Раунд күнінен бұрын келген нәтиже (телефон сағаты өзгертілген) саналмайды.</p>
+</main>
+<script src="../baqylau/config.js"></script>
+<script src="league.js"></script>
+<script>
+(() => {
+'use strict';
+const L = window.LIGA, $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cfg = (() => { try { return JSON.parse(localStorage.getItem('bq-teacher')) || {}; } catch (e) { return {}; } })();
+const url = window.BQ_URL || cfg.url, key = window.BQ_KEY || cfg.key;
+let P = [];
+/* жол: [t, id, name, cls, lv, subj, score, total, grade, status, reason, sec, detail] */
+function build(rows) {
+  const m = new Map(), R = rows.filter(r => r[5] === L.SUBJ).sort((a, b) => a[0] - b[0]);
+  for (const [t, , name, cls, lv, , score, , , status, reason, sec] of R) {
+    const k = L.key(name, cls), p = m.get(k) || { name: String(name), cls: String(cls), r: {}, sec: 0, st: 0, go: {}, fl: [] }; m.set(k, p);
+    if (lv === 'Лига бонус') { p.st = Math.max(p.st, Math.min(9, +score || 0)); continue; }
+    const d = String(lv).slice(5); if (!L.DAYS.includes(d)) continue;
+    if (L.ymd(new Date(t)) < d) { p.fl.push(+d.slice(8) + ' қаң: сағат өзгертілген'); continue; }
+    if (status === 'Басталды') { p.go[d] = (p.go[d] || 0) + 1; if (p.go[d] === 2) p.fl.push(+d.slice(8) + ' қаң: қайта бастады'); continue; }
+    if (status !== 'Аяқталды' || p.r[d] != null) continue;
+    p.r[d] = Math.max(0, Math.min(L.N, +score || 0)); p.sec += +sec || 0;
+    if (reason) p.fl.push(+d.slice(8) + ' қаң: ' + reason);
+  }
+  P = [...m.values()].map(p => ({ ...p, T: L.total(p.r, p.st) })).sort((a, b) => b.T.sum - a.T.sum || a.sec - b.sec);
+}
+function classes(l) { const c = {}; for (const p of l) (c[p.cls] = c[p.cls] || []).push(p.T.sum); return Object.entries(c).map(([k, a]) => ({ k, n: a.length, v: Math.round(a.sort((x, y) => y - x).slice(0, 5).reduce((x, y) => x + y, 0) / 5) })).sort((a, b) => b.v - a.v); }
+const short = n => { const a = String(n).split(' '); return (a[1] || '') + ' ' + a[0][0] + '.'; };
+function draw() {
+  const g = $('fg').value, l = P.filter(p => !g || parseInt(p.cls) === +g), C = classes(l), mx = Math.max(1, ...C.map(c => c.v)), t = L.ymd(new Date()), ds = L.DAYS.filter(d => d <= t);
+  $('cl').innerHTML = C.map(c => `<div>${esc(c.k)}<span><i style="width:${c.v / mx * 100}%"></i></span><b>${c.v} <small class="mut">(${c.n} оқушы)</small></b></div>`).join('') || '<p class="mut">Әзірге ешкім қатыспады.</p>';
+  $('th').innerHTML = `<tr><th>Орын</th><th>Аты-жөні</th><th>Сынып</th><th>Ұпай</th>${ds.map(d => `<th>${+d.slice(8)} қаң</th>`).join('')}<th>Бонус</th><th>Ескерту</th></tr>`;
+  $('tb').innerHTML = l.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td><b>${p.T.sum}</b></td>${ds.map(d => `<td>${p.r[d] != null ? p.r[d] + '/10' : p.go[d] ? 'бітірмеді' : '–'}</td>`).join('')}<td>${p.T.bonus}</td><td class="bad">${esc(p.fl.join('; '))}</td></tr>`).join('') || `<tr><td colspan="9" class="mut">Нәтиже жоқ</td></tr>`;
+  const md = ['🥇', '🥈', '🥉'], day = l.filter(p => p.r[t] != null).sort((a, b) => b.r[t] - a.r[t]).slice(0, 3), act = ds.includes(t);
+  $('tx').value = `❄️ ҚЫСҚЫ ЛИГА${g ? ', ' + g + '-сынып' : ' 9–11'}. ${L.nice(t)}\n` + (act ? `Бүгін қатысқаны: ${l.filter(p => p.r[t] != null).length} оқушы\n` : '') +
+   (day.length ? `\nБүгінгі үздіктер:\n${day.map(p => `${short(p.name)} (${p.cls}): ${p.r[t]}/10`).join('\n')}\n` : '') +
+   (l.length ? `\nЖалпы есеп:\n${l.slice(0, 10).map((p, i) => `${md[i] || (i + 1) + '.'} ${short(p.name)} (${p.cls}): ${p.T.sum}`).join('\n')}\n\nСыныптар сайысы:\n${C.map((c, i) => `${i + 1}. ${c.k}: ${c.v}`).join('\n')}\n` : '') +
+   `\nҚатысу: https://mahsat836-svg.github.io/shyn140/jarys/`;
+}
+async function load() {
+  if (!url || !key) return $('st').textContent = 'Байланыс бапталмаған: алдымен бақылау тестінің мұғалім панелін ашыңыз.';
+  $('st').textContent = 'Жүктелуде…';
+  try { const [y, m, d] = L.START.split('-').map(Number), j = await (await fetch(url + '?key=' + encodeURIComponent(key) + '&since=' + (+new Date(y, m - 1, d) - 864e5) + '&t=' + Date.now())).json();
+    if (!j.ok) throw Error(j.error || 'сервер жауап бермеді'); build(j.rows); draw(); $('st').textContent = `${P.length} оқушы. Жаңартылды: ${new Date().toLocaleTimeString('ru')}`; }
+  catch (e) { $('st').textContent = 'Кестемен байланыс болмады: ' + e.message; }
+}
+$('re').onclick = load; $('fg').onchange = draw;
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText($('tx').value); $('cs').textContent = 'Көшірілді'; } catch (e) { $('tx').select(); $('cs').textContent = 'Мәтін белгіленді, өзіңіз көшіріңіз'; } };
+load(); setInterval(() => document.visibilityState === 'visible' && load(), 60000);
+})();
+</script>
+</body>
+</html>
