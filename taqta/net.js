@@ -155,7 +155,7 @@ export function make(name, mem) {
     auth, db,
     async call(d) {
       try { return await (/^t/.test(d.a) ? host(d) : play(d)); }
-      catch (e) { const c = e && e.code || ""; return err(c === "resource-exhausted" ? "Бүгінгі тегін лимит бітті. Ертең 12:00-ден кейін қайта ашылады." : c === "permission-denied" ? "Сервер бұл әрекетті қабылдамады. Бетті жаңартып көр." : "Байланыс әлсіз. Интернетті тексер.", { retry: c !== "permission-denied" && c !== "resource-exhausted" && c !== "slow" }); }
+      catch (e) { const c = e && e.code || ""; return err(c === "resource-exhausted" ? "Бүгінгі тегін лимит бітті. Сағат 13:00-ден кейін қайта ашылады." : c === "permission-denied" ? "Сервер бұл әрекетті қабылдамады. Бетті жаңартып көр." : "Байланыс әлсіз. Интернетті тексер.", { retry: c !== "permission-denied" && c !== "resource-exhausted" && c !== "slow" }); }
     },
     isHost, async login() { await first; if (!isHost()) { const p = new GoogleAuthProvider(); p.setCustomParameters({ login_hint: window.TAQTA_HOST }); await signInWithPopup(auth, p); H = null; } return isHost(); }
   };

@@ -19,3 +19,4 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1p
 details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:800;cursor:pointer}li{margin:5px 0}ul{padding-left:20px;margin:8px 0}
 .link{border:0;background:none;color:#2457b8;font-weight:700;text-decoration:underline;padding:10px 0}
 .chk{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:600}.chk input{width:22px;height:22px;min-height:0;flex:none}
+.tbx{max-height:52vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff}.tbx th{position:sticky;top:0;background:#fff}

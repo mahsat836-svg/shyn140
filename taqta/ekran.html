@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Тақта жарысы: мұғалім экраны</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 .g{max-width:1500px;margin:0 auto;padding:18px 22px 40px}.two{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 #qr{background:#fff;border-radius:16px;padding:16px;max-width:360px}#qr svg{display:block;width:100%;height:auto}
@@ -15,11 +15,11 @@
 <body>
 <header class="top"><a href="../arena/">← Білім Арена</a><b id="tt">Мұғалім экраны</b></header>
 <main class="g" id="m"></main>
-<script src="chess.js"></script><script src="rules.js?v=2"></script><script src="board.js"></script><script src="config.js?v=3"></script><script src="../shyrsha/qrcode.js"></script>
+<script src="chess.js"></script><script src="rules.js?v=2"></script><script src="board.js"></script><script src="config.js?v=4"></script><script src="../shyrsha/qrcode.js"></script>
 <script>
 (function(){
 "use strict";
-var X=window.TAQTA,m=document.getElementById("m"),FB=!!window.TAQTA_FB,auto=0,autoT=0,LOCAL=/^(localhost|127\.)/.test(location.hostname),KN={s:"Шахмат",d:"Дойбы"};
+var X=window.TAQTA,m=document.getElementById("m"),FB=!!window.TAQTA_FB,scr=0,auto=0,autoT=0,LOCAL=/^(localhost|127\.)/.test(location.hostname),KN={s:"Шахмат",d:"Дойбы"};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem("taqta_h"+k)||"";localStorage.setItem("taqta_h"+k,v);}catch(e){return"";}}
 var sid=ls("sid")||window.TAQTA_ID||"",pin=ls("pin"),S=null,off=0,sg="",busy=false,err=null,fresh=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -55,16 +55,16 @@ function draw(){var T=S.T,s=JSON.stringify([T,S.live&&Object.keys(S.live).map(fu
   var ri=T.R.length-1,R=T.R[ri],left=R.filter(function(x){return!x[2];}).length;
   function show(v){return String(v).replace(".",",");}
   if(T.st==="run"){add(b,"h1","",(K?K.nm[ri]:(ri+1)+"-тур")+(left?" · "+left+" партия жүріп жатыр":" аяқталды"));var gs=add(b,"div","gs");
-    R.forEach(function(x,i){var c=add(gs,"div","gm");if(x[1]<0){add(c,"div","pl").appendChild(el("span","",T.P[x[0]][0]));add(c,"p","done",K?"Жұп жоқ: келесі турға өтті":"Жұп жоқ: 1 ұпай");return;}var lv=S.live&&S.live[i],mv=lv?lv.m.length:0;
+    R.forEach(function(x,i){var c=add(gs,"div","gm");c.style.order=x[2]?1:0;if(x[1]<0){add(c,"div","pl").appendChild(el("span","",T.P[x[0]][0]));add(c,"p","done",K?"Жұп жоқ: келесі турға өтті":"Жұп жоқ: 1 ұпай");return;}var lv=S.live&&S.live[i],mv=lv?lv.m.length:0;
       function side(k){var d=add(c,"div","pl"+(lv&&mv%2===k?" on":""));add(d,"i",k?"k":"");add(d,"span","",T.P[x[k]][0]);if(lv){var t=add(d,"time");t.id="c"+i+"_"+k;t.dataset.t=lv.t[k];if(mv%2===k)t.dataset.on=1;}}
       side(1);if(lv){var g=lv.bad?null:X.replay(T.k,lv.m),bw=add(c,"div");if(g)TaqtaBoard(bw,{g:g,mini:1,last:lv.m[mv-1]});else add(c,"p","msg","Ережеге сай емес жүріс. Партияны тексеріп, нәтижесін өзіңіз қойыңыз.");}
       side(0);if(x[2])add(c,"p","done",x[2]==="="?K?"Тең ойын: қайта ойнайды":"Тең ойын":(x[2]==="1"?T.P[x[0]][0]:T.P[x[1]][0])+" жеңді");
       var r=add(c,"div","row");[["1","Ақ"],["=","Тең"],["0","Қара"]].forEach(function(v){var q=add(r,"button",x[2]===v[0]?"on2":"",v[1]);q.type="button";q.title="Нәтижені қолмен қою";twice(q,"Растау?",function(){act({a:"tset",r:ri,i:i,v:v[0]});});});});}
   else if(K){add(b,"h1","","Жеңімпаздар");K.rank.filter(function(p){return p.pl<4&&p.lv;}).forEach(function(p){var h=add(b,"p","",["🥇 ","🥈 ","🥉 "][p.pl-1]+T.P[p.i][0]+(T.P[p.i][1]?", "+T.P[p.i][1]:""));h.style.cssText="font-size:clamp(22px,3vw,38px);font-weight:900";});}
   else{var W=X.rank(X.table(n,T.R));add(b,"h1","","Жеңімпаздар");W.slice(0,3).forEach(function(p,i){var h=add(b,"p","",["🥇 ","🥈 ","🥉 "][i]+T.P[p.i][0]+(T.P[p.i][1]?", "+T.P[p.i][1]:"")+" · "+show(p.pt)+" ұпай");h.style.cssText="font-size:clamp(22px,3vw,38px);font-weight:900";});}
-  var t=add(a,"table");t.id="tab";var h=add(t,"tr");(K?[["Орын"],["Аты"],["Күйі"],[""]]:[["№"],["Аты"],["Ұпай","n"],["Қос.","n"],[""]]).forEach(function(q){add(h,"th",q[1]||"",q[0]);});
+  var bx=add(a,"div",n>12?"tbx":""),t=add(bx,"table");bx.onscroll=function(){scr=bx.scrollTop;};t.id="tab";var h=add(t,"tr");(K?[["Орын"],["Аты"],["Күйі"],[""]]:[["№"],["Аты"],["Ұпай","n"],["Қос.","n"],[""]]).forEach(function(q){add(h,"th",q[1]||"",q[0]);});
   (K?K.rank:X.rank(X.table(n,T.R))).forEach(function(p,i){var P=T.P[p.i],r=add(t,"tr",P[2]||K&&p.lost?"x":"");add(r,"td","",K?p.lost||K.done?p.pl:"":i+1);add(r,"td","",P[0]+(P[1]?", "+P[1]:""));if(K)add(r,"td","",p.lost?"Шықты":P[2]?"Шығарылды":K.done?"Жеңімпаз":"Ойында");else{add(r,"td","n",show(p.pt));add(r,"td","n",show(p.bh));}var c=add(r,"td","n");if(T.st==="run"&&!(K&&p.lost)){var k=add(c,"button","k",P[2]?"↩":"✕");k.setAttribute("aria-label",P[2]?"Қайтару":"Келесі турдан шығару");k.title=P[2]?"Қайтару":"Келесі турдан шығару";k.onclick=function(){act({a:"tkick",i:p.i,v:P[2]?0:1});};}});
-  add(a,"p","mut",K?"Тең ойын болса, сол екеуі қайта ойнайды. Жартылай финалда ұтылған екеуі де 3-орын алады.":"«Қос.» — қарсыластарының ұпай қосындысы, ұпай тең болғанда орынды анықтайды.");
+  if(n>12)bx.scrollTop=scr;add(a,"p","mut",K?"Тең ойын болса, сол екеуі қайта ойнайды. Жартылай финалда ұтылған екеуі де 3-орын алады.":"«Қос.» — қарсыластарының ұпай қосындысы, ұпай тең болғанда орынды анықтайды.");
   if(T.st==="run"){var e=K?K.done&&!left:T.R.length>=tot;if(!e){var q=btn(a,K?K.re.length&&!left?"Қайта ойынды бастау":!left&&K.alive.length===2?"Финалды бастау":"Келесі турды бастау":(ri+2)+"-турды бастау",next);q.disabled=left>0||act_<2;}
     if(!e){var al=add(a,"label","chk"),ac=add(al,"input");ac.type="checkbox";ac.checked=!!auto;ac.onchange=function(){auto=ac.checked?1:0;autoT=0;};al.appendChild(document.createTextNode(" Келесі турды 20 секундтан кейін өзі бастасын"));if(auto&&!left&&act_>1){autoT=autoT||Date.now()+20000;add(a,"p","msg g","Келесі тур 20 секундтан кейін басталады.");}else autoT=0;}else autoT=0;
     var z=btn(a,"Турнирді аяқтау",null,e&&!left?"":"s");twice(z,"Растау: аяқтау",function(){act({a:"tend"});});}
