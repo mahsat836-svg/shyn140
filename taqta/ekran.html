@@ -38,7 +38,7 @@ async function act(o){if(busy)return;busy=true;if(err)err.textContent="Орын�
 async function loop(){if(S&&!busy&&!document.hidden){var r=await call({a:"tpoll"});if(!busy&&S)take(r);}setTimeout(loop,S&&S.T&&S.T.st==="run"?3000:4000);}
 function form(p){add(p,"h1","","Жаңа турнир");var n=fld(p,"Атауы","Мектеп турнирі"),k=fld(p,"Ойын","s",[["s","Шахмат"],["d","Дойбы"]]),s=fld(p,"Жүйе","w",[["w","Швейцар жүйесі: ұпайы тең ойыншылар кездеседі"],["r","Айналма: әркім әркіммен (12 ойыншыға дейін)"]]),t=fld(p,"Тур саны (швейцар жүйесі)","5",[3,4,5,6,7,9].map(function(x){return[x,x];})),z=fld(p,"Әр ойыншыға уақыт","10",[[3,"3 минут"],[5,"5 минут"],[10,"10 минут"],[15,"15 минут"],[20,"20 минут"]]);n.maxLength=40;s.onchange=function(){t.disabled=s.value==="r";};
   btn(p,"Тіркеуді ашу",function(){act({a:"tnew",nm:n.value,k:k.value,sys:s.value,tot:s.value==="r"?39:+t.value,min:+z.value});});}
-function qr(p){var u=location.href.replace(/[^/]*([?#].*)?$/,"")+"?t"+(sid&&sid!==window.TAQTA_ID?"&s="+sid:""),q=qrcode(0,"M");q.addData(u);q.make();var d=add(p,"div");d.id="qr";d.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});}
+function qr(p){var u=location.href.replace(/[^/]*([?#].*)?$/,"")+"?t"+(sid&&sid!==window.TAQTA_ID?"&s="+sid:""),q=qrcode(0,"M");q.addData(u);q.make();var d=add(p,"div");d.id="qr";d.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});var c=btn(p,"Оқушы сілтемесін көшіру",async function(){try{await navigator.clipboard.writeText(u);c.textContent="Көшірілді ✓";}catch(x){c.textContent="Төмендегі сілтемені өзіңіз көшіріңіз";}},"s"),l=add(p,"p","",u);l.style.cssText="overflow-wrap:anywhere;user-select:all";}
 function next(){var T=S.T,out=[];T.P.forEach(function(p,i){if(p[2])out.push(i);});var L=T.sys==="r"?X.robin(T.P.length,out,T.R.length):X.swiss(T.P.length,out,T.R);act({a:"tround",r:T.R.length,L:L});}
 function clocks(){if(!S)return;var d=Date.now()-off;document.querySelectorAll("[data-t]").forEach(function(e){var t=+e.dataset.t-(e.dataset.on?d:0),s=Math.max(0,Math.ceil(t/1000));e.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);});}
 function draw(){var T=S.T,s=JSON.stringify([T,S.live&&Object.keys(S.live).map(function(i){return S.live[i]&&S.live[i].m.length;}),fresh]);
@@ -47,7 +47,7 @@ function draw(){var T=S.T,s=JSON.stringify([T,S.live&&Object.keys(S.live).map(fu
   if(!T||fresh){var f=add(m,"div");f.style.maxWidth="560px";form(f);if(T)btn(f,"Бас тарту",function(){fresh=false;sg="";draw();},"s");return;}
   var w=add(m,"div","two"),a=add(w,"section"),b=add(w,"section"),n=T.P.length,act_=T.P.filter(function(p){return!p[2];}).length,tot=T.sys==="r"?n-1+n%2:T.tot;
   add(a,"h1","",T.nm);add(a,"p","mut",KN[T.k]+" · "+(T.sys==="r"?"айналма жүйе":"швейцар жүйесі")+(T.st==="lobby"?"":" · "+T.R.length+"-тур / "+tot));
-  if(T.st==="lobby"){qr(a);add(a,"p","","Телефонмен QR-ды ашып, атыңды жаз.");
+  if(T.st==="lobby"){qr(a);add(a,"p","","QR-ды сканерле немесе сілтемемен кір де, атыңды жаз.");
     add(b,"h1","","Тіркелгендер: "+n);var u=add(b,"ul","nm");T.P.forEach(function(p,i){var l=add(u,"li","",p[0]+(p[1]?", "+p[1]:"")),x=add(l,"button","","✕");x.setAttribute("aria-label","Тізімнен шығару: "+p[0]);x.onclick=function(){act({a:"tkick",i:i});};});
     var big=T.sys==="r"&&n>12,c=btn(b,"1-турды бастау",next);c.disabled=n<2||big;if(n<2)add(b,"p","mut","Бастау үшін кемінде 2 ойыншы керек.");if(big)add(b,"p","msg","Айналма жүйеге 12 ойыншыдан артық болмайды. Швейцар жүйесімен жаңа турнир ашыңыз.");
     btn(b,"Басқа турнир ашу",function(){fresh=true;sg="";draw();},"s");return;}
