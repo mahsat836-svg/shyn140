@@ -3,155 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1530">
-<title>Білім Арена — бәрі бір сілтемеде · Шың 140</title>
+<meta name="theme-color" content="#cfe4f7">
+<title>Білім Арена: бәрі бір сілтемеде</title>
 <link rel="canonical" href="https://mahsat836-svg.github.io/shyn140/arena/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="author" content="Юлдашев Кадыржан Фазылович">
-<meta name="description" content="Білім Арена: ББЖМ, ҰБТ, ойындар, тесттер, Кітап оқитын ұлт, бейнесабақтар, денсаулық сақшысы, қатемен жұмыс дәптері (PDF) — бәрі бір сілтемеде. Авторы: Юлдашев Кадыржан Фазылович.">
-<meta property="og:title" content="Білім Арена — бәрі бір сілтемеде">
-<meta property="og:description" content="ББЖМ · ҰБТ · ойындар · тесттер · кітап · денсаулық. Авторы: Юлдашев К.Ф., Ө.Жәнібеков атындағы ЖББМ">
+<meta name="description" content="Білім Арена: ББЖМ мен ҰБТ-ға дайындық, тесттер, кітап, жарыс, ойындар және мұғалімге арналған құралдар бір сілтемеде. Авторы: Юлдашев Кадыржан Фазылович.">
+<meta property="og:title" content="Білім Арена">
+<meta property="og:description" content="Сыныбыңды таңда да, баста: дайындық, жарыс, кітап, ойын. Ө. Жәнібеков атындағы мектеп.">
+<meta property="og:image" content="https://mahsat836-svg.github.io/shyn140/arena/og.png">
 <style>
-:root{--navy:#0b1530;--ink:#0f1b3d;--mut:#60708f;--line:#e3e8f2;--bg:#f3f6fc;--gold:#f5b841}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(f/rubik-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(f/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(f/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(f/rubik-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(f/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(f/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(f/rubik-cyrillic-ext-900-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(f/rubik-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(f/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--sky:#cfe4f7;--ink:#122a5c;--mid:#2f5fae;--far:#8fb6e0;--sun:#ffc42e;--flag:#d93a32;--paper:#fff;--mut:#4d6088;--line:#d5dfee}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
-a{color:inherit;text-decoration:none}
-.hero{background:radial-gradient(circle at 85% 10%,#f5b84166,transparent 45%),radial-gradient(circle at 10% 100%,#7c3aed55,transparent 50%),linear-gradient(135deg,#0b1530,#2f6fdb);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 18px 26px}
-.wrap{max-width:980px;margin:0 auto}
-.hero h1{margin:6px 0 4px;font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#ffd36e,#ff8fb1,#9ab8ff,#6ee7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0;opacity:.92;font-size:17px}
-.k{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;letter-spacing:.4px}
-.main{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.main a{background:var(--gold);color:#14213d;font-weight:900;border-radius:14px;padding:13px 18px;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.main a.alt{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
-main{padding:18px 18px 40px}
-h2{font-size:20px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
-h2 small{font-size:13px;color:var(--mut);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 12px rgba(15,27,61,.04);transition:transform .12s,box-shadow .12s}
-.c:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(15,27,61,.08)}
-.c .i{font-size:28px;line-height:1;flex:none}
-.c b{display:block;font-size:15.5px}
-.c small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.c.new{border:2px solid #34d399;background:#f0fdf8}
-.c.new b::after{content:" · ЖАҢА";color:#059669;font-size:11px;font-weight:900}
-.uz{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;background:#14213d;color:#fff;border-radius:16px;padding:14px 16px;margin-top:16px;text-decoration:none}
-.uz>b{color:var(--gold);font-size:19px}.uz span{font-weight:700}.uz small{font-weight:600;opacity:.8}.uz u{margin-left:auto;text-decoration:none;font-weight:800}
-.author{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:28px}
-.author .av{flex:none;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#2f6fdb);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
-.author b{display:block;font-size:16px}.author small{display:block;color:var(--mut);font-size:13px}
-.author img{width:92px;height:92px;margin-left:auto;flex:none}
-@media (max-width:560px){.author img{display:none}}
-.gpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-weight:800;font-size:14px}
-.gpick button{border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:900;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
-.gpick button.on{background:var(--gold);color:#14213d}
-.c.off{display:none}
-.gmsg{background:#eef4ff;border:1px solid #cfe0ff;border-radius:14px;padding:10px 14px;margin-top:16px;font-weight:600;font-size:14px}
-.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.45 Rubik,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px;border-radius:6px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* бас бөлік: аспан мен шың */
+.sky{background:var(--sky);padding-top:calc(14px + env(safe-area-inset-top));overflow:hidden}
+.bar{display:flex;justify-content:flex-end}
+.role{display:flex;background:#fff;border-radius:999px;padding:4px}
+.role button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700}
+.role [aria-pressed=true]{background:var(--ink);color:#fff}
+h1{font-weight:900;font-size:clamp(46px,11.5vw,112px);line-height:.92;letter-spacing:-.03em;margin:14px 0 14px}
+.hi{font-size:clamp(18px,2.4vw,22px);margin:0;max-width:34em}
+.cls{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;align-items:center}
+.cls span{font-weight:700;margin-right:6px}
+.cls button{border:0;background:#fff;min-width:42px;height:42px;border-radius:50%;font-weight:700;padding:0}
+.cls button[aria-pressed=true]{background:var(--flag);color:#fff}
+.cls .all{border-radius:999px;padding:0 16px}
+.mt{display:block;height:clamp(270px,36vw,430px);margin-top:8px}
+.mt svg{display:block;width:100%;height:100%}
+.mt text{font-family:Rubik,system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+.mt .n{font-weight:700;font-size:22px}.mt .s{font-size:17px}
+.cap{background:var(--ink);color:#fff}
+.cap .w{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding-top:16px;padding-bottom:18px}
+.cap a{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sun);padding:6px 0}
+
+/* бүгінгі тапсырма */
+h2{font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0}
+.now{padding-top:40px}
+.now .g{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:18px}
+.big{grid-row:span 2;background:var(--sun);border-radius:22px;padding:26px;display:flex;flex-direction:column;min-height:230px}
+.big b{font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.02;letter-spacing:-.02em}
+.big p{margin:10px 0 22px;max-width:30em}
+.big i{margin-top:auto;align-self:flex-start;font-style:normal;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px}
+.sm{background:#e9f1fb;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+.sm em{font-style:normal;font-size:34px;line-height:1}.sm b{display:block;font-size:20px;line-height:1.2}.sm small{display:block;font-size:15px;color:var(--mut);margin-top:3px}
+
+/* барлық бөлім: тізім */
+.find{display:flex;align-items:end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:52px}
+.find input{width:min(320px,100%);height:48px;border:2px solid var(--ink);border-radius:999px;padding:0 20px;background:#fff}
+.find input::placeholder{color:var(--mut)}
+.sec{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 32px;border-top:3px solid var(--ink);margin-top:26px;padding-top:16px}
+.sec h3{font-weight:700;font-size:22px;line-height:1.2;margin:0}.sec>div>p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;list-style:none;margin:0;padding:0}
+.ls a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 8px 12px 0;border-bottom:1px solid var(--line);height:100%;align-items:start}
+.ls em{font-style:normal;font-size:28px;line-height:1.15}.ls b{font-weight:700;font-size:18px;line-height:1.25;display:block}.ls small{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.ls a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ls mark{background:var(--sun);color:var(--ink);font-size:13px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.none{margin:22px 0 0}
+
+footer{background:var(--ink);color:#fff;margin-top:64px;padding:34px 0 calc(90px + env(safe-area-inset-bottom))}
+footer .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+footer p{margin:4px 0 0;color:#c9d8f2;max-width:44em}footer b{font-size:20px}
+footer img{width:116px;height:116px;border-radius:10px;background:#fff;display:block}
+.sh{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.sh button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:46px;padding:0 20px;font-weight:700}
+.sh .f{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+@media(max-width:760px){
+ .now .g{grid-template-columns:1fr}.big{min-height:200px;padding:22px}
+ .sec{grid-template-columns:1fr}.ls{grid-template-columns:1fr}
+ .mt .n{font-size:28px}.mt .s{font-size:23px}
+ .cls span{width:100%}.find input{width:100%}
+ footer .w{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <span class="k">⛰️ ШЫҢ 140 · АУЫЛ МЕКТЕБІ + ЖИ</span>
-    <h1>БІЛІМ АРЕНА</h1>
-    <p>ББЖМ · ҰБТ · ойындар · тесттер · кітап · денсаулық — <b>бәрі бір сілтемеде</b>. 1–11-сынып.</p>
-    <div class="gpick" id="gpick"><span>Сыныбың:</span></div>
-    <div class="main">
-      <a href="../sayahat/" id="go1">🧗 Шыңға саяхат</a>
-      <a class="alt" href="../app/">⛰️ Оқуды бастау</a>
-      <a class="alt" href="../oiyndar/">🎮 Ойындар</a>
-      <a class="alt" href="../">📝 ҰБТ сынағы (140 балл)</a>
-    </div>
+<body data-hz-nopill>
+<header class="sky">
+  <div class="w">
+    <div class="bar"><div class="role" role="group" aria-label="Кім үшін"><button data-r="s" aria-pressed="true">Оқушы</button><button data-r="t" aria-pressed="false">Мұғалім</button></div></div>
+    <h1>Білім Арена</h1>
+    <p class="hi" id="hi">Сыныбыңды таңда, саған керек бөлімдер ғана қалады.</p>
+    <div class="cls" id="cls" role="group" aria-label="Сынып"></div>
   </div>
+  <a class="mt" href="../uzdik/" id="mt" aria-label="Апта үздіктері">
+    <svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="905" cy="120" r="52" fill="#ffc42e"/>
+      <path fill="#8fb6e0" d="M0 300 110 226 196 268 300 176 392 250 470 214 560 262 690 176 790 250 888 190 1000 262 1090 212 1200 280V430H0Z"/>
+      <path fill="#2f5fae" d="M150 430 300 330 345 344 430 232 486 292 520 268 600 150 690 282 714 300 770 258 905 356 950 340 1070 430Z"/>
+      <path fill="#fff" d="m600 150-50 74 24-10 18 22 20-26 20 20 20-8Zm-170 82-40 53 20-6 16 18 18-20 22 4Zm340 58-30-23 30-9 36 18-14 14-12-8Z"/>
+      <path fill="#122a5c" d="M0 430V372l90-34 120 44 130-36 120 46 140-50 150 52 130-44 140 40 110-36 70 26V430Z"/>
+      <g id="fl"></g>
+    </svg>
+  </a>
+  <div class="cap"><div class="w"><span id="uz">Апта үздіктері осы шыңға ту тігеді.</span><a href="../uzdik/">Апта үздіктерін көру</a></div></div>
 </header>
 
-<main class="wrap">
-  <div class="gmsg" id="gmsg">🔓 Сыныбыңды таңда — саған керек бөлімдер ғана ашылады. Мұғалімге — «Бәрі».</div>
-  <a class="uz" href="../uzdik/"><b>🏆 Апта үздіктері</b><span id="uz">Осы аптада кім алда?</span><u>Толық көру →</u></a>
-  <h2>🎓 Оқушыға <small>телефоннан да, компьютерден де</small></h2>
-  <div class="grid">
-    <a data-g="9-11" class="c new" href="../jarys/"><span class="i">❄️</span><span><b>Қысқы лига 9–11</b><small>2–10 қаңтар · күніне 10 есеп · аты-жөніңмен кір · сыныптар сайысы</small></span></a>
-    <a data-g="1-11" class="c new" href="../sayahat/"><span class="i">🧗</span><span><b>Шыңға саяхат</b><small>аялдамада 5 есеп · қызық білім карточкасы · күн жұмбағы</small></span></a>
-    <a data-g="1-11" class="c" href="../app/"><span class="i">⛰️</span><span><b>Бір бағдарлама</b><small>ББЖМ 5–9-сынып, ҰБТ, лента, кітап, нәтижелерім</small></span></a>
-    <a data-g="5-9" class="c" href="../app/#bbzhm"><span class="i">📘</span><span><b>ББЖМ-ға дайындық</b><small>61 параграф · қате кетсе — оқулықтың сол беті</small></span></a>
-    <a data-g="10-11" class="c" href="../app/#ubt"><span class="i">🎓</span><span><b>ҰБТ математика</b><small>16 тақырып + аралас сынақ</small></span></a>
-    <a data-g="10-11" class="c" href="../"><span class="i">🏔</span><span><b>Толық ҰБТ сынағы</b><small>5 пән, 120 сұрақ, 140 балл</small></span></a>
-    <a data-g="5,10,11" class="c" href="../tarau/"><span class="i">📝</span><span><b>Тарау тесттері</b><small>20 сұрақ, 45 минут · 5, 10, 11-сынып</small></span></a>
-    <a data-g="9-11" class="c" href="../testter/"><span class="i">🧪</span><span><b>Тақырыптық тесттер</b><small>31 тақырып · «Жартысы — шекара»</small></span></a>
-    <a data-g="5-11" class="c" href="../lenta/"><span class="i">⚡</span><span><b>Білім лентасы</b><small>сырғыт — шеш — өс · ұпай мен серия</small></span></a>
-    <a data-g="5-11" class="c new" href="../kitap/"><span class="i">📚</span><span><b>Кітап оқитын ұлт</b><small>6–10-сынып · ресми тізім · әр кітапқа 20 сұрақ</small></span></a>
-    <a data-g="5-11" class="c" href="../menin-zholym/"><span class="i">🚦</span><span><b>Менің жолым</b><small>«бағдаршам», өсімім, 4 апталық жоспар</small></span></a>
-    <a data-g="7-11" class="c" href="../sabaqtar/"><span class="i">▶️</span><span><b>Бейнесабақтар</b><small>ҰБТ мен ББЖМ · SAURAN BOOK LIFE</small></span></a>
-    <a data-g="1-11" class="c" href="../baqylau/"><span class="i">📋</span><span><b>Бақылау тесті</b><small>мұғалім берген тест · аты-жөнімен кір</small></span></a>
-    <a data-g="5-11" class="c" href="../mumkindikter/"><span class="i">🌟</span><span><b>Ауыл баласына мүмкіндіктер</b><small>олимпиада, НЗМ, грант, квота</small></span></a>
-  </div>
-
-  <h2>🎮 Ойындар <small>сыныпта, интерактивті тақтада</small></h2>
-  <div class="grid">
-    <a data-g="1-11" class="c" href="../oiyndar/"><span class="i">🏆</span><span><b>Білім Арена ойындары</b><small>Жылдам жарыс, Жануарлар бәйгесі, Арқан тартыс, Жұбын тап</small></span></a>
-    <a data-g="5-11" class="c new" href="../dybys/"><span class="i">🔊</span><span><b>Дыбыс ізімен</b><small>3 ситуациялық жағдай: тұман, найзағай, жаңғырық · есепте де құтқар</small></span></a>
-    <a data-g="1-11" class="c new" href="../taqta/"><span class="i">♟️</span><span><b>Шахмат пен дойбы</b><small>досыңмен бір экранда, екі телефоннан немесе турнирде</small></span></a>
-    <a data-g="4-11" class="c" href="../telefon/"><span class="i">📱</span><span><b>Телефон жарысы</b><small>QR арқылы кір · тірі бәйге · жеңімпаздар</small></span></a>
-    <a data-g="9-11" class="c" href="../shyrsha/ekran.html"><span class="i">🎄</span><span><b>Біздің шырша</b><small>QR арқылы селфи · үлкен экран · сыйлық иесі</small></span></a>
-    <a data-g="1-11" class="c new" href="../aiqai/ekran.html"><span class="i">📣</span><span><b>Айқай бәйгесі</b><small>Микрофонға айқайла · көлігің озады · 3 жеңімпаз</small></span></a>
-    <a data-g="4-11" class="c" href="../shapalaq/ekran.html"><span class="i">👏</span><span><b>Шапалақ бәйгесі</b><small>Микрофонға шапалақ ұр · атың шабады · жеңімпаздар</small></span></a>
-    <a data-g="1-11" class="c" href="../offline/"><span class="i">📴</span><span><b>Интернетсіз ойындар</b><small>жүктеп алып, кез келген компьютерде</small></span></a>
-    <a data-g="11" class="c" href="../songy-cifr/"><span class="i">🔢</span><span><b>Санның соңғы цифры</b><small>11-сынып · дәреже</small></span></a>
-  </div>
-
-  <h2>💚 Жаңалықтар <small>республикалық кезеңге</small></h2>
-  <div class="grid">
-    <a data-g="1-11" class="c new" href="../app/"><span class="i">💚</span><span><b>Денсаулық сақшысы</b><small>20 мин — көзге демалыс · 40 мин — сергіту жаттығуы · 90 мин — «далаға шық»</small></span></a>
-    <a data-g="1-11" class="c new" href="../app/#res"><span class="i">🖨</span><span><b>Қатемен жұмыс дәптері (PDF)</b><small>қате есептер + ұқсас есептер + жауаптар · басып шығаруға дайын</small></span></a>
-  </div>
-
-  <h2>👩‍🏫 Мұғалімге</h2>
-  <div class="grid">
-    <a data-g="t" class="c new" href="../jarys/mugalim.html"><span class="i">❄️</span><span><b>Қысқы лига: рейтинг</b><small>оқушылар мен сыныптар орны, WhatsApp-қа дайын хабарлама</small></span></a>
-    <a data-g="t" class="c new" href="../kitap/?p=pedagog"><span class="i">📚</span><span><b>Кітап оқитын педагог</b><small>педагог тізіміндегі 15 кітап · 20 сұрақтық тесттер</small></span></a>
-    <a data-g="t" class="c new" href="../kitap/natije.html"><span class="i">✅</span><span><b>Кім кітап оқыды?</b><small>оқушылар мен педагогтер нәтижесі · ауызша сұрақтар</small></span></a>
-    <a data-g="t" class="c new" href="../uzdik/?tv"><span class="i">📺</span><span><b>Апта үздіктері: теледидарға</b><small>толық экран, өзі ауысып, өзі жаңарып тұрады</small></span></a>
-    <a data-g="t" class="c" href="../baqylau/mugalim.html"><span class="i">📊</span><span><b>Мұғалім панелі</b><small>тірі нәтиже, Excel, апта үздіктері</small></span></a>
-    <a data-g="t" class="c new" href="../taqta/ekran.html"><span class="i">🏆</span><span><b>Шахмат-дойбы турнирі</b><small>QR тіркеу, автоматты жұптау, тірі тақталар, кесте</small></span></a>
-    <a data-g="t" class="c" href="../traektoriya/"><span class="i">🧭</span><span><b>Траектория құрастырушы</b><small>«бағдаршам» картасы, 4 апталық жоспар</small></span></a>
-    <a data-g="t" class="c" href="../osim/"><span class="i">📈</span><span><b>Өсім өлшеуіші</b><small>бастапқы → қайта тексеру, ⟨g⟩</small></span></a>
-    <a data-g="t" class="c" href="../kelisim/"><span class="i">✍️</span><span><b>Ата-ана келісімі</b><small>онлайн, қазақша / ўзбекча</small></span></a>
-    <a data-g="t" class="c" href="../mugalim/"><span class="i">📖</span><span><b>Мұғалімге нұсқаулық</b><small>3 қадаммен бастау, 45 мин сабақ үлгісі</small></span></a>
-  </div>
-
-  <div class="author">
-    <div class="av">ЮК</div>
-    <div><small>Платформа авторы</small><b>Юлдашев Кадыржан Фазылович</b><small>Математика пәнінің мұғалімі, педагог-сарапшы · Ө.Жәнібеков атындағы ЖББМ · Сауран ауданы, Түркістан облысы</small></div>
-    <img src="../assets/media/qr-arena.png" alt="Білім Арена сілтемесіне QR-код">
-  </div>
-  <div class="foot">Бір сілтеме: mahsat836-svg.github.io/shyn140/arena · © Шың 140 · Білім Арена</div>
+<main class="w">
+  <section class="now"><h2 id="nh">Бүгін осыдан баста</h2><div class="g" id="now"></div></section>
+  <div class="find"><h2>Барлық бөлім</h2><input id="q" type="search" placeholder="Іздеу: кітап, ҰБТ, дойбы" aria-label="Бөлім іздеу"></div>
+  <div id="all"></div>
+  <p class="none" id="none" hidden>Ондай бөлім табылмады. Басқа сөзбен іздеп көр.</p>
 </main>
-<script>
-(function(){
-  var K="shyn140_app",A={};try{A=JSON.parse(localStorage.getItem(K))||{};}catch(e){}
-  var pick=document.getElementById("gpick"),msg=document.getElementById("gmsg");
-  function ok(spec,g){return spec.split(",").some(function(p){var r=p.split("-");return g>=+r[0]&&g<=+(r[1]||r[0]);});}
-  function apply(g){
-    pick.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",String(b.dataset.v)===String(g));});
-    document.querySelectorAll("[data-g]").forEach(function(c){c.classList.toggle("off",g!=="all"&&!ok(c.dataset.g,+g));});
-    document.querySelectorAll("main h2").forEach(function(h){var gr=h.nextElementSibling;if(!gr||!gr.classList.contains("grid"))return;var any=[].some.call(gr.children,function(c){return !c.classList.contains("off");});h.style.display=gr.style.display=any?"":"none";});
-    var t=document.getElementById("teacherH");
-    msg.innerHTML=g==="all"?"👩‍🏫 Барлық бөлім көрсетілген.":"🔓 <b>"+g+"-сынып</b>: саған "+(+g===1?"1-сынып":"1–"+g+"-сынып")+" тапсырмалары мен өз сыныбыңа керек бөлімдер ашық"+(+g>=10?", ҰБТ бөлімі де":+g===9?", ББЖМ бөлімі де":"")+".";
-  }
-  for(var g=1;g<=11;g++){var b=document.createElement("button");b.textContent=g;b.dataset.v=g;pick.appendChild(b);}
-  var all=document.createElement("button");all.textContent="Бәрі";all.dataset.v="all";pick.appendChild(all);
-  pick.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=b.dataset.v;if(v!=="all"){A.cls=v;try{localStorage.setItem(K,JSON.stringify(A));}catch(_){}}apply(v);});
-  apply(A.cls?String(A.cls):"all");
-  try{if(Object.keys((JSON.parse(localStorage.getItem("shyn140_sayahat"))||{}).st||{}).length)document.getElementById("go1").textContent="🧗 Саяхатты жалғастыру";}catch(e){}
-})();
-</script>
+
+<footer><div class="w">
+  <div><b>Юлдашев Кадыржан Фазылович</b><p>Платформа авторы, математика пәнінің мұғалімі. Ө. Жәнібеков атындағы жалпы білім беретін мектеп, Сауран ауданы, Түркістан облысы.</p>
+  <div class="sh"><button class="f" id="wa">WhatsApp-қа жіберу</button><button id="cp">Сілтемені көшіру</button><button id="ins" hidden>Телефонға орнату</button></div></div>
+  <img src="../assets/media/qr-arena.png" alt="Білім Арена сілтемесіне QR-код" width="116" height="116">
+</div></footer>
+
 <script src="../assets/densaulyq.js"></script>
 <script src="../baqylau/config.js"></script><script src="../uzdik/top.js?v=2"></script><script src="../uzdik/data.js?v=2"></script>
 <script>
-(function(){var e=document.getElementById("uz");
-  function show(w){var x=w&&w[0];if(!x)return;var old=x.w!==uzWeek(Date.now()),q=function(t){return String(t).replace(/[&<>"]/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
-    e.innerHTML=(old?"<small>Соңғы апта:</small> ":"")+x.L.slice(0,3).map(function(a,i){return '<span style="white-space:nowrap">'+["🥇","🥈","🥉"][i]+" "+q(a.n)+(a.c?" <small>"+q(a.c)+"</small>":"")+"</span>";}).join(" &nbsp; ");}
-  show(uzCache());uzLoad().then(show,function(){});})();
+(() => {
+'use strict';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const get = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, KEY = 'shyn140_app';
+const d = new Date(), LIGA = d >= new Date(2027, 0, 2) && d < new Date(2027, 0, 11);
+/* [сілтеме, белгі, атауы, түсіндірмесі, сыныптар, жаңа ма, іздеу сөздері] */
+const S = [
+  ['Дайындал', 'Емтихан мен сабаққа', [
+    ['../app/', '⛰️', 'Оқу бағдарламасы', 'Барлық тақырып, жаттығу және өз нәтижең', '1-11', 0, 'шың 140 бір бағдарлама'],
+    ['../app/#bbzhm', '📘', 'ББЖМ', '61 параграф, қателессең оқулықтың сол беті ашылады', '5-9', 0, 'бақылау 9-сынып'],
+    ['../app/#ubt', '🎓', 'ҰБТ математикасы', '16 тақырып және аралас сынақ', '10-11', 0, 'ент ұбт'],
+    ['../', '🏔️', 'Толық ҰБТ сынағы', '5 пән, 120 сұрақ, 140 балл', '10-11', 0, 'ент ұбт'],
+    ['../testter/', '🧪', 'Тақырыптық тесттер', '31 тақырып, қателермен жұмыс', '9-11', 0, 'мат сауаттылық'],
+    ['../tarau/', '📝', 'Тарау тесттері', '20 сұрақ, 45 минут', '5,10,11'],
+    ['../songy-cifr/', '🔢', 'Санның соңғы цифры', 'Дәреженің соңғы цифрын табу', '11'],
+    ['../sabaqtar/', '▶️', 'Бейнесабақтар', 'ҰБТ мен ББЖМ тақырыптары', '7-11', 0, 'видео youtube sauran book life'],
+    ['../menin-zholym/', '🚦', 'Менің жолым', 'Қай тақырыпта әлсізсің және 4 апталық жоспар', '5-11', 0, 'бағдаршам'],
+    ['../app/#res', '🖨️', 'Қатемен жұмыс дәптері', 'Қате есептеріңді PDF етіп басып шығар', '1-11', 0, 'pdf нәтиже']]],
+  ['Жарыс', 'Ұпай жина, үздік бол', [
+    ['../uzdik/', '🏆', 'Апта үздіктері', 'Осы аптада кім алда', '1-11', 1, 'рейтинг'],
+    ['../jarys/', '❄️', 'Қысқы лига', '2–10 қаңтар, күніне 10 есеп', '9-11', 1, 'каникул демалыс'],
+    ['../taqta/', '♟️', 'Шахмат пен дойбы', 'Досыңмен немесе турнирде', '1-11', 0, 'тоғыз турнир'],
+    ['../telefon/', '📱', 'Телефон жарысы', 'Мұғалім берген QR арқылы кіресің', '4-11'],
+    ['../baqylau/', '📋', 'Бақылау тесті', 'Мұғалім берген тест, аты-жөніңмен кір', '1-11']]],
+  ['Оқы', 'Кітап және мүмкіндік', [
+    ['../kitap/', '📚', 'Кітап оқитын ұлт', '6–10-сынып тізімі, әр кітапқа 20 сұрақ', '5-11', 1, 'оқырман'],
+    ['../lenta/', '⚡', 'Білім лентасы', 'Сырғытып отырып есеп шығар', '5-11'],
+    ['../mumkindikter/', '🌟', 'Ауыл баласына мүмкіндіктер', 'Олимпиада, НЗМ, грант, квота', '5-11']]],
+  ['Ойна', 'Ойнап жүріп үйрен', [
+    ['../sayahat/', '🧗', 'Шыңға саяхат', 'Әр аялдамада 5 есеп пен күн жұмбағы', '1-11'],
+    ['../oiyndar/', '🎮', 'Сынып ойындары', 'Жылдам жарыс, бәйге, арқан тартыс, жұбын тап', '1-11', 0, 'интерактивті тақта'],
+    ['../dybys/', '🔊', 'Дыбыс ізімен', 'Тұман, найзағай, жаңғырық: есептеп құтқар', '5-11', 0, 'ситуациялық физика'],
+    ['../aiqai/ekran.html', '📣', 'Айқай бәйгесі', 'Микрофонға айқайла, көлігің озады', '1-11'],
+    ['../shapalaq/ekran.html', '👏', 'Шапалақ бәйгесі', 'Шапалақ ұр, атың шабады', '4-11'],
+    ['../shyrsha/ekran.html', '🎄', 'Біздің шырша', 'Селфиіңді шыршаға іл', '9-11', 0, 'жаңа жыл'],
+    ['../offline/', '📴', 'Интернетсіз ойындар', 'Компьютерге жүктеп алып ойна', '1-11']]]
+];
+const T = [
+  ['Нәтиже', 'Кім қалай оқып жүр', [
+    ['../baqylau/mugalim.html', '📊', 'Мұғалім панелі', 'Барлық тест нәтижесі, Excel', '', 0, 'бақылау баға'],
+    ['../kitap/natije.html', '✅', 'Кім кітап оқыды', 'Нәтиже және ауызша қоятын сұрақтар', '', 1],
+    ['../uzdik/', '🏆', 'Апта үздіктері', 'Instagram суреті, WhatsApp мәтіні', '', 1],
+    ['../jarys/mugalim.html', '❄️', 'Қысқы лига рейтингі', 'Оқушылар мен сыныптар орны', '', 1],
+    ['../osim/', '📈', 'Өсім өлшеуіші', 'Бастапқы және қайта тексеру салыстыруы', '']]],
+  ['Сыныпта өткіз', 'Теледидар мен компьютерге', [
+    ['../uzdik/?tv', '📺', 'Апта үздіктері теледидарға', 'Толық экран, өзі жаңарып тұрады', '', 1],
+    ['../taqta/ekran.html', '♟️', 'Шахмат-дойбы турнирі', 'QR тіркеу, жұптау, тірі тақталар', ''],
+    ['../telefon/', '📱', 'Телефон жарысы', 'Бөлме ашып, QR көрсетесіз', ''],
+    ['../oiyndar/', '🎮', 'Сынып ойындары', 'Екі топқа бөліп ойнатуға', ''],
+    ['../aiqai/ekran.html', '📣', 'Айқай бәйгесі', 'Сергіту сәтіне', ''],
+    ['../shapalaq/ekran.html', '👏', 'Шапалақ бәйгесі', 'Сергіту сәтіне', ''],
+    ['../offline/', '📴', 'Интернетсіз ойындар', 'Флешкаға көшіріп алуға', '']]],
+  ['Жоспар мен құжат', 'Дайындық пен ата-ана', [
+    ['../traektoriya/', '🧭', 'Траектория құрастырушы', 'Оқушыға 4 апталық жеке жоспар', ''],
+    ['../kelisim/', '✍️', 'Ата-ана келісімі', 'Онлайн, қазақша және өзбекше', ''],
+    ['../mugalim/', '📖', 'Мұғалімге нұсқаулық', '3 қадаммен бастау, сабақ үлгісі', '']]],
+  ['Өзіңізге', 'Педагогтің дамуы', [
+    ['../kitap/?p=pedagog', '📚', 'Кітап оқитын педагог', '15 кітап, 20 сұрақтық тесттер', '', 1]]]
+];
+let A = get(KEY), g = parseInt(A.cls, 10) || 0, role = get('shyn140_arena').r === 't' ? 't' : 's';
+const has = (spec, g) => !spec || !g || spec.split(',').some(p => { const r = p.split('-'); return g >= +r[0] && g <= +(r[1] || r[0]); });
+const low = s => s.toLowerCase();
+function today() {
+  if (role === 't') return [['../baqylau/mugalim.html', '', 'Нәтижелерді көру', 'Оқушылардың бүгінгі және апталық нәтижесі бір кестеде.', 'Панельді ашу'], ['../uzdik/?tv', '📺', 'Апта үздіктері', 'Сынып теледидарына шығару'], ['../kitap/natije.html', '✅', 'Кім кітап оқыды', 'Ауызша сұрақтарымен']];
+  const book = ['../kitap/', '📚', 'Кітап оқып, тест тапсыр', '16 дұрыс жауап: +20 ұпай'], trip = ['../sayahat/', '🧗', 'Шыңға саяхат', 'Күн жұмбағын шеш'], best = ['../uzdik/', '🏆', 'Апта үздігі бол', 'Қазір кім алда, көр'];
+  if (LIGA && (!g || g >= 9)) return [['../jarys/', '', 'Қысқы лига', `9–11-сынып. Бүгін ${d.getDate()} қаңтар: 10 есеп күтіп тұр, күніне бір-ақ рет шығарасың. Жарыс 10 қаңтарда аяқталады.`, 'Бүгінгі есептерді шығару'], book, g >= 10 ? ['../app/#ubt', '🎓', 'ҰБТ математикасы', 'Бір тақырып таңда'] : g === 9 ? ['../app/#bbzhm', '📘', 'ББЖМ', 'Бір параграф қайтала'] : trip];
+  if (g >= 10) return [['../app/#ubt', '', 'ҰБТ математикасы', '16 тақырып. Бүгін біреуін таңдап, соңына дейін шығар.', 'Тақырып таңдау'], book, best];
+  if (g >= 5) return [['../app/#bbzhm', '', 'ББЖМ-ға дайындық', 'Бір параграф таңда. Қателессең, оқулықтың керек беті өзі ашылады.', 'Параграф таңдау'], book, best];
+  return [['../sayahat/', '', 'Шыңға саяхат', 'Әр аялдамада 5 есеп. Дұрыс шешсең, жоғары көтерілесің.', 'Саяхатты бастау'], ['../oiyndar/', '🎮', 'Ойнап үйрен', 'Жылдам жарыс, жұбын тап'], g ? best : book];
+}
+function draw() {
+  const q = low($('q').value.trim()), t = role === 't';
+  document.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === role));
+  $('cls').hidden = t; $('cls').innerHTML = '<span>Мен мына сыныптамын:</span>' + Array.from({ length: 11 }, (_, i) => `<button data-c="${i + 1}" aria-pressed="${g === i + 1}">${i + 1}</button>`).join('') + `<button class="all" data-c="0" aria-pressed="${!g}">Бәрі</button>`;
+  const nm = String(A.name || '').trim().split(/\s+/), H = (A.hist || []).length, K = Object.values(get('shyn140_kitap').scores || {}).filter(v => v >= 80).length;
+  $('hi').textContent = t ? 'Нәтиже, сынып жарысы және құжаттар. Бәрі осы жерден ашылады.' : nm.length > 1 && (H || K) ? `Сәлем, ${nm[1]}! Осы телефонда ${[H && H + ' тест тапсырдың', K && K + ' кітап оқыдың'].filter(Boolean).join(', ')}.` : g ? `${g}-сыныпқа керек бөлімдер көрсетілді.` : 'Сыныбыңды таңда, саған керек бөлімдер ғана қалады.';
+  $('nh').textContent = t ? 'Жиі ашылатындар' : 'Бүгін осыдан баста';
+  const [b, ...r] = today(); $('now').innerHTML = `<a class="big" href="${b[0]}"><b>${b[2]}</b><p>${b[3]}</p><i>${b[4]}</i></a>` + r.map(x => `<a class="sm" href="${x[0]}"><em>${x[1]}</em><span><b>${x[2]}</b><small>${x[3]}</small></span></a>`).join('');
+  let n = 0;
+  $('all').innerHTML = (t ? T : S).map(([h, p, L]) => { const l = L.filter(x => (q ? low(x[2] + ' ' + x[3] + ' ' + (x[6] || '') + ' ' + h).includes(q) : has(x[4], g)) && !(x[0] === '../jarys/' && !LIGA)); n += l.length;
+    return l.length ? `<section class="sec"><div><h3>${h}</h3><p>${p}</p></div><ul class="ls">${l.map(x => `<li><a href="${x[0]}"><em>${x[1]}</em><span><b>${x[2]}${x[5] ? '<mark>жаңа</mark>' : ''}</b><small>${x[3]}</small></span></a></li>`).join('')}</ul></section>` : ''; }).join('');
+  $('none').hidden = !!n;
+}
+$('cls').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; g = +b.dataset.c; A = get(KEY); if (g && parseInt(A.cls, 10) !== g) { A.cls = String(g); try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (x) {} } draw(); document.querySelector(`[data-c="${g}"]`).focus(); };
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { role = b.dataset.r; $('q').value = ''; try { localStorage.setItem('shyn140_arena', JSON.stringify({ r: role })); } catch (x) {} draw(); });
+$('q').oninput = draw; draw();
+
+/* шыңдағы тулар: апта үздіктері */
+const PK = [[600, 150, '#d93a32'], [430, 232, '#ffc42e'], [770, 258, '#fff']];
+function flags(w) {
+  const x = w && w[0], L = x ? x.L.slice(0, 3) : [];
+  $('fl').innerHTML = PK.map(([a, b, c], i) => { const p = L[i], top = b - 62;
+    return `<path d="M${a} ${b + 6}V${top}" stroke="#122a5c" stroke-width="4" stroke-linecap="round"/><path d="M${a + 2} ${top}l34 11-34 13z" fill="${c}"${i === 2 ? ' stroke="#122a5c" stroke-width="2.5" stroke-linejoin="round"' : ''}/>` + (p ? `<text class="n" x="${a}" y="${top - 34}">${esc(p.n)}</text><text class="s" x="${a}" y="${top - 8}">${esc(p.c ? p.c + ', ' : '')}${p.p} ұпай</text>` : ''); }).join('');
+  if (!x) return;
+  const now = x.w === uzWeek(Date.now());
+  $('uz').innerHTML = now ? `Осы аптада ${x.n} оқушы қатысты. Шыңда <b>${esc(L[0].n)}</b> тұр.` : `Соңғы апта жеңімпазы <b>${esc(L[0].n)}</b>. Бұл аптада шың әлі бос.`;
+  $('mt').setAttribute('aria-label', 'Апта үздіктері: ' + L.map((p, i) => i + 1 + '-орын ' + p.n).join(', '));
+}
+flags(uzCache()); uzLoad().then(flags, () => {});
+
+const URL1 = 'https://mahsat836-svg.github.io/shyn140/arena/';
+$('wa').onclick = () => open('https://wa.me/?text=' + encodeURIComponent('⛰️ Білім Арена: дайындық, жарыс, кітап, ойын бір сілтемеде.\nСыныбыңды таңда да, баста:\n' + URL1), '_blank');
+$('cp').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(URL1); b.textContent = 'Көшірілді'; } catch (x) { prompt('Сілтеме:', URL1); } setTimeout(() => b.textContent = 'Сілтемені көшіру', 2500); };
+let ip = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ip = e; $('ins').hidden = false; });
+$('ins').onclick = () => { ip && ip.prompt(); $('ins').hidden = true; };
+})();
 </script>
 </body>
 </html>
