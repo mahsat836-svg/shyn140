@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Тақта жарысы: мұғалім экраны</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 .g{max-width:1500px;margin:0 auto;padding:18px 22px 40px}.two{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 #qr{background:#fff;border-radius:16px;padding:16px;max-width:360px}#qr svg{display:block;width:100%;height:auto}
-.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.gm{background:#fff;border-radius:14px;padding:10px}.gm .pl{font-size:16px;padding:5px 0}.gm .pl time{font-size:16px}.gm .row{margin-top:8px}.gm .row button{border:0;border-radius:9px;background:#dfe7f3;padding:9px 4px;font-weight:700;font-size:14px}.gm .on2{background:var(--gold)!important}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.gm{background:#fff;border-radius:14px;padding:10px}.gm .pl{font-size:16px;padding:5px 0}.gm .pl time{font-size:16px}.gm .row{margin-top:8px}.gm .row button{overflow:hidden;letter-spacing:-.02em;border:0;border-radius:9px;background:#dfe7f3;padding:9px 4px;font-weight:700;font-size:14px}.gm .on2{background:var(--gold)!important}
 .done{font-weight:800;text-align:center;padding:8px;background:#e0f4e8;border-radius:10px}.nm{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.nm li{background:#fff;border-radius:12px;padding:8px 6px 8px 14px;font-weight:700;margin:0}.nm button,.k{border:0;background:none;color:var(--red);font-weight:800;padding:4px 8px}
 #tab td{font-size:18px}code{background:#e1e8f3;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
 </style>
@@ -15,18 +15,19 @@
 <body>
 <header class="top"><a href="../arena/">← Білім Арена</a><b id="tt">Мұғалім экраны</b></header>
 <main class="g" id="m"></main>
-<script src="chess.js"></script><script src="rules.js?v=2"></script><script src="board.js"></script><script src="config.js?v=4"></script><script src="../shyrsha/qrcode.js"></script>
+<script src="chess.js"></script><script src="rules.js?v=3"></script><script src="board.js"></script><script src="togyz.js?v=1"></script><script src="config.js?v=5"></script><script src="../shyrsha/qrcode.js"></script>
 <script>
 (function(){
 "use strict";
-var X=window.TAQTA,m=document.getElementById("m"),FB=!!window.TAQTA_FB,scr=0,auto=0,autoT=0,LOCAL=/^(localhost|127\.)/.test(location.hostname),KN={s:"Шахмат",d:"Дойбы"};
+var X=window.TAQTA,m=document.getElementById("m"),FB=!!window.TAQTA_FB,scr=0,auto=0,autoT=0,LOCAL=/^(localhost|127\.)/.test(location.hostname),KN={s:"Шахмат",d:"Дойбы",t:"Тоғызқұмалақ"};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem("taqta_h"+k)||"";localStorage.setItem("taqta_h"+k,v);}catch(e){return"";}}
 var sid=ls("sid")||window.TAQTA_ID||"",pin=ls("pin"),S=null,off=0,sg="",busy=false,err=null,fresh=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function add(p,t,c,x){var e=el(t,c,x);p.appendChild(e);return e;}
 function btn(p,x,f,c){var b=add(p,"button","btn"+(c?" "+c:""),x);b.type="button";b.onclick=f;return b;}
 function twice(b,q,f){b.onclick=function(){if(b.dataset.y)f();else{var o=b.textContent;b.dataset.y=1;b.textContent=q;setTimeout(function(){b.dataset.y="";b.textContent=o;},4000);}};}
-async function call(o){var ac=new AbortController(),t=setTimeout(function(){ac.abort();},30000);o.pin=pin;if(window.TAQTA_FB){try{return await(await window.TAQTA_NET).call(o);}catch(e){return{ok:false,error:"Сервер жүктелмеді. Интернетті тексеріп, бетті жаңарт.",retry:true};}}try{return await(await fetch(LOCAL?"/api":"https://script.google.com/macros/s/"+sid+"/exec",{method:"POST",credentials:"omit",signal:ac.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})).json();}catch(e){return{ok:false,error:"Сервермен байланыс жоқ. Сілтеме мен интернетті тексеріңіз."};}finally{clearTimeout(t);}}
+async function call(o){return X.dec(await call0(X.enc(o)));}
+async function call0(o){var ac=new AbortController(),t=setTimeout(function(){ac.abort();},30000);o.pin=pin;if(window.TAQTA_FB){try{return await(await window.TAQTA_NET).call(o);}catch(e){return{ok:false,error:"Сервер жүктелмеді. Интернетті тексеріп, бетті жаңарт.",retry:true};}}try{return await(await fetch(LOCAL?"/api":"https://script.google.com/macros/s/"+sid+"/exec",{method:"POST",credentials:"omit",signal:ac.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})).json();}catch(e){return{ok:false,error:"Сервермен байланыс жоқ. Сілтеме мен интернетті тексеріңіз."};}finally{clearTimeout(t);}}
 function fld(p,l,v,o){var a=add(p,"label","",l),i=add(a,o?"select":"input");if(o)o.forEach(function(x){var q=add(i,"option","",x[1]);q.value=x[0];});i.value=v;return i;}
 function setup(msg){S=null;m.textContent="";if(FB){add(m,"h1","","Мұғалім экраны");add(m,"p","","Турнирді тек мұғалім жүргізеді. Google аккаунтыңызбен кіріңіз: "+window.TAQTA_HOST);var ge=add(m,"p","msg",""),gb=btn(m,"Google арқылы кіру",async function(){ge.textContent="Google терезесі ашылады…";try{var N=await window.TAQTA_NET;if(!await N.login()){ge.textContent="Бұл аккаунтқа рұқсат жоқ. "+window.TAQTA_HOST+" арқылы кіріңіз.";return;}take(await call({a:"thello"}));}catch(x){ge.textContent=/popup/.test(x&&x.code||"")?"Google терезесі ашылмады немесе жабылды. Бетті Chrome браузерінде ашып, қайта басыңыз.":"Кіру мүмкін болмады. Интернетті тексеріңіз.";}});gb.style.maxWidth="420px";return;}var w=add(m,"div","two"),a=add(w,"section"),b=add(w,"section");add(a,"h1","","Турнир серверін қосу");
   var u=fld(a,"Сервер сілтемесі (…/exec)",sid?"https://script.google.com/macros/s/"+sid+"/exec":""),p=fld(a,"PIN (кемінде 6 таңба)",pin),e=add(a,"p","msg",msg||"");p.type="password";p.autocomplete="off";if(LOCAL)u.value=u.value||"localhost";
@@ -36,7 +37,7 @@ function setup(msg){S=null;m.textContent="";if(FB){add(m,"h1","","Мұғалім
 function take(r,force){if(!r.ok){if(r.pin){setup(r.error);return;}if(err)err.textContent=r.error;return;}if(err)err.textContent="";S=r;off=Date.now();if(!force&&document.querySelector('[data-y="1"]'))return;draw();}
 async function act(o){if(busy)return;busy=true;if(err)err.textContent="Орындалуда…";var r=await call(o);busy=false;if(r.ok){fresh=false;sg="";}take(r,1);}
 async function loop(){if(S&&!busy&&!document.hidden){var r=await call({a:"tpoll"});if(!busy&&S)take(r);}setTimeout(loop,FB?1000:S&&S.T&&S.T.st==="run"?3000:4000);}
-function form(p){add(p,"h1","","Жаңа турнир");var n=fld(p,"Атауы","Мектеп турнирі"),k=fld(p,"Ойын","s",[["s","Шахмат"],["d","Дойбы"]]),s=fld(p,"Жүйе","k",[["k","Шығып қалу: жеңілген шығады, соңында финал"],["w","Швейцар жүйесі: ұпайы тең ойыншылар кездеседі"],["r","Айналма: әркім әркіммен (12 ойыншыға дейін)"]]),t=fld(p,"Тур саны (швейцар жүйесі)","5",[3,4,5,6,7,9].map(function(x){return[x,x];})),z=fld(p,"Әр ойыншыға уақыт","10",[[3,"3 минут"],[5,"5 минут"],[10,"10 минут"],[15,"15 минут"],[20,"20 минут"]]);n.maxLength=40;s.onchange=function(){t.disabled=s.value!=="w";};t.disabled=true;
+function form(p){add(p,"h1","","Жаңа турнир");var n=fld(p,"Атауы","Мектеп турнирі"),k=fld(p,"Ойын","s",[["s","Шахмат"],["d","Дойбы"],["t","Тоғызқұмалақ"]]),s=fld(p,"Жүйе","k",[["k","Шығып қалу: жеңілген шығады, соңында финал"],["w","Швейцар жүйесі: ұпайы тең ойыншылар кездеседі"],["r","Айналма: әркім әркіммен (12 ойыншыға дейін)"]]),t=fld(p,"Тур саны (швейцар жүйесі)","5",[3,4,5,6,7,9].map(function(x){return[x,x];})),z=fld(p,"Әр ойыншыға уақыт","10",[[3,"3 минут"],[5,"5 минут"],[10,"10 минут"],[15,"15 минут"],[20,"20 минут"]]);n.maxLength=40;s.onchange=function(){t.disabled=s.value!=="w";};t.disabled=true;
   btn(p,"Тіркеуді ашу",function(){act({a:"tnew",nm:n.value,k:k.value,sys:s.value==="r"?"r":"w",tot:s.value==="w"?+t.value:39,min:+z.value});});}
 function qr(p){var u=location.href.replace(/[^/]*([?#].*)?$/,"")+"?t"+(FB?/[?&]fb\b/.test(location.search)?"&fb":"":sid&&sid!==window.TAQTA_ID?"&s="+sid:""),q=qrcode(0,"M");q.addData(u);q.make();var d=add(p,"div");d.id="qr";d.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});var c=btn(p,"Оқушы сілтемесін көшіру",async function(){try{await navigator.clipboard.writeText(u);c.textContent="Көшірілді ✓";}catch(x){c.textContent="Төмендегі сілтемені өзіңіз көшіріңіз";}},"s"),l=add(p,"p","",u);l.style.cssText="overflow-wrap:anywhere;user-select:all";}
 function next(){var T=S.T,out=[];T.P.forEach(function(p,i){if(p[2])out.push(i);});var L=X.isKo(T)?X.ko(T.P.length,out,T.R):T.sys==="r"?X.robin(T.P.length,out,T.R.length):X.swiss(T.P.length,out,T.R);act({a:"tround",r:T.R.length,L:L,n:T.P.length});}
@@ -59,7 +60,7 @@ function draw(){var T=S.T,s=JSON.stringify([T,S.live&&Object.keys(S.live).map(fu
       function side(k){var d=add(c,"div","pl"+(lv&&mv%2===k?" on":""));add(d,"i",k?"k":"");add(d,"span","",T.P[x[k]][0]);if(lv){var t=add(d,"time");t.id="c"+i+"_"+k;t.dataset.t=lv.t[k];if(mv%2===k)t.dataset.on=1;}}
       side(1);if(lv){var g=lv.bad?null:X.replay(T.k,lv.m),bw=add(c,"div");if(g)TaqtaBoard(bw,{g:g,mini:1,last:lv.m[mv-1]});else add(c,"p","msg","Ережеге сай емес жүріс. Партияны тексеріп, нәтижесін өзіңіз қойыңыз.");}
       side(0);if(x[2])add(c,"p","done",x[2]==="="?K?"Тең ойын: қайта ойнайды":"Тең ойын":(x[2]==="1"?T.P[x[0]][0]:T.P[x[1]][0])+" жеңді");
-      var r=add(c,"div","row");[["1","Ақ"],["=","Тең"],["0","Қара"]].forEach(function(v){var q=add(r,"button",x[2]===v[0]?"on2":"",v[1]);q.type="button";q.title="Нәтижені қолмен қою";twice(q,"Растау?",function(){act({a:"tset",r:ri,i:i,v:v[0]});});});});}
+      var r=add(c,"div","row");(T.k==="t"?[["1","Бастаушы"],["=","Тең"],["0","Қостаушы"]]:[["1","Ақ"],["=","Тең"],["0","Қара"]]).forEach(function(v){var q=add(r,"button",x[2]===v[0]?"on2":"",v[1]);q.type="button";q.title="Нәтижені қолмен қою";twice(q,"Растау?",function(){act({a:"tset",r:ri,i:i,v:v[0]});});});});}
   else if(K){add(b,"h1","","Жеңімпаздар");K.rank.filter(function(p){return p.pl<4&&p.lv;}).forEach(function(p){var h=add(b,"p","",["🥇 ","🥈 ","🥉 "][p.pl-1]+T.P[p.i][0]+(T.P[p.i][1]?", "+T.P[p.i][1]:""));h.style.cssText="font-size:clamp(22px,3vw,38px);font-weight:900";});}
   else{var W=X.rank(X.table(n,T.R));add(b,"h1","","Жеңімпаздар");W.slice(0,3).forEach(function(p,i){var h=add(b,"p","",["🥇 ","🥈 ","🥉 "][i]+T.P[p.i][0]+(T.P[p.i][1]?", "+T.P[p.i][1]:"")+" · "+show(p.pt)+" ұпай");h.style.cssText="font-size:clamp(22px,3vw,38px);font-weight:900";});}
   var bx=add(a,"div",n>12?"tbx":""),t=add(bx,"table");bx.onscroll=function(){scr=bx.scrollTop;};t.id="tab";var h=add(t,"tr");(K?[["Орын"],["Аты"],["Күйі"],[""]]:[["№"],["Аты"],["Ұпай","n"],["Қос.","n"],[""]]).forEach(function(q){add(h,"th",q[1]||"",q[0]);});

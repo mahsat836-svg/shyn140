@@ -1,4 +1,4 @@
-/* Шың 140 — «Тақта жарысы»: дойбы ережесі (орысша дойбы, 8×8), шахматқа ортақ интерфейс және турнир жұптауы.
+/* Шың 140 — «Тақта жарысы»: дойбы (орысша, 8×8) және тоғызқұмалақ ережесі, шахматқа ортақ интерфейс және турнир жұптауы.
  * Жүріс жазуы: шахмат — "e2e4", "e7e8q"; дойбы — "c3-d4", алу тізбегі "c3-e5-g7". */
 (function(root){
 "use strict";
@@ -54,6 +54,36 @@ Shah.prototype={
   turn:function(){return this.g.turn();},
   check:function(){if(!this.g.isCheck())return null;var t=this.g.turn(),r=null;this.g.board().forEach(function(l){l.forEach(function(p){if(p&&p.type==="k"&&p.color===t)r=p.square;});});return r;}
 };
+/* ---------- ТОҒЫЗҚҰМАЛАҚ ----------
+ * p[0..8] — бастаушының 1–9-отауы, p[9..17] — қостаушынікі; k — қазандар; tz[i] — i ойыншысы алған тұздық (отау индексі) не -1.
+ * Жүріс жазуы серверлердің ескі сүзгісінен өтуі керек ([a-h1-8qrbn-]): 1–8-отау — "q-q1"…"q-q8", 9-отау — "q-qb".
+ * "n-nn" — қарсыластың өз жүрісінен кейін жеңген ойыншының партияны жабуы (ойынды өзгертпейді). */
+function Togyz(){this.p=[];for(var i=0;i<18;i++)this.p.push(9);this.k=[0,0];this.tz=[-1,-1];this.s=0;this.n=0;this.res=null;this.fr=null;this.lm=null;}
+Togyz.prototype={
+  togyz:true,
+  code:function(i){return"q-q"+(i%9===8?"b":i%9+1);},
+  moves:function(){if(this.res)return[];var o=[];for(var i=this.s*9;i<this.s*9+9;i++)if(this.p[i])o.push(this.code(i));return o;},
+  play:function(c){var s=this.s,z=1-s,p=this.p,k=this.k,i,j,h;
+    if(this.res){if(c!=="n-nn"||this.cl||this.res.r!==(s?"0":"1"))return false;this.cl=true;this.fr=null;this.n++;return true;}
+    if(this.moves().indexOf(c)<0)return false;
+    i=s*9+(c[3]==="b"?8:+c[3]-1);var fr={p:p.slice(),k:k.slice(),from:i,path:[]},k0=k[s];h=p[i];p[i]=0;j=h===1?i+1:i;
+    for(;h;h--,j++){var q=j%18;fr.path.push(q);if(this.tz[0]===q)k[0]++;else if(this.tz[1]===q)k[1]++;else p[q]++;}
+    var e=(j-1)%18,tz=false;fr.to=e;
+    if((e<9?0:1)===z&&this.tz[s]!==e){                       /* соңғы құмалақ қарсылас жағына түсті */
+      if(p[e]===3&&this.tz[s]<0&&e%9!==8&&(this.tz[z]<0||this.tz[z]%9!==e%9)){this.tz[s]=e;tz=true;k[s]+=3;p[e]=0;}
+      else if(p[e]&&p[e]%2===0){k[s]+=p[e];p[e]=0;}}
+    this.fr=fr;this.lm={s:s,a:i%9+1,b:e%9+1,got:k[s]-k0,tz:tz};this.s=z;this.n++;
+    if(k[s]>81||k[z]>81)this.res={r:k[0]>81?"1":"0",w:"Есеп "+k[0]+":"+k[1]};
+    else{var L=0,R=0;for(i=0;i<9;i++){L+=p[z*9+i];R+=p[s*9+i];}
+      if(!L){k[s]+=R;for(i=0;i<9;i++)p[s*9+i]=0;this.res={r:k[0]===k[1]?"=":k[0]>k[1]?"1":"0",w:(R?"Атсырау, есеп ":"Есеп ")+k[0]+":"+k[1]};}}
+    return true;},
+  over:function(){return this.res;},turn:function(){return this.s?"b":"w";},check:function(){return null;},piece:function(){return null;}
+};
+/* Серверлер тек "s" мен "d" түрін біледі. Тоғызқұмалақ "s" болып кетеді де, атына көрінбейтін белгі қосылады. */
+var MK="\u2063";
+function enc(o){o=Object.assign({},o);if(o.k==="t"){o.k="s";if(o.a==="tnew")o.nm=String(o.nm||"Турнир").trim().slice(0,39)+MK;else if(o.n)o.n=String(o.n).trim().slice(0,17)+MK;}return o;}
+function dec(r){if(!r||JSON.stringify(r).indexOf(MK)<0)return r;r=JSON.parse(JSON.stringify(r).split(MK).join(""));if(r.k)r.k="t";if(r.T&&r.T.k)r.T.k="t";return r;}
+function kindOf(o){return o.k==="s"&&(o.n||[]).join("").indexOf(MK)>=0?"t":o.k;}
 /* ---------- ТУРНИР ----------
  * P: ойыншылар саны; out: шыққандар; R: турлар, әр тур — [[ақ, қара, нәтиже], …], демалыс — [i, -1, "1"] */
 function table(n,R){var T=[];for(var i=0;i<n;i++)T.push({i:i,pt:0,win:0,n:0,w:0,b:0,bye:0,op:[],bh:0});
@@ -89,6 +119,6 @@ function ko(n,out,R){var S=koState(n,out,R);if(S.re.length)return S.re.map(funct
   L.sort(function(a,b){return a.bye-b.bye;});var p=1;while(p<L.length)p*=2;var by=L.splice(0,p-L.length),res=[];
   for(k=L.length-1;k>0;k--){j=Math.floor(Math.random()*(k+1));t=L[k];L[k]=L[j];L[j]=t;}
   for(k=0;k<L.length;k+=2)res.push(col(L[k],L[k+1]).concat(""));by.forEach(function(b){res.push([b.i,-1,"1"]);});return res;}
-root.TAQTA={isKo:isKo,koState:koState,ko:ko,make:function(k){return k==="d"?new Doiby():new Shah();},replay:function(k,ms){var g=this.make(k);for(var i=0;i<ms.length;i++)if(!g.play(ms[i]))return null;return g;},
+root.TAQTA={isKo:isKo,koState:koState,ko:ko,enc:enc,dec:dec,kindOf:kindOf,make:function(k){return k==="t"?new Togyz():k==="d"?new Doiby():new Shah();},replay:function(k,ms){var g=this.make(k);for(var i=0;i<ms.length;i++)if(!g.play(ms[i]))return null;return g;},
   table:table,rank:rank,swiss:swiss,robin:robin};
 })(typeof window!=="undefined"?window:globalThis);

@@ -102,7 +102,7 @@ export function make(name, mem) {
   const save = () => { const { id, st, ...j } = H; saving = 0; return setDoc(CUR, { id, st, j: JSON.stringify(j) }); };
   const later = ms => { if (!saving) saving = setTimeout(() => save().catch(() => { saving = 0; }), ms); };
   const games = () => H.R[H.R.length - 1] || [];
-  function honest(o) { if (/^(Берілді|Уақыты бітті|Екеуі келісті|Мұғалім шешімі)$/.test(o.w)) return !!X.replay(o.k, o.m); const g = X.replay(o.k, o.m), v = g && g.over(); return !!v && v.r === o.r; }
+  function honest(o) { if (/^(Берілді|Уақыты бітті|Екеуі келісті|Мұғалім шешімі)$/.test(o.w)) return !!X.replay(X.kindOf(o), o.m); const g = X.replay(X.kindOf(o), o.m), v = g && g.over(); return !!v && v.r === o.r; }
   function got(s) {
     let ch = 0; s.docChanges().forEach(c => { const o = at_(c.doc), x = games().find(y => y[3] === c.doc.id); if (!x || c.type === "removed") return; GS[x[3]] = o;
       if (o.r && !x[2]) { if (honest(o)) { x[2] = o.r; ch++; } else BAD[x[3]] = 1; } });

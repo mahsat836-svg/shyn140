@@ -9,5 +9,5 @@ window.TAQTA_HOST = "mahsat836@gmail.com";
 if (window.TAQTA_FB) {
   window.TAQTA_NET = new Promise(function (ok, no) { window.TAQTA_OK = ok; setTimeout(no, 20000); });
   window.TAQTA_NET.catch(function () { });
-  document.write('<script type="module" src="net.js?v=2"><\/script>');
+  document.write('<script type="module" src="net.js?v=3"><\/script>');
 }
