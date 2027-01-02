@@ -237,7 +237,7 @@ function finish(b,q){stopT();document.removeEventListener("visibilitychange",lea
   else h+='<p>'+(b.custom?'':'Оқылды деп есептелуі үшін 16 дұрыс жауап керек. ')+'Төмендегі жерлерді кітаптан қайта оқып, '+(b.custom||PED?'тестті қайта':'ертең тағы')+' тапсыр.</p>';
   h+='</div>';
   if(bad.length)h+='<h3>'+(PED?'Қатемен жұмыс':'Кітаптан қайта қара')+'</h3>'+bad.map(function(i){return '<div class="rv">❌ '+esc(q[i][0])+(PED||b.custom?'<br><b>'+esc(q[i][1])+'</b>':'')+'</div>';}).join("");
-  h+='<div class="row"><button class="btn gold" id="rSend">📤 WhatsApp-қа жіберу</button><button class="btn pri" id="rShelf">📚 Сөреге</button></div>';
+  h+='<div class="row"><button class="btn gold" id="rSend">📤 WhatsApp-қа жіберу</button><button class="btn pri" id="rShelf">📚 Сөреге</button>'+(PED?'':'<a class="btn" style="text-decoration:none" href="../uzdik/">🏆 Апта үздіктері</a>')+'</div>';
   modal(h);if(first)confetti();
   $("rSend").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("📚 Кітап оқитын ұлт\n"+W.name+(PED?"":", "+W.cls)+"\nКітап: «"+b.title+"» ("+b.author+")\nТест: "+ok+"/"+n+" ("+ss+")\n"+new Date().toLocaleDateString("ru-RU")),"_blank");};
   $("rShelf").onclick=close;}

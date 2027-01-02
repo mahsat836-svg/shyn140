@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
+<meta name="robots" content="noindex">
+<title>Апта үздіктері · Білім Арена</title>
+<meta property="og:title" content="🏆 Апта үздіктері · Білім Арена">
+<meta property="og:description" content="Осы аптада кім алда? Тест тапсыр, кітап оқы, лигаға қатыс, ұпай жина.">
+<style>
+:root{--bg:#0b1530;--card:#15234a;--line:#2a3c70;--ink:#f4f7ff;--mut:#b3c0e0;--gold:#f5b841;--sil:#cfd8e8;--br:#dd9a62;--grn:#5fe0a5}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;font:16px/1.4 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:960px;margin:0 auto;padding:16px 16px 40px}a{color:var(--mut)}
+h1{font-size:clamp(34px,8vw,60px);line-height:1;margin:12px 0 6px;font-weight:900;color:var(--gold)}h2{font-size:21px;margin:30px 0 12px}
+.sub{margin:0;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button,select{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}button.g{background:var(--gold);border-color:var(--gold);color:#14213d}
+select{max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-top:26px}
+.pod div{text-align:center;min-width:0}.pod b{display:block;font-size:clamp(17px,4.6vw,28px);line-height:1.15;overflow-wrap:anywhere}.pod small{color:var(--mut);display:block;margin:2px 0 8px}
+.pod .m{font-size:clamp(34px,9vw,60px);line-height:1}
+.pod i{display:grid;place-content:center;font-style:normal;font-weight:900;font-size:clamp(24px,7vw,44px);color:#14213d;border-radius:12px 12px 0 0;background:var(--sil);height:110px;line-height:1}
+.pod i span{font-size:14px;font-weight:700}.pod .p1 i{background:var(--gold);height:160px}.pod .p3 i{background:var(--br);height:80px}
+ol{list-style:none;margin:0;padding:0;border-top:3px solid var(--gold)}
+li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+li>span{color:var(--mut);font-weight:800;font-variant-numeric:tabular-nums}li b{font-size:18px}li small{color:var(--mut);display:block}li em{font-style:normal;font-weight:900;font-size:22px;color:var(--grn);font-variant-numeric:tabular-nums}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.k{background:var(--card);border-radius:14px;padding:14px}.k small{color:var(--mut);display:block}.k b{font-size:19px;display:block;margin:2px 0}.k u{text-decoration:none;color:var(--gold);font-weight:800}
+.emp{background:var(--card);border-radius:14px;padding:22px;margin-top:24px}.emp a{color:var(--gold);font-weight:800}
+.how{color:var(--mut);font-size:15px}.how li{display:list-item;border:0;padding:3px 0}.how ul{padding-left:20px;margin:8px 0}
+.qr{display:none}
+/* теледидар */
+.tv{overflow:hidden}.tv .w{max-width:none;height:100vh;padding:3vh 4vw;display:flex;flex-direction:column}.tv .no,.tv .chips,.tv .how{display:none}
+.tv h1{font-size:10vh;margin:0}.tv .sub{font-size:3.2vh}.tv h2{font-size:5vh;margin:2vh 0 2vh}
+.tv #tp{display:flex;justify-content:space-between;align-items:flex-start}.tv .qr{display:flex;gap:1.4vw;align-items:center;font-size:2.4vh;color:var(--mut);text-align:right}.tv .qr img{height:15vh;border-radius:10px;background:#fff}
+.tv .sc{display:none;flex:1;min-height:0}.tv .sc.on{display:block}.tv #s1.on{display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:end;padding-bottom:3vh}
+.tv .pod{margin:0}.tv .pod b{font-size:4.6vh}.tv .pod small{font-size:2.8vh}.tv .pod .m{font-size:9vh}.tv .pod i{height:26vh;font-size:7vh}.tv .pod i span{font-size:2.4vh}.tv .pod .p1 i{height:38vh}.tv .pod .p3 i{height:18vh}
+.tv li{grid-template-columns:5vh minmax(0,1fr) auto;padding:1.15vh 0}.tv li>span{font-size:3vh}.tv li b{font-size:3.6vh;display:inline}.tv li small{display:inline;font-size:2.5vh;margin-left:1vw}.tv li em{font-size:4vh}
+.tv .gr{grid-template-columns:repeat(4,1fr);gap:2vh}.tv .k{padding:2.4vh}.tv .k small{font-size:2.5vh}.tv .k b{font-size:3.8vh}.tv .k u{font-size:3vh}.tv #h1{display:none}
+.tv #nm{grid-template-columns:repeat(auto-fit,minmax(26vw,1fr));gap:3vh}.tv #nm .k{padding:4vh}.tv #nm small{font-size:3.2vh}.tv #nm b{font-size:6vh}.tv #nm u{font-size:4vh}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="no" href="../arena/">← Білім Арена</a>
+  <div id="tp"><div><h1>Апта үздіктері</h1><p class="sub" id="st" role="status">Жүктелуде…</p></div><div class="qr"><span>Сен де қатыс:<br>камерамен сканерле</span><img src="../assets/media/qr-arena.png" alt="Білім Арена QR-коды"></div></div>
+  <div class="chips"><select id="wk" aria-label="Апта"></select><button data-g="" class="on">Бәрі</button><button data-g="1-4">1–4</button><button data-g="5-8">5–8</button><button data-g="9-11">9–11</button></div>
+  <div class="sc on" id="s1"><div id="pod"></div><div><h2 id="h1" hidden>Келесі орындар</h2><ol id="ls"></ol></div></div>
+  <div class="sc" id="s2"><div id="nb"><h2>Апта номинациялары</h2><div class="gr" id="nm"></div></div></div>
+  <div class="sc" id="s3"><div id="cb"><h2>Сынып үздіктері</h2><div class="gr" id="cl"></div></div></div>
+  <div class="chips" id="ac"><button class="g" id="tv">📺 Теледидарға шығару</button><button id="png">🖼 Суретін жүктеу</button><button id="wa">WhatsApp-қа жіберу</button></div>
+  <div class="how"><h2>Ұпай қалай жиналады</h2><ul><li>Әр дұрыс жауап: 1 ұпай. Бір тесттің аптадағы ең жақсы нәтижесі ғана есептеледі.</li><li>Тесттің 80%-ын дұрыс шешсең: тағы 5 ұпай.</li><li>Кітапты оқып, тестінен 16/20 алсаң: тағы 20 ұпай.</li><li>Апта дүйсенбіде басталып, жексенбіде аяқталады.</li><li>Сайттан шығып өшірілген немесе сұрағы оқылмай басылған тест есептелмейді.</li></ul></div>
+</div>
+<script src="../baqylau/config.js"></script>
+<script src="top.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let W = [], cur = 0, g = '', TV = /[?&]tv\b/.test(location.search);
+const MN = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+const D = t => { const d = new Date(t + UZ_TZ); return d.getUTCDate() + ' ' + MN[d.getUTCMonth()]; }, range = w => D(w) + ' – ' + D(w + 6 * UZ_DAY), now = () => uzWeek(Date.now());
+const wname = w => w === now() ? 'Осы апта' : w === now() - 7 * UZ_DAY ? 'Өткен апта' : '';
+const sub = a => [a.c && a.c + '-сынып', a.t + ' тест', a.b && a.b + ' кітап'].filter(Boolean).join(' · ');
+const list = () => { const x = W.find(x => x.w === cur); if (!x) return []; const [a, b] = g.split('-').map(Number); return x.L.filter(p => !g || p.g >= a && p.g <= b); };
+function noms(L) {
+  const best = (f, min) => L.filter(a => f(a) >= min).sort((a, b) => f(b) - f(a) || b.p - a.p)[0], o = [];
+  const add = (t, a, v) => a && o.push([t, a, v]);
+  let a = best(x => x.b, 1); add('📚 Апта оқырманы', a, a && a.b + ' кітап оқыды');
+  a = best(x => x.q >= 20 ? x.ok / x.q : 0, .6); add('🎯 Ең дәл жауап', a, a && Math.round(a.ok / a.q * 100) + '% дұрыс');
+  a = best(x => x.d, 3); add('🔥 Ең тұрақты', a, a && a.d + ' күн қатысты');
+  a = best(x => x.t, 3); add('💪 Ең еңбекқор', a, a && a.t + ' түрлі тест');
+  a = best(x => x.li, 1); add('❄️ Лига көшбасшысы', a, a && a.li + ' есеп шешті');
+  return o;
+}
+function draw() {
+  const L = list(), x = W.find(x => x.w === cur), P = L.slice(0, 3), md = ['🥇', '🥈', '🥉'];
+  $('wk').innerHTML = (W.some(x => x.w === now()) ? '' : `<option value="${now()}">Осы апта: ${range(now())}</option>`) + W.map(x => `<option value="${x.w}">${wname(x.w) ? wname(x.w) + ': ' : ''}${range(x.w)}</option>`).join(''); $('wk').value = cur;
+  $('st').textContent = `${wname(cur) ? wname(cur) + ', ' : ''}${range(cur)}. ${x ? x.n + ' оқушы қатысты' : 'Әзірге ешкім қатыспады'}`;
+  const box = (a, i) => a ? `<div class="p${i + 1}"><span class="m">${md[i]}</span><b>${esc(a.n)}</b><small>${esc(a.c ? a.c + '-сынып' : '')}</small><i>${a.p}<span>ұпай</span></i></div>` : '<div></div>';
+  $('pod').innerHTML = P.length ? `<div class="pod">${box(P[1], 1)}${box(P[0], 0)}${box(P[2], 2)}</div>` : `<div class="emp"><b>Бұл топта әзірге нәтиже жоқ.</b><br>Бірінші болып тест тапсырған оқушы осында шығады. <a href="../arena/">Тест таңдау</a></div>`;
+  const R = L.slice(3, 10); $('h1').hidden = !R.length; $('ls').hidden = !R.length;
+  $('ls').innerHTML = R.map((a, i) => `<li><span>${i + 4}</span><div><b>${esc(a.n)}</b><small>${esc(sub(a))}</small></div><em>${a.p}</em></li>`).join('');
+  const N = noms(L), C = {}; L.forEach(a => { if (a.c && !C[a.c]) C[a.c] = a; });
+  const K = Object.keys(C).sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b));
+  $('nb').hidden = !N.length; $('nm').innerHTML = N.map(([t, a, v]) => `<div class="k"><small>${t}</small><b>${esc(a.n)}</b><small>${esc(a.c ? a.c + '-сынып' : '')}</small><u>${esc(v)}</u></div>`).join('');
+  $('cb').hidden = !K.length; $('cl').innerHTML = K.slice(0, TV ? 12 : 40).map(c => `<div class="k"><small>${esc(c)}-сынып</small><b>${esc(C[c].n)}</b><u>${C[c].p} ұпай</u></div>`).join('');
+  $('ac').hidden = !L.length;
+}
+function set(j) { W = j; if (!cur || (TV && !W.some(x => x.w === cur))) cur = W.some(x => x.w === now()) ? now() : W[0] ? W[0].w : now(); draw(); }
+function load() { return uzLoad().then(set, () => { if (!W.length) $('st').textContent = 'Нәтижелер жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.'; }); }
+$('wk').onchange = e => { cur = +e.target.value; draw(); };
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { g = b.dataset.g; document.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+let sc = 0, tm = null, wl = null;
+function tv(on) { TV = on; document.documentElement.classList.toggle('tv', on); clearInterval(tm); [1, 2, 3].forEach(i => $('s' + i).classList.toggle('on', !on || i === 1)); draw();
+  if (on) { sc = 0; tm = setInterval(() => { const S = [1, 2, 3].filter(i => i === 1 || !$(i === 2 ? 'nb' : 'cb').hidden); sc = (sc + 1) % S.length; [1, 2, 3].forEach(i => $('s' + i).classList.toggle('on', i === S[sc])); }, 12000);
+    navigator.wakeLock?.request('screen').then(x => wl = x, () => {}); } else wl?.release(); }
+$('tv').onclick = () => { tv(true); document.documentElement.requestFullscreen?.().catch(() => {}); };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && TV && !/[?&]tv\b/.test(location.search)) tv(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && TV) tv(false); });
+$('wa').onclick = () => { const L = list().slice(0, 10), m = ['🥇', '🥈', '🥉'], N = noms(list());
+  open('https://wa.me/?text=' + encodeURIComponent(`🏆 АПТА ҮЗДІКТЕРІ\n${range(cur)}${g ? ', ' + g + '-сынып' : ''}\n\n${L.map((a, i) => `${m[i] || i + 1 + '.'} ${a.n}${a.c ? ' (' + a.c + ')' : ''}: ${a.p} ұпай`).join('\n')}${N.length ? '\n\n' + N.map(([t, a, v]) => `${t}: ${a.n}${a.c ? ' (' + a.c + ')' : ''}, ${v}`).join('\n') : ''}\n\nСен де қатыс: https://mahsat836-svg.github.io/shyn140/uzdik/`), '_blank'); };
+$('png').onclick = () => { const L = list().slice(0, 10), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1080; c.height = 1350;
+  const F = (w, s) => `${w} ${s}px system-ui,"Segoe UI",Roboto,Arial,sans-serif`, T = (t, X, Y, f, col, al = 'left', mw) => { x.font = f; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y, mw); };
+  x.fillStyle = '#0b1530'; x.fillRect(0, 0, 1080, 1350); T('АПТА ҮЗДІКТЕРІ', 540, 150, F(900, 104), '#f5b841', 'center', 960); T(range(cur) + (g ? ' · ' + g + '-сынып' : ''), 540, 210, F(600, 38), '#b3c0e0', 'center');
+  L.forEach((a, i) => { const h = i < 3 ? 120 : 74, y = 260 + (i < 3 ? i * 132 : 396 + (i - 3) * 83); x.fillStyle = ['#f5b841', '#cfd8e8', '#dd9a62'][i] || '#15234a'; x.beginPath(); x.roundRect(60, y, 960, h, 18); x.fill();
+    const k = i < 3 ? '#14213d' : '#f4f7ff', m = y + h / 2; T(['🥇', '🥈', '🥉'][i] || i + 1, 125, m + (i < 3 ? 22 : 13), F(900, i < 3 ? 60 : 36), k, 'center'); T(a.n, 190, m + (i < 3 ? 18 : 13), F(800, i < 3 ? 52 : 38), k, 'left', 370); T(a.c ? a.c + '-сынып' : '', 580, m + 12, F(600, 32), i < 3 ? '#14213d' : '#b3c0e0', 'left', 170); T(a.p + ' ұпай', 990, m + (i < 3 ? 17 : 13), F(900, i < 3 ? 48 : 36), i < 3 ? k : '#5fe0a5', 'right'); });
+  T('Құттықтаймыз! Келесі аптада сен де осында бол', 540, 1296, F(700, 34), '#f4f7ff', 'center'); T('Білім Арена · mahsat836-svg.github.io/shyn140/uzdik', 540, 1334, F(500, 25), '#b3c0e0', 'center');
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'apta-uzdikteri.png'; a.click(); };
+const h = uzCache(); if (h) set(h); if (TV) tv(true); load(); setInterval(load, 180000);
+})();
+</script>
+</body>
+</html>

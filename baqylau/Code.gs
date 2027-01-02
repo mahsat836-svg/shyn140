@@ -36,6 +36,7 @@ function doPost(e) {
 }
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.a === 'top') return top_();                                              // Top.gs: апта үздіктері
   if (p.a) return tjGet_(p);                                                     // TelefonJarys.gs
   if (p.key !== TEACHER_KEY) return out_({ ok: false, error: 'Кілт қате' });
   const since = Number(p.since || 0);
