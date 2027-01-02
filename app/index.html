@@ -365,7 +365,7 @@ function home(){layout();hud();var l=L(),lv=level(l.xp||0);
   $("lvlI").style.width=Math.round(((l.xp||0)-lv.from)/(lv.to-lv.from)*100)+"%";$("lvlT").textContent=(l.xp||0)+" ⚡ · келесі деңгейге "+(lv.to-(l.xp||0))+" ⚡";
   var d=(l.days||{})[today()]||{n:0};var g=G();
   var next=BB.filter(function(t){return t.g>=Math.max(1,g-2);}).sort(function(a,b){var pa=A.par[pkey(a)],pb=A.par[pkey(b)];return (pa?pa.best:-1)-(pb?pb.best:-1);})[0];
-  var kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
+  var kb=0;try{kb=Object.values((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).scores||{}).filter(function(v){return v>=80;}).length;}catch(e){}
   var items=[
     [next?(g<=4?"📗":"📘")+" Тақырып: «"+next.n+"» ("+next.g+"-сынып)":"📘 Аралас сынақ",A.par[next&&pkey(next)]&&A.par[pkey(next)].best>=80,function(){next?startPar(next):startMix("bbzhm");}],
     g>=5?["⚡ Лентада 10 тапсырма ("+Math.min(10,d.n||0)+"/10)",(d.n||0)>=10,openLenta]:["🎮 Білім Арена ойыны",false,function(){location.href="../oiyndar/";}],
@@ -465,7 +465,7 @@ function finish(timeout){clearInterval(timer);var ok=0,wrong=[];T.qs.forEach(fun
 
 /* ---------- нәтижелер ---------- */
 function results(){layout();var l=L();$("rName").textContent=(A.name||"Оқушы")+(A.cls?" · "+A.cls+"-сынып":"");
-  var tests=A.hist.length,avg=tests?Math.round(A.hist.reduce(function(s,h){return s+h.pct;},0)/tests):0,kb=0;try{kb=Object.keys((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).done||{}).length;}catch(e){}
+  var tests=A.hist.length,avg=tests?Math.round(A.hist.reduce(function(s,h){return s+h.pct;},0)/tests):0,kb=0;try{kb=Object.values((JSON.parse(localStorage.getItem("shyn140_kitap"))||{}).scores||{}).filter(function(v){return v>=80;}).length;}catch(e){}
   var parDone=Object.keys(A.par).length,parG=Object.keys(A.par).filter(function(k){return A.par[k].last>=80;}).length;
   $("rSum").innerHTML='<div><b>'+tests+'</b><span>тест</span></div><div><b>'+avg+'%</b><span>орташа</span></div><div><b>'+(l.xp||0)+'</b><span>⚡ ұпай</span></div><div><b>🔥 '+(l.streak||0)+'</b><span>күн</span></div><div><b>'+parG+'/'+BB.length+'</b><span>тақырып 🟩</span></div><div><b>'+kb+'</b><span>кітап</span></div>';
   var bars="",mx=1,ds=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var v=((l.days||{})[k]||{}).xp||0;mx=Math.max(mx,v);ds.push([["Жс","Дс","Сс","Ср","Бс","Жм","Сн"][d.getDay()],v]);}

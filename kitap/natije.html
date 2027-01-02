@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кітап тесттерінің нәтижесі (мұғалімге) · Білім Арена</title>
+<style>
+:root{--ink:#14213d;--mut:#55627f;--line:#dfe5f0;--gold:#f5b841;--red:#c22f38;--grn:#157a4c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:#14213d;color:#fff;padding:18px 0}.w{max-width:1000px;margin:0 auto;padding:0 16px}header a{color:#cfd8ee}
+h1{margin:6px 0 0;font-size:28px;line-height:1.15}h2{font-size:20px;margin:0 0 8px}header p{margin:6px 0 0;color:#cfd8ee}
+button,select{font:inherit;min-height:44px;border-radius:10px;padding:8px 14px;border:1px solid #b8c4da;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.p{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.p h2 span{float:right;font-size:16px;color:var(--grn)}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.b b{font-variant-numeric:tabular-nums}.ok{color:var(--grn)}.no{color:var(--red)}.mut{color:var(--mut);font-size:14px}.b .mut{grid-column:1/-1}
+.b button{min-height:36px;padding:4px 10px;font-size:14px}
+.or{grid-column:1/-1;background:#fff8e6;border-radius:10px;padding:10px 12px 10px 32px;margin:4px 0}.or li{margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="../arena/">← Білім Арена</a><h1>Кітап тесттерінің нәтижесі</h1><p id="st" role="status">Жүктелуде…</p></div></header>
+<main class="w">
+<div class="row"><button id="tS" class="on">Оқушылар</button><button id="tP">Педагогтер</button><select id="fc" aria-label="Сынып"></select><button id="re">Жаңарту</button></div>
+<p class="mut">20 сұрақтан 16 дұрыс жауап: кітап оқылды. Сенімді болу үшін «Ауызша 3 сұрақ» батырмасымен кездейсоқ сұрақтар алып, сыныпта бетпе-бет сұраңыз.</p>
+<div id="ls"></div>
+</main>
+<script src="../baqylau/config.js"></script>
+<script src="books.js?v=2"></script>
+<script>
+(() => {
+'use strict';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cfg = (() => { try { return JSON.parse(localStorage.getItem('bq-teacher')) || {}; } catch (e) { return {}; } })();
+const url = window.BQ_URL || cfg.url, key = window.BQ_KEY || cfg.key, LV = 'Шың140 · Кітап оқитын ұлт';
+const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\d]+/gu, ' ').trim();
+let rows = [], ped = false;
+/* жол: [t, id, name, cls, lv, subj, score, total, grade, status, reason, sec, detail] */
+function people() {
+  const m = new Map(), seen = new Set();
+  for (const r of rows) {
+    const [t, id, name, cls, lv, subj, score, total, , , reason, sec] = r;
+    if (lv !== LV + (ped ? ' · педагог' : '') || seen.has(id)) continue; seen.add(id);
+    const k = norm(name) + '|' + norm(cls).replace(/ /g, ''), p = m.get(k) || { name, cls: String(cls), b: new Map() }; m.set(k, p);
+    const ti = (String(subj).match(/«(.+)»/) || [, subj])[1], x = p.b.get(ti) || { ti, best: -1, n: 0 }; p.b.set(ti, x); x.n++;
+    if (+score > x.best) Object.assign(x, { best: +score, total: +total || 20, t, reason, sec: +sec || 0 });
+  }
+  return [...m.values()].map(p => ({ ...p, b: [...p.b.values()], ok: [...p.b.values()].filter(x => x.best / x.total >= .8).length })).sort((a, b) => b.ok - a.ok || norm(a.name).localeCompare(norm(b.name), 'kk'));
+}
+function draw() {
+  const P = people(), cs = [...new Set(P.map(p => p.cls))].sort((a, b) => parseInt(a) - parseInt(b) || a.localeCompare(b)), cur = $('fc').value;
+  $('fc').innerHTML = `<option value="">${ped ? 'Барлық пән' : 'Барлық сынып'}</option>` + cs.map(c => `<option${c === cur ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const l = P.filter(p => !$('fc').value || p.cls === $('fc').value);
+  $('ls').innerHTML = l.map(p => `<section class="p"><h2>${esc(p.name)} <small class="mut">${esc(p.cls)}</small><span>${p.ok} кітап оқылды</span></h2>${p.b.map(x => {
+    const ok = x.best / x.total >= .8, bk = window.KITAP_BOOKS.find(b => b.title === x.ti);
+    return `<div class="b"><div>${esc(x.ti)}</div><b class="${ok ? 'ok' : 'no'}">${x.best}/${x.total}</b>${bk ? `<button data-b="${bk.id}">Ауызша 3 сұрақ</button>` : '<i></i>'}<div class="mut">${new Date(x.t).toLocaleDateString('ru')} · ${x.n} әрекет${x.sec ? ' · ' + Math.floor(x.sec / 60) + ' мин ' + x.sec % 60 + ' с' : ''}${x.reason ? ` · <span class="no">${esc(x.reason)}</span>` : ''}</div></div>`; }).join('')}</section>`).join('') || '<p>Әзірге нәтиже жоқ. Оқушы тест тапсырған соң осында шығады.</p>';
+  $('st').textContent = `${l.length} адам. Жаңартылды: ${new Date().toLocaleTimeString('ru')}`;
+}
+const dec = t => { const b = atob(t.trim()), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i) ^ ((i * 7 + 53) & 255); return JSON.parse(new TextDecoder().decode(a)); };
+$('ls').onclick = async e => { const b = e.target.closest('[data-b]'); if (!b) return; const d = b.parentElement, o = d.querySelector('.or'); if (o) o.remove();
+  try { const q = dec(await (await fetch('q/' + b.dataset.b + '.txt?v=1')).text()).map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).slice(0, 3);
+    d.insertAdjacentHTML('beforeend', `<ol class="or">${q.map(([, x]) => `<li>${esc(x[0])}<br><b class="ok">${esc(x[1])}</b></li>`).join('')}</ol>`); } catch (x) { $('st').textContent = 'Сұрақтар жүктелмеді.'; } };
+async function load() {
+  if (!url || !key) return $('st').textContent = 'Байланыс бапталмаған: алдымен бақылау тестінің мұғалім панелін ашыңыз.';
+  $('st').textContent = 'Жүктелуде…';
+  try { const j = await (await fetch(url + '?key=' + encodeURIComponent(key) + '&since=' + +new Date(2027, 0, 1) + '&t=' + Date.now())).json(); if (!j.ok) throw Error(j.error || 'сервер жауап бермеді'); rows = j.rows; draw(); }
+  catch (e) { $('st').textContent = 'Кестемен байланыс болмады: ' + e.message; }
+}
+$('re').onclick = load; $('fc').onchange = draw;
+const tab = p => { ped = p; $('tS').classList.toggle('on', !p); $('tP').classList.toggle('on', p); $('fc').value = ''; draw(); };
+$('tS').onclick = () => tab(false); $('tP').onclick = () => tab(true);
+load();
+})();
+</script>
+</body>
+</html>
