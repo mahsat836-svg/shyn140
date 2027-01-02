@@ -4,14 +4,14 @@
  * Code.gs → doGet ішінде: if (p.a === 'top') return top_();
  */
 function top_() {
-  const c = CacheService.getScriptCache(), h = c.get('uz2');
+  const c = CacheService.getScriptCache(), h = c.get('uz3');
   if (h) return ContentService.createTextOutput(h).setMimeType(ContentService.MimeType.JSON);
   const v = sheet_().getDataRange().getValues(); v.shift();
   const from = uzWeek(Date.now()) - 9 * 7 * UZ_DAY, hide = {};
   const rows = v.map(r => [new Date(r[0]).getTime()].concat(r.slice(1))).filter(r => r[0] >= from);
-  try { tjConsents_().forEach(r => { if (r[8] !== 'иә' || r[11] === 'қайтарып алды') hide[uzWords(r[1]).slice(0, 2).map(x => x.toLowerCase().replace(/ё/g, 'е')).sort().join(' ')] = 1; }); } catch (e) {}
+  try { tjConsents_().forEach(r => { if (r[8] !== 'иә' || r[11] === 'қайтарып алды') hide[uzName(uzWords(r[1]))] = 1; }); } catch (e) {}
   const s = JSON.stringify({ ok: true, at: Date.now(), weeks: uzTop(rows, hide) });
-  try { c.put('uz2', s, 90); } catch (e) {}
+  try { c.put('uz3', s, 90); } catch (e) {}
   return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -28,14 +28,19 @@ function uzCls(c, subj) {
 function uzWords(n) { return String(n || '').replace(/[^\p{L}\s-]/gu, ' ').trim().split(/\s+/).filter(Boolean); }
 var UZ_SUR = /(ов|ев|ёв|ова|ева|ин|ина|ұлы|улы|қызы|кызы|ov|ev|ova|eva|in|ina)$/i;
 function uzShort(w) { var c = function (x) { return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }, i = !UZ_SUR.test(w[0]) && UZ_SUR.test(w[1]) ? 0 : 1; return c(w[i]) + ' ' + w[1 - i].charAt(0).toUpperCase() + '.'; }
+function uzName(w) { return w.slice(0, 2).map(function (x) { return x.toLowerCase().replace(/ё/g, 'е'); }).sort().join(' '); }
 function uzTop(rows, hide) {
-  var W = {};
+  var W = {}, K = {};                                         // K: есім → белгілі сыныбы (кей тестте сынып жазылмайды)
+  rows.forEach(function (r) { var c = uzCls(r[3], ''), w = uzWords(r[2]); if (c.g && w.length > 1) { var n = uzName(w), a = K[n] = K[n] || {}; a[c.g] = c.l || a[c.g] || ''; } });
   rows.forEach(function (r) {
     var st = String(r[9] || '').toLowerCase(), lv = String(r[4] || ''), subj = String(r[5] || ''), total = Math.min(140, +r[7] || 0), score = Math.max(0, Math.min(total, +r[6] || 0)), sec = +r[11] || 0, w = uzWords(r[2]);
     if (!total || r[6] === '' || r[6] == null || st === 'басталды' || st === 'өшірілді' || /педагог/.test(lv) || lv === 'Лига бонус') return;
     if (w.length < 2 || w[0].length < 2 || w[1].length < 2 || /^(сынақ|тест|test|admin|оқушы)$/i.test(w[0]) || /^(сынақ|тест|test)$/i.test(w[1])) return;
     if (sec && sec < total * 2) return;                       // оқып үлгермейтін жылдамдық: есептелмейді
-    var k0 = uzWeek(+r[0]), c = uzCls(r[3], subj), key = w.slice(0, 2).map(function (x) { return x.toLowerCase().replace(/ё/g, 'е'); }).sort().join(' ') + '|' + c.g;
+    var k0 = uzWeek(+r[0]), c = uzCls(r[3], subj), nm = uzName(w), kn = K[nm] || {}, gs = Object.keys(kn);
+    if (!c.g && gs.length === 1) c.g = +gs[0];
+    if (!c.l && kn[c.g]) c.l = kn[c.g];
+    var key = nm + '|' + c.g;
     var P = (W[k0] = W[k0] || {}), p = P[key] = P[key] || { w: w, g: c.g, l: '', T: {}, D: {} };
     if (c.l) p.l = c.l;
     p.D[Math.floor((+r[0] + UZ_TZ) / UZ_DAY)] = 1;
